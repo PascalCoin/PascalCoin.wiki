@@ -77,6 +77,7 @@ Pascal Coin author and main developer is Albert Molina. Contact: bpascalblockcha
 
 ## Social Media
 **Twitter**: [https://twitter.com/PascalCoin](https://twitter.com/PascalCoin)
+**Bitcoin Talk Thread**: [https://bitcointalk.org/index.php?topic=1583719.0](https://bitcointalk.org/index.php?topic=1583719.0)
 
 ## **Donations**
 
