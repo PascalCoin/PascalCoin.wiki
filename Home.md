@@ -81,6 +81,6 @@ Pascal Coin author and main developer is Albert Molina. Contact: bpascalblockcha
 
 ## **Donations**
 
-**Feel free to make a donation to help the Pascal Coin developer! **
-**Bitcoin donation address: **16K3HCZRhFUtM8GdWRcfKeaa6KsuyxZaYk**  **
-**Pascal Coin donation address: **0-10** ;-)**
+**Feel free to make a donation to help the Pascal Coin developer!**
+- Bitcoin donation address: **16K3HCZRhFUtM8GdWRcfKeaa6KsuyxZaYk**
+- Pascal Coin donation address: **0-10** ;-)
