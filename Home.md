@@ -19,7 +19,7 @@ The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.
 - Pascal Coin use's **4 decimal values**: ex. 15.1234 (_15.12345 is not a valid value_)
 - Initial reward per mined block is **100.0000 Pascal Coins per block**.
   - This value will divided by 2 every 420,480 blocks (average 4 years), so the next cycle reward will be 50.0000, 25.0000, etc. ... until reaching 1.0000 Pascal Coin per block.
-  - **minimal reward is 1.0000** After block 2,943,360 (avg 32 years) the block reward will remain a constant 1.0000
+  - **The minimum reward will be 1.0000 Pascal Coin** After block 2,943,360 (avg 32 years) the block reward will remain a constant 1.0000
 - Pascal Coin uses self creating accounts. **Each block produces 5 accounts**
 - **3 operation types** can be done with Pascal Coin:
   - **Transaction 1 to 1**: A single and simple transaction, from one account to another account.
