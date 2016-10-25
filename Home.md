@@ -54,10 +54,8 @@ All helps are wellcome.
 Pascal Coin author and main developer is Albert Molina. Contact at bpascalblockchain@gmail.com
 
 ## Downloads
-Bleeding edge code can be cloned from the develop branch of their git repositories:
-- https://github.com/ethereum/go-ethereum (Go)
-- https://github.com/ethereum/webthree-umbrella (C++)
-- https://github.com/ethereum/pyethapp (Python)
+- Source code at Github: https://github.com/PascalCoin/PascalCoin
+- Binaries and blockchain: https://sourceforge.net/projects/pascalcoin/files/
 
 ## Donations
 
