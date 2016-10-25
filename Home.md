@@ -2,7 +2,7 @@
 
 
 This is the wiki covering principal tips of the PascalCoin cryptocurrency.  
-**The first Alt-coin that is designed to doesn't need historical operations for work and control double spend or check balance**.
+**The first Alt-coin designed to work without a historical operations requirement yet is still able to control double spending or check balance**.
 
 The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.  
 Read White Paper: https://github.com/PascalCoin/PascalCoin/blob/master/PascalCoin%20White%20Paper%20-%20EN.pdf
@@ -33,28 +33,28 @@ Read White Paper: https://github.com/PascalCoin/PascalCoin/blob/master/PascalCoi
   - secp384r1
   - secp283k1
   - secp521r1
-    - See "SEC 2: Recommended Elliptic Curve Domain Parameters:" https://www.google.es/url?sa=t&rct=j&q=&esrc=s&source=web&cd=4&cad=rja&uact=8&ved=0ahUKEwj3nbCS7vXPAhWBfxoKHRHhCwIQFggzMAM&url=http%3A%2F%2Fwww.secg.org%2FSEC2-Ver-1.0.pdf&usg=AFQjCNEIe5KBFzirf2uvxpAw4FW1Y0HUSA
+    - See "SEC 2: Recommended Elliptic Curve Domain Parameters:" http://www.secg.org/SEC2-Ver-1.0.pdf
 - Genesis block was created on August 11 2016
 - This coin has **NO PREMINE**. All coins are for everybody who started mining from time 0
 - _Note: Current blockchain version is 1. Those technical tips can only change with a blockchain version upgrade_
 
 ## Main differences to other cryptocoins
-- **Written in Pascal language**. This is the first cryptocoin written in Pascal language, easy to understand for students and really binary multi-plattform compilable. (like "C++", language of BitCoin)
+- **Written in Pascal language**. This is the first cryptocoin written in Pascal language, easy to understand for students and really binary multi-platform compilable. (like "C++", language of BitCoin)
   - All code is new and written by author
-  - Cross-plattform. Can be compiled with Delphi and/or Free Pascal compiler and run over with Windows / Linux / Mac
+  - Cross-platform. Can be compiled with Delphi and/or Free Pascal compiler and run over with Windows / Linux / Mac
 - **Pascal coin work with ordinal numbered Accounts instead of complicated cryptocurrency address**, yes, like a traditional bank (from account "0" to account "XXXX")
   - To operate with coins, first, you must have at least one account (like a bank)
   - Accounts are created on each block by the miners. **Each block = 5 new accounts**
   - Users can't create accounts by themselves (neither on a bank). Except if user is a miner and creates a block. Users can only create public/private keys to operate with accounts
 - Crypto keys (Public key/Private key) are not part of address like Bitcoin, keys are used as a personal password to operate with you accounts (like a password PIN)
-- Due to White Paper explained concept, historical transactions can be deleted, but there would allways be some node with all historical transactions to check consensus blockchain
+- Due to White Paper explained concept, historical transactions can be deleted, but there would always be some node with all historical transactions to check consensus blockchain
 
 ## Status
 
 Currently status of project is in hard development:  
 - Current last stable build is 1.0.9
 
-All helps are wellcome. 
+All help is welcome. 
 
 ## Author / Devs
 Pascal Coin author and main developer is Albert Molina. Contact at bpascalblockchain@gmail.com
