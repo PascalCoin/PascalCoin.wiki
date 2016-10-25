@@ -11,7 +11,7 @@ Read White Paper: https://github.com/PascalCoin/PascalCoin/blob/master/PascalCoi
 
 ## Pascal Coin technical tips
 - Average block time is 5 minutes
-  - 255 blocks per day
+  - 288 blocks per day
   - 105,120 blocks per year
   - _Note: Average is a estimation, due to internal adjusting mechanism, real average time is a value between 4 and 5 minutes, doing a range of 288-360 blocks/day or 105,120-131,400 blocks/year_
 - PascalCoins are **4 decimals values**: ex. 15.1234 (_15.12345 is not a valid value_)
