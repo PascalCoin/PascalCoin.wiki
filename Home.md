@@ -71,9 +71,9 @@ Pascal Coin author and main developer is Albert Molina. Contact: bpascalblockcha
 
 - **Wallet, Binaries and blockchain**: [https://sourceforge.net/projects/pascalcoin/files/](https://sourceforge.net/projects/pascalcoin/files/)
 
--**CUDA Miner**: [https://github.com/Vorksholk/PascalCoin-CUDA/releases/download/v1.02/CUDA_Pascal_v1.02.zip](https://github.com/Vorksholk/PascalCoin-CUDA/releases/download/v1.02/CUDA_Pascal_v1.02.zip)
+- **CUDA Miner**: [https://github.com/Vorksholk/PascalCoin-CUDA/releases/download/v1.02/CUDA_Pascal_v1.02.zip](https://github.com/Vorksholk/PascalCoin-CUDA/releases/download/v1.02/CUDA_Pascal_v1.02.zip)
 
--**AMD OpenCL Miner**: [https://github.com/Vorksholk/PascalCoin-OpenCL/releases/download/v1.00/PascalCoin_OpenCL_ProxyMiner_v1.zip](https://github.com/Vorksholk/PascalCoin-OpenCL/releases/download/v1.00/PascalCoin_OpenCL_ProxyMiner_v1.zip)
+- **AMD OpenCL Miner**: [https://github.com/Vorksholk/PascalCoin-OpenCL/releases/download/v1.00/PascalCoin_OpenCL_ProxyMiner_v1.zip](https://github.com/Vorksholk/PascalCoin-OpenCL/releases/download/v1.00/PascalCoin_OpenCL_ProxyMiner_v1.zip)
 
 **Twitter**: [https://twitter.com/PascalCoin](https://twitter.com/PascalCoin)
 
