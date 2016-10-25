@@ -28,6 +28,12 @@ Read White Paper: https://github.com/PascalCoin/PascalCoin/blob/master/PascalCoi
   - Account "0" -> "0-10"
   - Account "1" -> "1-26"
   - Account "12345" -> "123456-37"
+- Cryptographics keys (elliptic curve keys) used by Pascal Coin can be one of:
+  - secp256k1 (like bitcoin)
+  - secp384r1
+  - secp283k1
+  - secp521r1
+    - See "SEC 2: Recommended Elliptic Curve Domain Parameters:" https://www.google.es/url?sa=t&rct=j&q=&esrc=s&source=web&cd=4&cad=rja&uact=8&ved=0ahUKEwj3nbCS7vXPAhWBfxoKHRHhCwIQFggzMAM&url=http%3A%2F%2Fwww.secg.org%2FSEC2-Ver-1.0.pdf&usg=AFQjCNEIe5KBFzirf2uvxpAw4FW1Y0HUSA
 - Genesis block was created on August 11 2016
 - This coin has **NO PREMINE**. All coins are for everybody who started mining from time 0
 - _Note: Current blockchain version is 1. Those technical tips can only change with a blockchain version upgrade_
