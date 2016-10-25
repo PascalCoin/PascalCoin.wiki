@@ -75,6 +75,7 @@ Pascal Coin author and main developer is Albert Molina. Contact: bpascalblockcha
 
 - **AMD OpenCL Miner**: [https://github.com/Vorksholk/PascalCoin-OpenCL/releases/download/v1.00/PascalCoin_OpenCL_ProxyMiner_v1.zip](https://github.com/Vorksholk/PascalCoin-OpenCL/releases/download/v1.00/PascalCoin_OpenCL_ProxyMiner_v1.zip)
 
+## Social Media
 **Twitter**: [https://twitter.com/PascalCoin](https://twitter.com/PascalCoin)
 
 ## **Donations**
