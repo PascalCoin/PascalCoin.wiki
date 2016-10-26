@@ -39,7 +39,7 @@ _Technically, Pascal Coin uses a safebox, modified each time a new block is gene
 - In order to easily operate with Accounts, each account has 2 extra verification numbers.
   - Account "0" -> "0-10"
   - Account "1" -> "1-26"
-  - Account "12345" -> "123456-37"
+  - Account "12345" -> "12345-37"
 
 - Cryptographic keys (elliptic curve keys) used by Pascal Coin can be one of:
   - secp256k1 (like bitcoin)
