@@ -5,6 +5,9 @@ This is the wiki covering the Pascal Coin cryptocurrency.
   
 The first Alt-coin designed to work **without** a historical operations requirement yet is still able to control double spending or check balance.
 
+**Pascal Coin blockchain can be deleted ALL at anytime, and Pascal Coin will continue working perfectly, without double spending problem**  
+This is not a variation of the "mini-blockchain" system. Is really a new method to work without blockchain.  
+
 The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.  
 [Read White Paper Here](https://github.com/PascalCoin/PascalCoin/blob/master/PascalCoin%20White%20Paper%20-%20EN.pdf)
 
