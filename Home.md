@@ -5,11 +5,17 @@ This is the wiki covering the Pascal Coin cryptocurrency.
   
 The first Alt-coin designed to work **without** a historical operations requirement yet is still able to control double spending or check balance.
 
+
 **Pascal Coin blockchain can be deleted ALL at anytime, and Pascal Coin will continue working perfectly, without double spending problem**  
 This is not a variation of the "mini-blockchain" system. Is really a new method to work without blockchain.  
 
+
 The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.  
 [Read White Paper Here](https://github.com/PascalCoin/PascalCoin/blob/master/PascalCoin%20White%20Paper%20-%20EN.pdf)
+
+
+_Technically, Pascal Coin uses a safebox, modified each time a new block is generated in the blockchain. When this happens, safebox is updated with block operations, and then generates a new "SafeBox hash". After this, the entire blockchain could be deleted without losing double spending efficency, because balance of each account is included in SafeBox. SafeBox size is growing in 5 new accounts per block, so, size is controlled_  
+
 
 1 month later, on August 11 2016, the Pascal Coin blockchain was created and all source code was made public under the MIT license, including a Wallet/Blockchain explorer/Miner application.
 
