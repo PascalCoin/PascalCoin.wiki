@@ -14,7 +14,19 @@ RPC Calls will incude this data types:
 - HEXSTRING: String that contains an hexadecimal value (ex. "4423A39C"). An hexadecimal string is allways even character length
 - PASCURRENCY: PascalCoin currency is allways a 4 decimal number (ex. 12.1234). Decimal separator is a "." (dot)
 
-### JSON RPC standard 2.0
+### JSON Objects
+
+#### Account Object  
+  
+An "Account object" is a JSON object with information about an account. Fields are:  
+- `account` Account number
+- `enc_pubkey` Encoded public key value
+- `balance` Account balance
+- `n_operation` Operations made by this account _(Note: When an account receives a transaction, n_operation is not changed)_
+- `updated_b` Last block that updated this account. If equal to blockchain blocks count means that has pending operations to be included to the blockchain  
+  
+### JSON RPC standard 2.0  
+
 We will use (by default) pure [JSON RPC](http://www.jsonrpc.org/specification) 2.0 standard  
 It means that:
 - **Every call MUST include 3 params**: {"jsonrpc": "2.0", "method": "XXX", "id": YYY}
@@ -29,13 +41,17 @@ It means that:
 ### JSON CALLS
 All calls will be using http transport protocol and JSON will be passed by POST
 
-### addnode
-Add nodes to connect
-##### Params
+### addnode  
+
+Add nodes to connect  
+##### Params  
 - `nodes` String containing 1 or multiple IP:port separated by ";"
-##### Result (Intger)
+
+##### Result (Intger)  
+
 Returns an integer with nodes added
-##### Example
+
+##### Example  
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"addnode","params":{"nodes":"123.123.123.123:4004;7.7.7.7:4005"},"id":123}'
@@ -46,8 +62,10 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"addnode","params":{"nodes":"123.
   "id":123,
   "result": 2
 }
-```
-### getaccount
+```   
+
+### getaccount  
+
 Returns a JSON Object with account information including pending operations not included in blockchain yet but affecting this account.  
 **Tip:** _To know if there are pending operations, must look at `updated_b` param. It tells last block that modified this account. If this number is equal to blockchain blocks then this account is affected by pending operations (send/receive or change key)_  
 
@@ -63,7 +81,8 @@ Returns a JSON Object with account information including pending operations not 
 - `n_operation` Operations made by this account _(Note: When an account receives a transaction, n_operation is not changed)_
 - `updated_b` Last block that updated this account. If equal to blockchain blocks count means that has pending operations to be included to the blockchain  
 
-##### Example
+##### Example  
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"getaccount","params":{"account":1920},"id":123}'
@@ -82,6 +101,19 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getaccount","params":{"account":
   "id":1
 }
 ```
+
+### getwalletaccounts  
+  
+Returns a JSON array with all wallet accounts.  
+  
+##### Params  
+  
+- none
+
+##### Result (JSON Array)
+
+Each JSON array item contains:
+- `
 
 TODO
 
