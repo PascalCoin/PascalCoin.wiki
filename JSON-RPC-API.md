@@ -112,8 +112,7 @@ Returns a JSON array with all wallet accounts.
 
 ##### Result (JSON Array)
 
-Each JSON array item contains:
-- `
+Each JSON array item contains an [Account Object](#account-object)
 
 TODO
 
