@@ -75,12 +75,8 @@ Returns a JSON Object with account information including pending operations not 
 
 ##### Result (JSON Object)  
 
-- `account` Account number
-- `enc_pubkey` Encoded public key value
-- `balance` Account balance
-- `n_operation` Operations made by this account _(Note: When an account receives a transaction, n_operation is not changed)_
-- `updated_b` Last block that updated this account. If equal to blockchain blocks count means that has pending operations to be included to the blockchain  
-
+Result is an [Account Object](#account-object)
+  
 ##### Example  
 
 ```js
@@ -97,8 +93,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getaccount","params":{"account":
      "balance":29595.952,
      "n_operation":0,
      "updated_b":11973
-     },
-  "id":1
+     }
 }
 ```
 
@@ -113,6 +108,74 @@ Returns a JSON array with all wallet accounts.
 ##### Result (JSON Array)
 
 Each JSON array item contains an [Account Object](#account-object)
+
+##### Example  
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletaccounts","id":123}'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result": [{
+     "account":1920,
+     "enc_pubkey":"CA0220009D92DFA1D6F8B2CAE31194EE5433EE4AD457AE145C1C67E49A9196EE58A45B9F200046EAF20C0A26A80A7693E71C0222313A0187AFCA838209FF86FB740A4FFF7F0B",
+     "balance":29595.952,
+     "n_operation":0,
+     "updated_b":11973
+     },
+     {
+     "account":1921,
+     "enc_pubkey":"CA0220009D92DFA1D6F8B2CAE31194EE5433EE4AD457AE145C1C67E49A9196EE58A45B9F200046EAF20C0A26A80A7693E71C0222313A0187AFCA838209FF86FB740A4FFF7F0B",
+     "balance":29.9521,
+     "n_operation":0,
+     "updated_b":11973
+     }
+  ]
+}
+```
+
+### getwalletpubkeys
+
+Returns a JSON Array with all pubkeys of the Wallet (address)
+
+##### Params
+
+(none)
+
+##### Result
+
+Each array item is:
+- `name` : String with internal key name in the Wallet
+- `enc_pubkey` : HEXASTRING with public key in encoded format (see [decodeaddress](#decodeaddress) )
+- `can_use` : Boolean indicating if we have this private key. (Note: A Wallet can contain pubkeys without private keys, so there will not be possible to operate with this address)
+
+##### Example  
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletpubkeys","id":123}'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result": [{
+     "name":"My key",
+     "enc_pubkey":"CA0220009D92DFA1D6F8B2CAE31194EE5433EE4AD457AE145C1C67E49A9196EE58A45B9F200046EAF20C0A26A80A7693E71C0222313A0187AFCA838209FF86FB740A4FFF7F0B",
+     "can_use":true
+     },
+     {
+     "name":"My key 2",
+     "enc_pubkey":"CA02200026D497C8982EC538BC06FCC1F5FACA39A2CA6DFAEC601122155F388A08FEF3812000E8FDAA2C8D8375D022510A12DC65641B5D904A36B1E913C9B96A0A40C645D2F2",
+     "can_use":true
+     }]
+}
+```
+
+
 
 TODO
 
