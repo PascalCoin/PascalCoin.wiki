@@ -23,10 +23,10 @@ It means that:
 
 ### Data types  
 
-RPC Calls will incude/return this data types:
+RPC Calls could include/return this data types:
 - Integers, strings, boolean (true or false) or null
 - HEXASTRING: String that contains an hexadecimal value (ex. "4423A39C"). An hexadecimal string is allways even character length
-- PASCURRENCY: PascalCoin currency is allways a 4 decimal number (ex. 12.1234). Decimal separator is a "." (dot)
+- PASCURRENCY: PascalCoin currency is a maximum 4 decimal number (ex. 12.1234). Decimal separator is a "." (dot)
 - JSON "specific" Objects: List of some objects returned by RPC calls and used for many methods: (See each method to know which object returns)  
 
 #### Account Object  
@@ -40,13 +40,13 @@ An "Account object" is a JSON object with information about an account. Fields a
   
 #### Block Object  
   
-An "Block object" is a JSON object with information about a Blockchain's block. Fields are:  
+A "Block object" is a JSON object with information about a Blockchain's block. Fields are:  
 - `block` : Integer - Block number
-- `enc_pubkey` : HEXASTRING - Encoded public key value used to init createds 5 accounts of this block (See [decodepubkey](#decodepubkey) )
+- `enc_pubkey` : HEXASTRING - Encoded public key value used to init 5 created accounts of this block (See [decodepubkey](#decodepubkey) )
 - `reward` : PASCURRENCY - Reward of first account's block
 - `fee` : PASCURRENCY - Fee obtained by operations
 - `ver` : Integer - Pascal Coin protocol used
-- `ver_a` : Integer - Pascal Coin protocol available by the miner (usefull for future upgrades).
+- `ver_a` : Integer - Pascal Coin protocol available by the miner
 - `timestamp` : Integer - Unix timestamp  
 - `target` : Integer - Target used
 - `nonce` : Integer - Nonce used
@@ -55,26 +55,29 @@ An "Block object" is a JSON object with information about a Blockchain's block. 
 - `oph` : HEXASTRING - Operations hash
 - `pow` : HEXASTRING - Proof of work
 - `operations` : Integer - Number of operations included in this block  
+- `hashratekhs` : Integer - Estimated network hashrate calculated by previous 50 blocks average
+- `maturation` : Integer - Number of blocks in the blockchain higher than this
 
 #### Operation Object
 
 An "Operation object" is a JSON object with information about an operation. Fields are:
 - `block` : Integer - Block number
-- `opblock` : Integer - Operation index inside a block (0..operations-1)
+- `opblock` : Integer - Operation index inside a block (0..operations-1). _Note: If `opblock`=-1 means that is a blockchain reward_
 - `optype` : Integer - Operation type. can be:
+  - 0 = Blockchain reward
   - 1 = Transaction 
   - 2 = Change key
   - 3 = Recover founds (lost keys)
 - `time` : Integer - Block timestamp
-- `account` : Integer - Account affected by this operation. Note: A transaction has 2 affected accounts. This one indicates sender.
+- `account` : Integer - Account affected by this operation. Note: A transaction has 2 affected accounts.
 - `optxt` : String - Human readable operation type
-- `amount` : PASCURRENCY - Amount of coins transferred from `account` to `dest_account` (Only apply when `optype`=1)
+- `amount` : PASCURRENCY - Amount of coins transferred from `sender_account` to `dest_account` (Only apply when `optype`=1)
 - `fee` : PASCURRENCY - Fee of this operation
 - `balance` : PASCURRENCY - Balance of `account` after this block is introduced in the Blockchain
 - `sender_account` : Integer - Sender account in a transaction (`optype` = 1)
 - `dest_account` : Integer - Destination account in a transaction (`optype` = 1)
 - `enc_pubkey` : HEXASTRING - Encoded public key in a change key operation (`optype` = 2). See [decodepubkey](#decodepubkey)
-- `ophash` : HEXASTRING - Operation hash usefull to find this operation in the blockchain
+- `ophash` : HEXASTRING - Operation hash used to find this operation in the blockchain
 
 #### Connection Object
 
@@ -114,28 +117,28 @@ All calls will be using http transport protocol and JSON will be passed by POST
 
 ### JSON-RPC methods list
 
-#### [addnode](#addnode) - Adds a node to connect  
-#### [getaccount](#getaccount) - Get an account information
-#### [getwalletaccounts](#getwalletaccounts) - Get available wallet accounts information
-#### [getwalletpubkeys](#getwalletpubkeys) - Get wallet public keys
-#### [getblock](#getblock) - Get block information
-#### [getblockcount](#getblockcount) - Get blockchain high in this node
-#### [getblockoperation](#getblockoperation) - Get an operation of the block information
-#### [getaccountoperations](#getaccountoperations) - Get operations made to an account
-#### [getpendings](#getpendings) - Get pendings operations to be included in the blockchain
-#### [findoperation](#findoperation) - Finds an operation by "ophash"
-#### [sendto](#sendto) - Executes a transaction
-#### [changekey](#changekey) - Executes a change key over an account
-#### [nodestatus](#nodestatus) - Returns node status
-#### [encodepubkey](#encodepubkey) - Encodes a public key
-#### [decodepubkey](#decodepubkey) - Decodes a public key
-#### [payloadencrypt](#payloadencrypt) - Encrypts a text
-#### [payloaddecrypt](#payloaddecrypt) - Decrypts a text
-#### [getconnections](#getconnections) - Lists all active connections of this node
-#### [addnewkey](#addnewkey) - Adds a new key to the Wallet
-#### [unlock](#unlock) - Unlocks the Wallet
-#### [stopnode](#stopnode) - Stops the node
-#### [startnode](#startnode) - Starts the node
+- [addnode](#addnode) - Adds a node to connect  
+- [getaccount](#getaccount) - Get an account information
+- [getwalletaccounts](#getwalletaccounts) - Get available wallet accounts information
+- [getwalletpubkeys](#getwalletpubkeys) - Get wallet public keys
+- [getblock](#getblock) - Get block information
+- [getblockcount](#getblockcount) - Get blockchain high in this node
+- [getblockoperation](#getblockoperation) - Get an operation of the block information
+- [getaccountoperations](#getaccountoperations) - Get operations made to an account
+- [getpendings](#getpendings) - Get pendings operations to be included in the blockchain
+- [findoperation](#findoperation) - Finds an operation by "ophash"
+- [sendto](#sendto) - Executes a transaction
+- [changekey](#changekey) - Executes a change key over an account
+- [nodestatus](#nodestatus) - Returns node status
+- [encodepubkey](#encodepubkey) - Encodes a public key
+- [decodepubkey](#decodepubkey) - Decodes a public key
+- [payloadencrypt](#payloadencrypt) - Encrypts a text
+- [payloaddecrypt](#payloaddecrypt) - Decrypts a text
+- [getconnections](#getconnections) - Lists all active connections of this node
+- [addnewkey](#addnewkey) - Adds a new key to the Wallet
+- [unlock](#unlock) - Unlocks the Wallet
+- [stopnode](#stopnode) - Stops the node
+- [startnode](#startnode) - Starts the node
 
   
 ### addnode  
@@ -165,7 +168,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"addnode","params":{"nodes":"123.
 
 ### getaccount  
 
-Returns a JSON Object with account information including pending operations not included in blockchain yet but affecting this account.  
+Returns a JSON Object with account information including pending operations not included in blockchain yet, but affecting this account.  
 **Tip:** _To know if there are pending operations, must look at `updated_b` param. It tells last block that modified this account. If this number is equal to blockchain blocks then this account is affected by pending operations (send/receive or change key)_  
 
 ##### Params  
