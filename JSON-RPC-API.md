@@ -108,9 +108,35 @@ JSON-RPC Error codes will be in a JSON-Object in this format:
 
 
  
-### JSON CALLS  
+## JSON CALLS  
   
 All calls will be using http transport protocol and JSON will be passed by POST
+
+### JSON-RPC methods list
+
+#### [addnode](#addnode) - Adds a node to connect  
+#### [getaccount](#getaccount) - Get an account information
+#### [getwalletaccounts](#getwalletaccounts) - Get available wallet accounts information
+#### [getwalletpubkeys](#getwalletpubkeys) - Get wallet public keys
+#### [getblock](#getblock) - Get block information
+#### [getblockcount](#getblockcount) - Get blockchain high in this node
+#### [getblockoperation](#getblockoperation) - Get an operation of the block information
+#### [getaccountoperations](#getaccountoperations) - Get operations made to an account
+#### [getpendings](#getpendings) - Get pendings operations to be included in the blockchain
+#### [findoperation](#findoperation) - Finds an operation by "ophash"
+#### [sendto](#sendto) - Executes a transaction
+#### [changekey](#changekey) - Executes a change key over an account
+#### [nodestatus](#nodestatus) - Returns node status
+#### [encodepubkey](#encodepubkey) - Encodes a public key
+#### [decodepubkey](#decodepubkey) - Decodes a public key
+#### [payloadencrypt](#payloadencrypt) - Encrypts a text
+#### [payloaddecrypt](#payloaddecrypt) - Decrypts a text
+#### [getconnections](#getconnections) - Lists all active connections of this node
+#### [addnewkey](#addnewkey) - Adds a new key to the Wallet
+#### [unlock](#unlock) - Unlocks the Wallet
+#### [stopnode](#stopnode) - Stops the node
+#### [startnode](#startnode) - Starts the node
+
   
 ### addnode  
   
@@ -763,7 +789,7 @@ Returns a JSON Object with public key information:
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"decodepubkey","params":{"CA0220000E60B6F76778CFE8678E30369BA7B2C38D0EC93FC3F39E61468E29FEC39F13BF2000572EDE3C44CF00FF86AFF651474D53CCBDF86B953F1ECE5FB8FC7BB6FA16F114","id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"decodepubkey","params":{"enc_pubkey":"CA0220000E60B6F76778CFE8678E30369BA7B2C38D0EC93FC3F39E61468E29FEC39F13BF2000572EDE3C44CF00FF86AFF651474D53CCBDF86B953F1ECE5FB8FC7BB6FA16F114","id":123}'
 
 // Result
 {
@@ -779,30 +805,179 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"decodepubkey","params":{"CA02200
 
 ### payloadencrypt
 
-**TODO**
+Encrypt a text "paylad" using "payload_method"
 
+##### Params
+
+- `payload` : HEXASTRING - Text to encrypt in hexadecimal format
+- `payload_method` : String - Can be one of:
+  - none
+  - pubkey : Using a Publick Key. Only owner of this private key will be able to read it. Must provide `enc_pubkey` param. See [decodepubkey](#decodepubkey) or [encodepubkey](#encodepubkey)
+    - `enc_pubkey` : HEXASTRING - 
+  - aes : Using a Password. Must provide `pwd` param
+    - `pwd` : String
+  
+##### Result
+
+Returns a HEXASTRING with encrypted payload
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"payloadencrypt","params":{"payload":"444F444F","payload_method":"aes","pwd":"mypassword"},"id":123}'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":"53616C7465645F5F8312C92E9BFFD6068ADA9F2F7CEA90505B50CE2CAE995C28"
+}
+```
+  
 ### payloaddecrypt
+
+Returns a HEXASTRING with decrypted text (a payload) using private keys in the wallet or a list of Passwords (used in "aes" encryption)
+
+##### Params
+
+- `payload`:HEXASTRING - Encrypted data
+- `pwds`: JSON Array of Strings (optional)
+
+##### Result
+
+- `result` : Boolean 
+- `enc_payload` : HEXASTRING - Same value than param `payload` sent
+- `unenc_payload` : String - Unencoded value in readable format (no HEXASTRING)
+- `payload_method` : String - "key" or "pwd"
+- `enc_pubkey` : HEXASTRING - Encoded public key used to decrypt when method = "key"
+- `pwd` : String - String value used to decrypt when method = "pwd"
+Note:
+- If using one of private keys is able to decrypt `payload` then returns value "key" in `payload_method` and `enc_pubkey` contains encoded public key in HEXASTRING
+- If using one of passwords to decrypt `payload` then returns value "pwd" in `payload_method` and `pwd` contains password used
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"payloaddecrypt","params":{"payload":"53616C7465645F5F8312C92E9BFFD6068ADA9F2F7CEA90505B50CE2CAE995C28","pwds":["mypassword","otherpwd"]},"id":123}'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":{
+    "result":true,
+	"enc_payload":"53616C7465645F5F8312C92E9BFFD6068ADA9F2F7CEA90505B50CE2CAE995C28",
+	"unenc_payload":"DODO",
+	"payload_method":"pwd",
+	"pwd":"mypassword"
+  }
+}
+```
 
 ### getconnections
 
+Returns a JSON Array with [Connection Objects](#connection-object)
+
 ### addnewkey
+
+Creates a new Private key and sotres it on the wallet, returning an enc_pubkey value
+
+##### Params
+- `ec_nid` : Integer - One of 
+  - 714 = secp256k1
+  - 715 = secp384r1
+  - 729 = secp283k1
+  - 716 = secp521r1
+- `name` : String - Name to alias this new private key
+
+##### Result
+
+HEXASTRING containing an encoded public key (See [decodepubkey](#decodepubkey) )
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"addnewkey","params":{"ec_nid":729,"name":"My new key"},"id":123}'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":"D902240006ECEFF2AFDAF182F77BCC0E1316C99680C5221BE08A3AB58A43C52B298057FCE594CD33240003AEA36BBB9A82DFECA7D30CE33503FED96CC1AA16AF5F80BA0836CD4AF28F4716253237"
+}
+```
+
 
 ### unlock
 
+Unlocks a locked Wallet using "pwd" param
+
+##### Params
+- `pwd` : String;
+
+##### Result
+
+Returns a Boolean indicating if Wallet is unlocked after using `pwd` password
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"unlock","params":{"pwd":"mypassword"},"id":123}'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":true
+}
+```
+
 ### stopnode
+
+Stops the node and the server. Closes all connections
+
+##### Params
+
+(none)
+
+##### Result
+
+Boolean "true"
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"stopnode","id":123}'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":true
+}
+```
 
 ### startnode
 
+Starts the node and the server. Starts connection process
 
+##### Params
 
+(none)
 
+##### Result
 
+Boolean "true"
 
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"startnode","id":123}'
 
-
-
-TODO
-
-```bash
-TODO
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":true
+}
 ```
