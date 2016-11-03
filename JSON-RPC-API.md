@@ -74,6 +74,7 @@ An "Operation object" is a JSON object with information about an operation. Fiel
 - `amount` : PASCURRENCY - Amount of coins transferred from `sender_account` to `dest_account` (Only apply when `optype`=1)
 - `fee` : PASCURRENCY - Fee of this operation
 - `balance` : PASCURRENCY - Balance of `account` after this block is introduced in the Blockchain
+  - Note: `balance` is a calculation based on current safebox account balance and previous operations, it's only returned on pending operations and account operations
 - `sender_account` : Integer - Sender account in a transaction (`optype` = 1)
 - `dest_account` : Integer - Destination account in a transaction (`optype` = 1)
 - `enc_pubkey` : HEXASTRING - Encoded public key in a change key operation (`optype` = 2). See [decodepubkey](#decodepubkey)
@@ -124,6 +125,7 @@ All calls will be using http transport protocol and JSON will be passed by POST
 - [getblock](#getblock) - Get block information
 - [getblockcount](#getblockcount) - Get blockchain high in this node
 - [getblockoperation](#getblockoperation) - Get an operation of the block information
+- [getblockoperations](#getblockoperations) - Get all operations of specified block 
 - [getaccountoperations](#getaccountoperations) - Get operations made to an account
 - [getpendings](#getpendings) - Get pendings operations to be included in the blockchain
 - [findoperation](#findoperation) - Finds an operation by "ophash"
@@ -321,12 +323,17 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getblock","params":{"block":8888
 
 ### getblocks
 
-Returns a JSON Array with blocks information from "start" to "end"
+Returns a JSON Array with blocks information from "start" to "end" (or "last" n blocks)
+Blocks are returned in DESCENDING order
 See [getblock](#getblock) 
 
 ##### Params  
-- `start` : Integer
-- `end` : Integers
+
+- `last` : Integer - Last n blocks in the blockchain (n>0 and n<=1000)
+- `start` : Integer 
+- `end` : Integers 
+Note: Must use param `last` alone, or `start` and `end`
+
 
 ### getblockcount  
 
@@ -385,9 +392,49 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getblockoperation","params":{"bl
 }
 ```
 
+### getblockoperations
+
+Returns a JSON Array with all operations of specified block
+Operations are returned in DESCENDING order
+
+##### Params  
+- `block` : Integer - Block number
+  
+##### Result  
+
+Returns a JSON Array with "[Operation Object](#operation-object)" items
+
+##### Example  
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getblockoperations","params":{"block":8888},"id":123}'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result": [{
+    "block":8888,
+	"opblock":0,
+	"optype":1,
+	"time":1473161258,
+	"account":43905,
+	"optxt":"Transaction Sent to 40511-95",
+	"amount":-100,
+	"fee":0,
+	"balance":0,
+	"payload":"",
+	"dest_account":40511,
+	"ophash":"B822000081AB0000010000003032333646444430344246334637414434413042"
+  }]
+}
+```
+
 ### getaccountoperations
 
 Return a JSON Array with "[Operation Object](#operation-object)" items. Operations made over an account
+Operations are returned in DESCENDING order
 
 ##### Params
 - `account` : Integer - Account number (0..accounts count-1)
