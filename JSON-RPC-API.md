@@ -21,6 +21,27 @@ It means that:
 - If JSON is not JSON RPC Standard 2.0 compliant, will be rejected without response
 - If JSON does not have a valid "id" value will not be processed and rejected without response
 
+### Http POST calls
+
+All calls will be using HTTP protocol (HTTP 1.1) and passing JSON calls by POST at port 4003
+- Protocol: HTTP v1.1
+- Port: 4003
+- Http method: POST
+
+### Example
+```js
+// Request at server at localhost. Method "getblockcount" (Returns block count of the PascalCoin network)
+curl -X POST --data '{"jsonrpc":"2.0","method":"getblockcount","id":123}' http://localhost:4003
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result": 26724
+}
+```
+
+
 ### Data types  
 
 RPC Calls could include/return this data types:
@@ -139,6 +160,7 @@ All calls will be using http transport protocol and JSON will be passed by POST
 - [getconnections](#getconnections) - Lists all active connections of this node
 - [addnewkey](#addnewkey) - Adds a new key to the Wallet
 - [unlock](#unlock) - Unlocks the Wallet
+- [setwalletpassword](#setwalletpassword) - Changes wallet password
 - [stopnode](#stopnode) - Stops the node
 - [startnode](#startnode) - Starts the node
 
@@ -979,6 +1001,50 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"unlock","params":{"pwd":"mypassw
   "jsonrpc":"2.0",
   "id":123,
   "result":true
+}
+```
+
+### setwalletpassword
+
+Changes the password of the Wallet. (Must be previously unlocked)
+Note: If `pwd` param is empty string, then wallet will be not protected by password
+
+##### Params
+
+- `pwd` : String - New password
+
+##### Result
+
+Returns a Boolean if Wallet password changed with new `pwd` password
+
+##### Example  
+
+Valid example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"setwalletpassword","params":{"pwd":"myNEWpassword"},"id":123}'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":true
+}
+```
+
+Error example (Wallet password protected)
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"setwalletpassword","params":{"pwd":"myNEWpassword"},"id":123}'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "error":{
+    "code":1015,
+	"message":"Wallet is password protected. Unlock first"
+	}
 }
 ```
 
