@@ -10,8 +10,12 @@ The first Alt-coin designed to work **without** a historical operations requirem
 
 This is **NOT** a variation of the "mini-blockchain" system. It's a new method to work without needing the blockchain.  
   
-**_Technically, Pascal Coin uses a SafeBox hash, modified each time a new block is generated in the blockchain. When this happens, SafeBox is updated with block operations, and then generates a new "SafeBox hash". After this, the entire blockchain could be deleted without losing double spending efficiency, because the balance of each account is included in the SafeBox hash. SafeBox size is growing, but only 5 new accounts are created per block to control the size._  **
-  
+_Technically, Pascal Coin uses a SafeBox hash, modified each time a new block is generated in the blockchain. When this happens, SafeBox is updated with block operations, and then generates a new "SafeBox hash". After this, the entire blockchain could be deleted without losing double spending efficiency, because the balance of each account is included in the SafeBox hash. SafeBox size is growing, but only 5 new accounts are created per block to control the size._
+
+## Pascal Coin is cryptocurrency for humans, not only for geeks  
+
+**Pascal Coin is the more "easy to understand" and "easy to work with" Crypto coin created, because it is very similar to a bank. Using "easy to remember" accounts instead of cryptographic address, and everybody will want to have a personal account to receive/send coins.**
+
 The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.  
 [Read White Paper Here](https://github.com/PascalCoin/PascalCoin/blob/master/PascalCoin%20White%20Paper%20-%20EN.pdf)
   
