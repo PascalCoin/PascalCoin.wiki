@@ -24,7 +24,7 @@ In May 2016, the concept was designed and coding began, writing the White Paper 
 
 In July 2016, the first beta version was released. Pascal Coin creator published a White Paper explaining the concept.
 
-On August 11, 2016, Pascal Coin genesis block was generated and author published source code and wallet installer at GitHub and SourceForge, and explained it at Bitcoin freenode forum. Few hours later started a thread at [BitCoinTalk](https://bitcointalk.org/index.php?topic=1583719.0) explaining it. 
+On August 11, 2016, Pascal Coin genesis block was generated and author published source code and wallet installer on GitHub and SourceForge, and explained it at Bitcoin freenode forum. Few hours later started a thread at [BitCoinTalk](https://bitcointalk.org/index.php?topic=1583719.0) explaining it. 
 
 ### Who created Pascal Coin and why
 Pascal Coin was created by [Albert Molina](mailto:bpascalblockchain@gmail.com)  
