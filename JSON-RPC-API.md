@@ -6,20 +6,20 @@
 
 
 ## JSON Data format
-In order to work properly with Pascal Coin node, you must follow this instructions:
+In order to work properly with Pascal Coin, you must follow these instructions:
 
 ### JSON RPC standard 2.0  
 
-We will use (by default) pure [JSON RPC](http://www.jsonrpc.org/specification) 2.0 standard  
-It means that:
+We use (by default) pure [JSON RPC](http://www.jsonrpc.org/specification) 2.0 standard  
+This means that:
 - **Every call MUST include 3 params**: {"jsonrpc": "2.0", "method": "XXX", "id": YYY}
   - jsonrpc : String value = "2.0"
   - method : String value, name of the method to call
   - id : Integer value
 - Optionally can contain another param called "params" holding an object. Inside we will include params to send to the method
   - {"jsonrpc": "2.0", "method": "XXX", "id": YYY, **"params":{"p1":" ","p2":" "}**}
-- If JSON is not JSON RPC Standard 2.0 compliant, will be rejected without response
-- If JSON does not have a valid "id" value will not be processed and rejected without response
+- If JSON is not JSON RPC Standard 2.0 compliant, it will be rejected without a response.
+- If JSON does not have a valid "id" value it will not be processed and rejected without a response.
 
 ### Http POST calls
 
@@ -30,7 +30,7 @@ All calls will be using HTTP protocol (HTTP 1.1) and passing JSON calls by POST 
 
 ### Example
 ```js
-// Request at server at localhost. Method "getblockcount" (Returns block count of the PascalCoin network)
+// Request to server at localhost. Method "getblockcount" (Returns block count of the PascalCoin network)
 curl -X POST --data '{"jsonrpc":"2.0","method":"getblockcount","id":123}' http://localhost:4003
 
 // Result
@@ -44,10 +44,10 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getblockcount","id":123}' http:/
 
 ### Data types  
 
-RPC Calls could include/return this data types:
+RPC Calls could include/return these data types:
 - Integers, strings, boolean (true or false) or null
-- HEXASTRING: String that contains an hexadecimal value (ex. "4423A39C"). An hexadecimal string is allways even character length
-- PASCURRENCY: PascalCoin currency is a maximum 4 decimal number (ex. 12.1234). Decimal separator is a "." (dot)
+- HEXASTRING: String that contains an hexadecimal value (ex. "4423A39C"). An hexadecimal string is always an even character length.
+- PASCURRENCY: Pascal Coin currency is a maximum 4 decimal number (ex. 12.1234). Decimal separator is a "." (dot)
 - JSON "specific" Objects: List of some objects returned by RPC calls and used for many methods: (See each method to know which object returns)  
 
 #### Account Object  
@@ -57,7 +57,7 @@ An "Account object" is a JSON object with information about an account. Fields a
 - `enc_pubkey` : HEXASTRING - Encoded public key value (See [decodepubkey](#decodepubkey) )
 - `balance` : PASCURRENCY - Account balance
 - `n_operation` : Integer - Operations made by this account _(Note: When an account receives a transaction, n_operation is not changed)_
-- `updated_b` Integer - Last block that updated this account. If equal to blockchain blocks count means that has pending operations to be included to the blockchain  
+- `updated_b` Integer - Last block that updated this account. If equal to blockchain blocks count it means that it has pending operations to be included to the blockchain  
   
 #### Block Object  
   
