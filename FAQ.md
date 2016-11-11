@@ -101,7 +101,7 @@ An account can only be operated by a private key. Account's owners can change th
 Basically, an exchange lists coins due to 2 factors:
 - Easy to implement  
 - Demand  
-Obviously Pascal Coin is not easy to implement because is a new concept, and because an exchange cannot generate accounts by itself.  
+Obviously Pascal Coin is not easy to implement because it's a new concept, and because an exchange cannot generate accounts by itself.  
 Perhaps in the future we will see Pascal Coin listed, but before that they must provide a mechanism to buy/sell accounts. (trade)  
 
 ### Does PascalCoin provide a RPC method to interact with?  
