@@ -19,8 +19,10 @@ PascalCoin wasn't designed to be "more anonymous" than Bitcoin, just more "easy 
 Other altcoins claims to be anonymous, perhaps they are more difficult to control, but no doubt that everything that happens in real world (for example, exchanging a cryptocoin for fiat money) is not anonymous. If you want to stay anonymous forever, better to trade with fiat and only fiat money, saving it at your home  
 
 ### When PascalCoin was designed/started 
-In July 2016, PascalCoin author published a White Paper explaining this concept  
-In August 11, 2016, PascalCoin genesis block was generated and author published source code and wallet installer at GitHub and SourceForge. Next day started a thread at [BitCoinTalk](https://bitcointalk.org/index.php?topic=1583719.0) explaining it. 
+In July 2016, PascalCoin author published a White Paper explaining this concept.  
+In May, concept was designed and started coding it, writting White Paper while was writting Pascal code.  
+In July, first beta version was running. Finally, on August 11, first version was released.  
+Finally in August 11, 2016, PascalCoin genesis block was generated and author published source code and wallet installer at GitHub and SourceForge, and explained it at Bitcoin freenode forum. Few hours later started a thread at [BitCoinTalk](https://bitcointalk.org/index.php?topic=1583719.0) explaining it. 
 
 ### Who created PascalCoin and why
 PascalCoin was created by [Albert Molina](mailto:bpascalblockchain@gmail.com)  
@@ -28,10 +30,8 @@ Author didn't know anything about cryptocurrency before 2014. When discovered Bi
   
 In 2016, after some time thinking in cryptocurrency, decided to write a cryptocoin by itself using Pascal language, **so without using Bitcoin original source code**, and designed PascalCoin concept improving some BitCoin issues:  
 - BlockChain size: In bitcoin, blockchain is mandatory to check double spend. So blockchain size is increasing on each block and all nodes must have all blockchain to work  
-- Easy to understand. A lot of people don't understand how it works, and is difficult to explain for non technical people... Crypto keys, address... Wallet is difficult to understand...
+- Is not Easy to understand. A lot of people don't understand how it works, and is difficult to explain for non technical people... Crypto keys, address... Wallet is difficult to understand...
 - Lost keys: In bitcoin (and all other alt-coins too) if somebody looses it's crypto private key, money is lost forever, causing coins in circulation not easy to count    
-In May 2016, concept was designed and started coding it, writting White Paper while was writting Pascal code.  
-In July, first beta version was running. Finally, on August 11, first version was released.  
 
 ### The concept proposed by PascalCoin
 To avoid issues detected at bitcoin, PascalCoin proposes:
