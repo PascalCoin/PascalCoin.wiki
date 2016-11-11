@@ -6,10 +6,17 @@
 **PascalCoin is designed to work very similar than a bank.**  
 In a bank, you have ordinal account numbers and on each account you have a balance and you can see all movements (receive/send) with an item or movement concept (in PascalCoin called payload)  
 - Address in Bitcoin: 16K3HCZRhFUtM8GdWRcfKeaa6KsuyxZaYk
-- Account in PascalCoin: **0-10** or **21926-74** or **132706-50**  (_Note: Last 2 numbers after "-" are a checksum_)  
-In PascalCoin is basically the same concept, but the difference is that everybody who has a wallet is a P2P node and the accounts safebox is synchronized with other nodes, so it's impossible to attack the database server bank because all nodes has the database included  
+- Account in PascalCoin: **0-10** or **21926-74** or **132706-50**  
+(_Note: Last 2 numbers after "-" are a checksum_)  
+
+PascalCoin is basically the same concept, but the difference is that everybody who has a wallet is a P2P node and the accounts safebox is synchronized with other nodes, so it's impossible to attack the database server bank because all nodes has the database included  
 Also, blockchain technology and cryptography, ensures that your accounts are safe, because use same technology than Bitcoin  
 **Easy to use, easy to understand**
+
+### Is PascalCoin anonymous?
+It's so anonymous like Bitcoin and major altcoins  
+PascalCoin wasn't designed to be "more anonymous" than Bitcoin, just more "easy to use" and "easy to understand"  
+Other altcoins claims to be anonymous, perhaps they are more difficult to control, but no doubt that everything that happens in real world (for example, exchanging a cryptocoin for fiat money) is not anonymous. If you want to stay anonymous forever, better to trade with fiat and only fiat money, saving it at your home  
 
 ### When PascalCoin was designed/started 
 In July 2016, PascalCoin author published a White Paper explaining this concept  
