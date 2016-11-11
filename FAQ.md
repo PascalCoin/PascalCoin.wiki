@@ -40,7 +40,7 @@ To avoid issues detected with bitcoin, Pascal Coin proposes:
 - A safebox with a safebox hash:
   - Safebox has accounts inside, each account has a key and a balance.
     - Only the account key's owner will be able to make operations with this account.
-  - Every new block of the blockchain adds 5 accounts to the blockchain, first one with reward for miner, the other 4 are empty accounts.
+  - Every new block of the blockchain adds 5 accounts to the blockchain, the first one includes the mining reward, the other 4 are empty accounts.
   - On each block of the blockchain, a new safebox hash is generated. This allows us to be sure the safebox hash has not been corrupted or manipulated.
 - Thanks to safebox and accounts included in it, size of safebox is controled, increasing a few bytes each block.  
 - Thanks to safebox the balance is included in each block, so the blockchain can be deleted and still work. No need to check past operations to control double spend, just look at the accounts balance. (Like a bank)  
