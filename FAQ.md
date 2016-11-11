@@ -1,108 +1,109 @@
 # FAQ
 
-## About PascalCoin 
+## About Pascal Coin 
 
-### Which is main differences between PascalCoin and other cryptocoins?
-**PascalCoin is designed to work very similar than a bank.**  
-In a bank, you have ordinal account numbers and on each account you have a balance and you can see all movements (receive/send) with an item or movement concept (in PascalCoin called payload)  
+### What are the main differences between Pascal Coin and other crypto's?
+**Pascal Coin is designed to work very similar to a bank.**  
+In a bank, you have ordinal account numbers and on each account you have a transaction ledger (in Pascal Coin called payload)  
 - Address in Bitcoin: 16K3HCZRhFUtM8GdWRcfKeaa6KsuyxZaYk
-- Account in PascalCoin: **0-10** or **21926-74** or **132706-50**  
+- Account in Pascal Coin: **0-10** or **21926-74** or **132706-50**  
 (_Note: Last 2 numbers after "-" are a checksum_)  
 
-PascalCoin is basically the same concept, but the difference is that everybody who has a wallet is a P2P node and the accounts safebox is synchronized with other nodes, so it's impossible to attack the database server bank because all nodes has the database included  
-Also, blockchain technology and cryptography, ensures that your accounts are safe, because use same technology than Bitcoin  
+Pascal Coin is basically the same concept, but the difference is that everybody who has a wallet is a P2P node and the accounts safebox is synchronized with other nodes, so it's impossible to attack the database because all nodes have the database included.
+  
+Also, blockchain technology and cryptography ensures that your accounts are safe.  
 **Easy to use, easy to understand**
 
-### Is PascalCoin anonymous?
-It's so anonymous like Bitcoin and major altcoins  
-PascalCoin wasn't designed to be "more anonymous" than Bitcoin, just more "easy to use" and "easy to understand"  
-Other altcoins claims to be anonymous, perhaps they are more difficult to control, but no doubt that everything that happens in real world (for example, exchanging a cryptocoin for fiat money) is not anonymous. If you want to stay anonymous forever, better to trade with fiat and only fiat money, saving it at your home  
+### Is Pascal Coin anonymous?
+It's as anonymous as other crypto's like Bitcoin and major altcoins.  
+Pascal Coin wasn't designed to be "more anonymous" than Bitcoin, just more "easy to use" and "easy to understand"  
+Other altcoins claim to be anonymous, perhaps they are more difficult to control, but no doubt that everything that happens in real world (for example, exchanging a cryptocoin for fiat money) is not anonymous. If you want to stay anonymous forever, better to trade with fiat and only fiat money, saving it at your home.  
 
-### When PascalCoin was designed/started 
-In July 2016, PascalCoin author published a White Paper explaining this concept.  
-In May, concept was designed and started coding it, writting White Paper while was writting Pascal code.  
-In July, first beta version was running. Finally, on August 11, first version was released.  
-Finally in August 11, 2016, PascalCoin genesis block was generated and author published source code and wallet installer at GitHub and SourceForge, and explained it at Bitcoin freenode forum. Few hours later started a thread at [BitCoinTalk](https://bitcointalk.org/index.php?topic=1583719.0) explaining it. 
+### When was Pascal Coin created? 
+July 2016, PascalCoin author published a White Paper explaining the concept.  
+In May, the concept was designed and coding began, writing the White Paper while writing the Pascal code.  
+In July, the first beta version was released. 
+On August 11, 2016, Pascal Coin genesis block was generated and author published source code and wallet installer at GitHub and SourceForge, and explained it at Bitcoin freenode forum. Few hours later started a thread at [BitCoinTalk](https://bitcointalk.org/index.php?topic=1583719.0) explaining it. 
 
-### Who created PascalCoin and why
-PascalCoin was created by [Albert Molina](mailto:bpascalblockchain@gmail.com)  
-Author didn't know anything about cryptocurrency before 2014. When discovered Bitcoin in 2014, wanted to study it's technology, but all source code was made using "C++" language. Albert was not expertise in "C" language, due he was a "Pascal" developer, abandoning it.   
+### Who created Pascal Coin and why
+Pascal Coin was created by [Albert Molina](mailto:bpascalblockchain@gmail.com)  
+Author didn't know anything about cryptocurrency before 2014. When he discovered Bitcoin in 2014, he wanted to study it's technology, but all source code was made using "C++" language. Albert was not an expert in "C" language, but he was a "Pascal" developer, so he couldn't understand it.   
   
-In 2016, after some time thinking in cryptocurrency, decided to write a cryptocoin by itself using Pascal language, **so without using Bitcoin original source code**, and designed PascalCoin concept improving some BitCoin issues:  
-- BlockChain size: In bitcoin, blockchain is mandatory to check double spend. So blockchain size is increasing on each block and all nodes must have all blockchain to work  
-- Is not Easy to understand. A lot of people don't understand how it works, and is difficult to explain for non technical people... Crypto keys, address... Wallet is difficult to understand...
-- Lost keys: In bitcoin (and all other alt-coins too) if somebody looses it's crypto private key, money is lost forever, causing coins in circulation not easy to count    
+In 2016, after some time thinking about cryptocurrency he decided to create a cryptocoin using the Pascal language, **without using Bitcoin's original source code**, and designed the Pascal Coin concept improving some Bitcoin issues:  
+- Blockchain size: In bitcoin, the blockchain is mandatory to check double spend. So the blockchain size is increasing on each block and all nodes must have the blockchain to work  
+- Bitcoin was not easy to understand. A lot of people don't understand how it works, and it's difficult to explain for non technical people... Crypto keys, address... Wallet is difficult to understand...
+- Lost keys: In bitcoin (and all other alt-coins too) if somebody loses their crypto private key, money is lost forever, causing coins in circulation to be reduced.    
 
-### The concept proposed by PascalCoin
-To avoid issues detected at bitcoin, PascalCoin proposes:
+### The concept proposed by Pascal Coin
+To avoid issues detected with bitcoin, Pascal Coin proposes:
 - A safebox with a safebox hash:
-  - Safebox has accounts inside, each account has a key and a balance
-    - Only account key's owner will be able to make operations with this account
-  - Every new block of the blockchain adds 5 accounts to the blockchain, first one with reward for miner, other 4 are empty accounts
-  - On each blockchain, a new safebox hash is generated. This allows to be secure that safebox has not been corrupted or manipulated
-- Thanks to safebox and accounts included in it, size of safebox is controled, increasing in few bytes each blocksize  
-- Thanks to safebox and balance included in each account, blockchain can be deleted at all. Don't need to check past operations to control double spend, just look at accounts balance. (Like a bank)  
+  - Safebox has accounts inside, each account has a key and a balance.
+    - Only the account key's owner will be able to make operations with this account.
+  - Every new block of the blockchain adds 5 accounts to the blockchain, first one with reward for miner, the other 4 are empty accounts.
+  - On each block of the blockchain, a new safebox hash is generated. This allows us to be sure the safebox hash has not been corrupted or manipulated.
+- Thanks to safebox and accounts included in it, size of safebox is controled, increasing a few bytes each block.  
+- Thanks to safebox the balance is included in each block, so the blockchain can be deleted and still work. No need to check past operations to control double spend, just look at the accounts balance. (Like a bank)  
   
 ## About operations
 
 ### Operations that can be made with an account
-One account can do 3 kind of operations:
+One account can do 3 kinds of operations:
 - Send transaction to a destination account
 - Change key of an account
-  - Key can be other from your wallet or to a new owner's
+  - Key can be either from your wallet or to a new owner's
 - Recover coins (lost keys)
 
 ### What is recover coins (lost keys) operation
-When an account has no made any operation for previous 420480 blocks, it is considered that his owner's has lost it's account key.  
-To prevent lost coins in circulation, this method allows a miner to recover inactive accounts balance like a mining fee  
-This will only happen if in previous 4 years (estimation) an account with positive balance (>0) has not made any operation  
+When an account has not made any operations for previous 420480 blocks, it is considered that this owner has lost their account key.  
+To prevent lost coins from being kept out of circulation, this method allows a miner to recover an inactive accounts balance like a mining fee.  
+This will only happen if in the previous 4 years (estimation) an account with positive balance (>0) has not made any operations.  
 Account key will remain equal, only balance is recovered (so, account will be lost forever until it's owner recovers it's private key)  
 
-### How long I must wait before receive/send a transaction
+### How long must I wait before I can receive/send a transaction
 When you send a transaction, there are 2 steps:
 - Send the order to other nodes
   - This step is quick, in few seconds all the networks nodes will receive transaction and show it on "pending operations"
   - There is NO guarantee that this operation will be included in the wallet.  
-- Generate a new blockchain with transactions
-  - When a miner node receives a transaction, works to include it in a new blockchain. By average this process happens on each 5 minutes
-  - Due to blockchain technology, it's safer to wait 10, 20 (or more) confirmations prior to consider that this transaction can't be undone
+- Generate a new block with transactions
+  - When a miner node receives a transaction, works to include it in a new blockchain. On average this process takes about 5 minutes.
+  - Due to blockchain technology, it's safer to wait 10, 20 (or more) confirmations prior to considering that this transaction can't be undone.
   
 ## About accounts  
   
-### Can I generate my own account for PascalCoin?
+### Can I generate my own account for Pascal Coin?
 **No**  
-In other cryptocoins you can generate "address" to receive coins.  
-In PascalCoin that's not possible, due address are like accounts and accounts are generated by the blockchain  
-So, main difference, is that **if you don't have a PascalCoin account (mined by yourself or received from other account's owner) you cannot have Pascal coins**  
+In other cryptocoins you can generate an "address" to receive coins.  
+In Pascal Coin that's not possible, address'a are like accounts and accounts are generated by the blockchain.  
+So, the main difference, is that **if you don't have a Pascal Coin account (mined by yourself or received from another account's owner) you cannot have receive Pascal coins**  
 
 ### How I receive an account?
-An account can only be operated by a private key. Account's owners can change the account's key for a new one.
+An account can only be operated by a private key. Account's owners can change the account's key to a new one.
 - You can generate a Private/Public key with your wallet application.
-- You send the **PUBLIC KEY** (Note: private key must be always private and only for you!) to the owner of an account
-- The account's owner changes the key of an account for your new sent public key
-- After this, the owner of the account will be you, and old owner will not have access to operate with this account because he don't know the private key
+- You send the **PUBLIC KEY** (Note: private key must always be kept private and only for you!) to the owner of an account
+- The account's owner changes the key of an account to your new public key.
+- After this, the owner of the account will be you, and old owner will not have access to operate with this account because he doesn't know the private key.
 
 ### How to change the account's key (transfer ownership)
 - Open your wallet
 - Select your account
 - Go to Operations
 - Select:
-  - Change private key: This allows to change your actual private key for another private key you have
-  - Transfer to new owner: This allows to put other's private key to this account.
-    - Put a new public key to this account. (Received public key of new owner)  
+  - Change private key: This allows you to change your actual private key to another private key.
+  - Transfer to new owner: This allows to transfer an account to someones public key.
+    - Put in the person public key. (Received public key of new owner)  
     - Public key can be hexadecimal or an encoded string
 - Execute it
 
 ## About exchanges
 
-### Why PascalCoin is not listed on exchanges (yet)?
+### Why is Pascal Coin is not listed on exchanges (yet)?
 Basically, an exchange lists coins due to 2 factors:
 - Easy to implement  
 - Demand  
-Obviously PascalCoin is not easy to implement because is a new concept of coin, and because an exchange cannot generate accounts by itself.  
-Perhaps in a future we will see PascalCoin listed, but prior, must provide a mechanism to buy/sell accounts (trade)  
+Obviously Pascal Coin is not easy to implement because is a new concept, and because an exchange cannot generate accounts by itself.  
+Perhaps in the future we will see Pascal Coin listed, but before that they must provide a mechanism to buy/sell accounts (trade)  
 
-### PascalCoin provides a RPC method to interact with?  
+### Does PascalCoin provide a RPC method to interact with?  
 
 Yes, please visit [JSON RPC API](https://github.com/PascalCoin/PascalCoin/wiki/JSON-RPC-API)
 
