@@ -14,7 +14,7 @@ _Technically, Pascal Coin uses a SafeBox hash, modified each time a new block is
 
 ## Pascal Coin is cryptocurrency for humans, not only for geeks  
 
-**Pascal Coin is the more "easy to understand" and "easy to work with" Crypto coin created, because it is very similar to a bank. Using "easy to remember" accounts instead of cryptographic address, and everybody will want to have a personal account to receive/send coins.**
+**Pascal Coin is an "easy to understand" and "easy to work with" Crypto, because it is very similar to a bank. Using "easy to remember" accounts instead of cryptographic address, and everybody will need have a personal account to receive/send coins.**
 
 The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.  
 [Read White Paper Here](https://github.com/PascalCoin/PascalCoin/blob/master/PascalCoin%20White%20Paper%20-%20EN.pdf)
