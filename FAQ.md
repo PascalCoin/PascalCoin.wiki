@@ -25,13 +25,24 @@ In August 11, 2016, PascalCoin genesis block was generated and author published 
 ### Who created PascalCoin and why
 PascalCoin was created by [Albert Molina](mailto:bpascalblockchain@gmail.com)  
 Author didn't know anything about cryptocurrency before 2014. When discovered Bitcoin in 2014, wanted to study it's technology, but all source code was made using "C++" language. Albert was not expertise in "C" language, due he was a "Pascal" developer, abandoning it.   
-In 2016, after some time thinking in cryptocurrency, decided to write a cryptocoin by itself using Pascal language, **so without using Bitcoin original source code**, and designed PascalCoin concept improving some BitCoin issues: 
-- BlockChain size: In bitcoin, blockchain is mandatory to check double send. So blockchain size is increasing on each block and all nodes must have all blockchain to work
+  
+In 2016, after some time thinking in cryptocurrency, decided to write a cryptocoin by itself using Pascal language, **so without using Bitcoin original source code**, and designed PascalCoin concept improving some BitCoin issues:  
+- BlockChain size: In bitcoin, blockchain is mandatory to check double spend. So blockchain size is increasing on each block and all nodes must have all blockchain to work  
 - Easy to understand. A lot of people don't understand how it works, and is difficult to explain for non technical people... Crypto keys, address... Wallet is difficult to understand...
 - Lost keys: In bitcoin (and all other alt-coins too) if somebody looses it's crypto private key, money is lost forever, causing coins in circulation not easy to count    
 In May 2016, concept was designed and started coding it, writting White Paper while was writting Pascal code.  
 In July, first beta version was running. Finally, on August 11, first version was released.  
 
+### The concept proposed by PascalCoin
+To avoid issued detected at bitcoin, PascalCoin proposes:
+- A safebox with a safebox hash:
+  - Safebox has accounts inside, each account has a key and a balance
+    - Only account key's owner will be able to make operations with this account
+  - Every new block of the blockchain adds 5 accounts to the blockchain, first one with reward for miner, other 4 are empty accounts
+  - On each blockchain, a new safebox hash is generated. This allows to be secure that safebox has not been corrupted or manipulated
+- Thanks to safebox and accounts included in it, size of safebox is controled, increasing in few bytes each blocksize  
+- Thanks to safebox and balance included in each account, blockchain can be deleted at all. Don't need to check past operations to control double spend, just look at accounts balance. (Like a bank)  
+  
 ## About operations
 
 ### Operations that can be made with an account
