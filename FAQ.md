@@ -4,7 +4,7 @@
 
 ### What are the main differences between Pascal Coin and other crypto's?
 **Pascal Coin is designed to work very similar to a bank.**  
-In a bank, you have ordinal account numbers and on each account you have a transaction ledger (in Pascal Coin called payload)  
+In a bank, you have ordinal account numbers and on each account you have a transaction ledger (in Pascal Coin it's called payload)  
 - Address in Bitcoin: 16K3HCZRhFUtM8GdWRcfKeaa6KsuyxZaYk
 - Account in Pascal Coin: **0-10** or **21926-74** or **132706-50**  
 (_Note: Last 2 numbers after "-" are a checksum_)  
