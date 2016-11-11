@@ -16,7 +16,7 @@ Also, blockchain technology and cryptography ensures that your accounts are safe
 
 ### Is Pascal Coin anonymous?
 It's as anonymous as other crypto's like Bitcoin and major altcoins.  
-Pascal Coin wasn't designed to be "more anonymous" than Bitcoin, just more "easy to use" and "easy to understand"  
+Pascal Coin wasn't designed to be "more anonymous" than Bitcoin, just "easier to use" and "easier to understand"  
 Other altcoins claim to be anonymous, perhaps they are more difficult to control, but no doubt everything that happens in the real world (for example, exchanging a cryptocoin for fiat money) is not anonymous. If you want to stay anonymous forever, you're better to trade with fiat and only fiat money, saving it at your home.  
 
 ### When was Pascal Coin created?   
