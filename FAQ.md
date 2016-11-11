@@ -3,10 +3,12 @@
 ## About PascalCoin 
 
 ### Which is main differences between PascalCoin and other cryptocoins?
-PascalCoin is designed to work very similar than a bank.
+**PascalCoin is designed to work very similar than a bank.**  
 In a bank, you have ordinal account numbers and on each account you have a balance and you can see all movements (receive/send) with an item or movement concept (in PascalCoin called payload)  
+- Address in Bitcoin: 16K3HCZRhFUtM8GdWRcfKeaa6KsuyxZaYk
+- Account in PascalCoin: **0-10** or **21926-74** or **132706-50**  (_Note: Last 2 numbers after "-" are a checksum_)
 In PascalCoin is basically the same concept, but the difference is that everybody who has a wallet is a P2P node and the accounts safebox is synchronized with other nodes, so it's impossible to attack the database server bank because all nodes has the database included  
-Also, blockchain technology and cryptography, ensures that your accounts are safe, because use same technology than Bitcoin
+Also, blockchain technology and cryptography, ensures that your accounts are safe, because use same technology than Bitcoin  
 **Easy to use, easy to understand**
 
 ### When PascalCoin was designed/started 
@@ -16,7 +18,10 @@ In August 11, 2016, PascalCoin genesis block was generated and author published 
 ### Who created PascalCoin and why
 PascalCoin was created by [Albert Molina](mailto:bpascalblockchain@gmail.com)  
 Author didn't know anything about cryptocurrency before 2014. When discovered Bitcoin in 2014, wanted to study it's technology, but all source code was made using "C++" language. Albert was not expertise in "C" language, due he was a "Pascal" developer, abandoning it.   
-In 2016, after some time thinking in cryptocurrency, decided to write a cryptocoin by itself using Pascal language, **so without using Bitcoin original source code**, and designed PascalCoin concept improving some BitCoin issues: BlockChain size and lost keys  
+In 2016, after some time thinking in cryptocurrency, decided to write a cryptocoin by itself using Pascal language, **so without using Bitcoin original source code**, and designed PascalCoin concept improving some BitCoin issues: 
+- BlockChain size: In bitcoin, blockchain is mandatory to check double send. So blockchain size is increasing on each block and all nodes must have all blockchain to work
+- Easy to understand. A lot of people don't understand how it works, and is difficult to explain for non technical people... Crypto keys, address... Wallet is difficult to understand...
+- Lost keys: In bitcoin (and all other alt-coins too) if somebody looses it's crypto private key, money is lost forever, causing coins in circulation not easy to count    
 In May 2016, concept was designed and started coding it, writting White Paper while was writting Pascal code.  
 In July, first beta version was running. Finally, on August 11, first version was released.  
 
@@ -67,3 +72,16 @@ An account can only be operated by a private key. Account's owners can change th
   - Transfer to new owner: This allows to put other's private key to this account. If you don't new private key, you will lost account's ownership
     - Put a new public key to this account. Public key can be hexadecimal or an encoded string
     - Execute it
+
+## About exchanges
+
+### Why PascalCoin is not listed on exchanges (yet)?
+Basically, an exchange lists coins due to 2 factors:
+- Easy to implement
+- Demand
+Obviously PascalCoin is not easy to implement because is a new concept of coin, and because an exchange cannot generate accounts by itself.  
+Perhaps in a future we will see PascalCoin listed, but prior, must provide a mechanism to buy/sell accounts (trade)  
+
+### PascalCoin provides a RPC method to interact with?
+Yes, please visit [JSON RPC API](https://github.com/PascalCoin/PascalCoin/wiki/JSON-RPC-API)
+
