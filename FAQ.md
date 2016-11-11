@@ -34,7 +34,7 @@ In May 2016, concept was designed and started coding it, writting White Paper wh
 In July, first beta version was running. Finally, on August 11, first version was released.  
 
 ### The concept proposed by PascalCoin
-To avoid issued detected at bitcoin, PascalCoin proposes:
+To avoid issues detected at bitcoin, PascalCoin proposes:
 - A safebox with a safebox hash:
   - Safebox has accounts inside, each account has a key and a balance
     - Only account key's owner will be able to make operations with this account
