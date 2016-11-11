@@ -20,9 +20,9 @@ Pascal Coin wasn't designed to be "more anonymous" than Bitcoin, just "easier to
 Other altcoins claim to be anonymous, perhaps they are more difficult to control, but no doubt everything that happens in the real world (for example, exchanging a cryptocoin for fiat money) is not anonymous. If you want to stay anonymous forever, you're better to trade with fiat and only fiat money, saving it at your home.  
 
 ### When was Pascal Coin created?   
-In May, the concept was designed and coding began, writing the White Paper while writing the Pascal code.  
+In May 2016, the concept was designed and coding began, writing the White Paper while writing the Pascal code.  
 
-In July, the first beta version was released. Pascal Coin creator published a White Paper explaining the concept.
+In July 2016, the first beta version was released. Pascal Coin creator published a White Paper explaining the concept.
 
 On August 11, 2016, Pascal Coin genesis block was generated and author published source code and wallet installer at GitHub and SourceForge, and explained it at Bitcoin freenode forum. Few hours later started a thread at [BitCoinTalk](https://bitcointalk.org/index.php?topic=1583719.0) explaining it. 
 
