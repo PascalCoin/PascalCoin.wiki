@@ -21,7 +21,9 @@ Other altcoins claim to be anonymous, perhaps they are more difficult to control
 
 ### When was Pascal Coin created?   
 In May, the concept was designed and coding began, writing the White Paper while writing the Pascal code.  
+
 In July, the first beta version was released. Pascal Coin creator published a White Paper explaining the concept.
+
 On August 11, 2016, Pascal Coin genesis block was generated and author published source code and wallet installer at GitHub and SourceForge, and explained it at Bitcoin freenode forum. Few hours later started a thread at [BitCoinTalk](https://bitcointalk.org/index.php?topic=1583719.0) explaining it. 
 
 ### Who created Pascal Coin and why
