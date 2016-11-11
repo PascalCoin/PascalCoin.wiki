@@ -71,15 +71,15 @@ Note: Tested with OpenSSL 1.1.0b (2016-Sep-26)
   
 ### Download Blockchain (optional)
 - You don't need to obtain the Blockchain, but it is quicker if you have downloaded it rather than waiting for the App to download it from other nodes...
-- You will find a valid BlockChain at SourceForge PascalCoin downloads: https://sourceforge.net/projects/pascalcoin/files/ - Search for "BlockChain" file
-- Blockchain must be unziped and stored at PascalCoin data folder: (We will call it "PASCALCOIN_DATA_FOLDER")
+- You will find a valid BlockChain at SourceForge Pascal Coin downloads: https://sourceforge.net/projects/pascalcoin/files/ - Search for "BlockChain" file
+- Blockchain must be unziped and stored in the Pascal Coin data folder: (We will call it "PASCALCOIN_DATA_FOLDER")
   - Pascal Coin data folder for Windows:   c:\Users\(your user)\AppData\Roaming\PascalCoin\Data
   - Pascal Coin data folder for Linux: /home/(your user)/PascalCoin/Data
 - *REMEMBER TO PUT BLOCKCHAIN IN CORRECT "PASCALCOIN_DATA_FOLDER"*  
 - *REMEMBER TO GRANT PERMISIONS TO USER AT "PASCALCOIN_DATA_FOLDER"*  
 
 ### Download/Install Free Pascal Compiler  
-Free Pascal Compiler is useful to compile PascalCoin on *linux servers*, otherwise you can use Lazarus
+Free Pascal Compiler is useful to compile Pascal Coin on *linux servers*, otherwise you can use Lazarus
 - On Linux server edition, install FPC (Free Pascal Compiler) v3.0
   (Optionally, look at this old tutorial: http://www.freepascal.org/docs-html/user/usersu5.html )
   - Download source code from: https://sourceforge.net/projects/freepascal/files/Linux/3.0.0/
