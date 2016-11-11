@@ -6,7 +6,7 @@
 **PascalCoin is designed to work very similar than a bank.**  
 In a bank, you have ordinal account numbers and on each account you have a balance and you can see all movements (receive/send) with an item or movement concept (in PascalCoin called payload)  
 - Address in Bitcoin: 16K3HCZRhFUtM8GdWRcfKeaa6KsuyxZaYk
-- Account in PascalCoin: **0-10** or **21926-74** or **132706-50**  (_Note: Last 2 numbers after "-" are a checksum_)
+- Account in PascalCoin: **0-10** or **21926-74** or **132706-50**  (_Note: Last 2 numbers after "-" are a checksum_)  
 In PascalCoin is basically the same concept, but the difference is that everybody who has a wallet is a P2P node and the accounts safebox is synchronized with other nodes, so it's impossible to attack the database server bank because all nodes has the database included  
 Also, blockchain technology and cryptography, ensures that your accounts are safe, because use same technology than Bitcoin  
 **Easy to use, easy to understand**
