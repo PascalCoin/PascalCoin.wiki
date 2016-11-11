@@ -28,7 +28,7 @@ On August 11, 2016, Pascal Coin genesis block was generated and author published
 
 ### Who created Pascal Coin and why
 Pascal Coin was created by [Albert Molina](mailto:bpascalblockchain@gmail.com)  
-Author didn't know anything about cryptocurrency before 2014. When he discovered Bitcoin in 2014, he wanted to study it's technology, but all source code was made using "C++" language. Albert was not an expert in "C" language, but he was a "Pascal" developer, so he couldn't understand it.   
+Albert didn't know anything about cryptocurrency before 2014. When he discovered Bitcoin in 2014, he wanted to study it's technology, but all source code was made using "C++" language. Albert was not an expert in "C" language, but he was a "Pascal" developer, so he couldn't understand it.   
   
 In 2016, after some time thinking about cryptocurrency he decided to create a cryptocoin using the Pascal language, **without using Bitcoin's original source code**, and designed the Pascal Coin concept improving some Bitcoin issues:  
 - Blockchain size: In bitcoin, the blockchain is mandatory to check double spend. So the blockchain size is increasing on each block and all nodes must have the blockchain to work  
