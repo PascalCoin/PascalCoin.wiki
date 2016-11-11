@@ -104,7 +104,7 @@ Basically, an exchange lists coins due to 2 factors:
 Obviously Pascal Coin is not easy to implement because it's a new concept, and because an exchange cannot generate accounts by itself.  
 Perhaps in the future we will see Pascal Coin listed, but before that they must provide a mechanism to buy/sell accounts. (trade)  
 
-### Does PascalCoin provide a RPC method to interact with?  
+### Does Pascal Coin provide a RPC method to interact with?  
 
 Yes, please visit [JSON RPC API](https://github.com/PascalCoin/PascalCoin/wiki/JSON-RPC-API)
 
