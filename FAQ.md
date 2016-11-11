@@ -82,7 +82,7 @@ An account can only be operated by a private key. Account's owners can change th
 - You can generate a Private/Public key with your wallet application.
 - You send the **PUBLIC KEY** (Note: private key must always be kept private and only for you!) to the owner of an account.
 - The account's owner changes the key of an account to your new public key.
-- After this, the owner of the account will be you, and old owner will not have access to operate with this account because he doesn't know the private key.
+- After this, the owner of the account will be you, and the old owner will not have access to operate with this account because he doesn't know the private key.
 
 ### How to change the account's key (transfer ownership)
 - Open your wallet
