@@ -34,8 +34,8 @@ PLEASE READ CAREFULLY:
 
 #### OpenSSL for Windows
 - If you want to compile for *WINDOWS*, obtain OpenSSL DLL's from: https://indy.fulgan.com/SSL/
-  - If compiler is Delphi, you must obtain a 32 bits DLL file
-  - If compiler is Lazarus, you must obtain a 64 bits DLL file
+  - If compiler is Delphi, you must obtain the 32 bit DLL file
+  - If compiler is Lazarus, you must obtain the 64 bit DLL file
   - You must unzip file "libeay32.dll" and put in "SOURCE_CODE_FOLDER"
   - If you compile with Lazarus, use "libeay64.dll" because is 64 bits version
 
