@@ -5,7 +5,7 @@ Index:
   - [What are the main differences between Pascal Coin and other crypto's?](#what-are-the-main-differences-between-pascal-coin-and-other-cryptos)
   - [Is Pascal Coin anonymous?](#is-pascal-coin-anonymous)
   - [When was Pascal Coin created?](#when-was-pascal-coin-created)
-  - [Who created Pascal Coin and why](#who-created-pascal-coin-and-why)
+  - [Who created Pascal Coin and why?](#who-created-pascal-coin-and-why)
   - [The concept proposed by Pascal Coin](#the-concept-proposed-by-pascal-coin)
 - About operations
   - [Operations that can be made with an account](#operations-that-can-be-made-with-an-account)
