@@ -1,5 +1,23 @@
 # FAQ
 
+Index:  
+- About Pascal Coin
+  - [What are the main differences between Pascal Coin and other crypto's?](#what-are-the-main-differences-between-pascal-coin-and-other-cryptos)
+  - [Is Pascal Coin anonymous?](#is-pascal-coin-anonymous)
+  - [When was Pascal Coin created?](#when-was-pascal-coin-created)
+  - [Who created Pascal Coin and why](#who-created-pascal-coin-and-why)
+  - [The concept proposed by Pascal Coin](#the-concept-proposed-by-pascal-coin)
+- About operations
+  - [Operations that can be made with an account](#operations-that-can-be-made-with-an-account)
+  - [What is recover coins (lost keys) operation](#what-is-recover-coins-lost-keys-operation)
+  - [How long must I wait before I can receive/send a transaction](#how-long-must-i-wait-before-i-can-receivesend-a-transaction)
+- About accounts
+  - [Can I generate my own account for Pascal Coin?](#can-i-generate-my-own-account-for-pascal-coin)
+  - [How can I receive an account?](#how-can-i-receive-an-account)
+  - [How to change the account's key (transfer ownership)](#how-to-change-the-accounts-key-transfer-ownership)
+- About exchanges
+  - [Why is Pascal Coin not listed on exchanges (yet)?](#why-is-pascal-coin-not-listed-on-exchanges-yet)
+
 ## About Pascal Coin 
 
 ### What are the main differences between Pascal Coin and other crypto's?
