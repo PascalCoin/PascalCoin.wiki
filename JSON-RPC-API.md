@@ -25,7 +25,7 @@ This means that:
 
 All calls will be using HTTP protocol (HTTP 1.1) and passing JSON calls by POST at port 4003
 - Protocol: HTTP v1.1
-- Port: 4003
+- Port: **4003**
 - Http method: POST
 
 ### Example
@@ -141,8 +141,10 @@ All calls will be using http transport protocol and JSON will be passed by POST
 
 - [addnode](#addnode) - Adds a node to connect  
 - [getaccount](#getaccount) - Get an account information
-- [getwalletaccounts](#getwalletaccounts) - Get available wallet accounts information
+- [getwalletaccounts](#getwalletaccounts) - Get available wallet accounts information (all or filtered by public key)
+- [getwalletaccountscount](#getwalletaccountscount) - Get number of available wallet accounts (total or filtered by public key)
 - [getwalletpubkeys](#getwalletpubkeys) - Get wallet public keys
+- [getwalletcoins](#getwalletcoint) - Get wallet coins total balance (total or filtered by public key)
 - [getblock](#getblock) - Get block information
 - [getblockcount](#getblockcount) - Get blockchain high in this node
 - [getblockoperation](#getblockoperation) - Get an operation of the block information
@@ -180,7 +182,7 @@ Returns an integer with nodes added
 ##### Example  
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"addnode","params":{"nodes":"123.123.123.123:4004;7.7.7.7:4005"},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"addnode","params":{"nodes":"123.123.123.123:4004;7.7.7.7:4005"},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -207,7 +209,7 @@ Result is an [Account Object](#account-object)
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getaccount","params":{"account":1920},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getaccount","params":{"account":1920},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -229,7 +231,7 @@ Returns a JSON array with all wallet accounts.
   
 ##### Params  
   
-- none
+- `enc_pubkey` HEXASTRING (optional). If provided, return only accounts of this public key
 
 ##### Result (JSON Array)
 
@@ -239,7 +241,7 @@ Each JSON array item contains an [Account Object](#account-object)
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletaccounts","id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletaccounts","id":123}' http://localhost:4003
 
 // Result
 {
@@ -263,6 +265,32 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletaccounts","id":123}'
 }
 ```
 
+### getwalletaccountscount
+
+Get number of available wallet accounts (total or filtered by public key)
+
+##### Params 
+
+- `enc_pubkey` HEXASTRING (optional). If provided, count only accounts of this public key
+
+##### Result (integer)
+
+Returns an integer with total
+
+##### Example  
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletaccountscount","id":123,"params":{"enc_pubkey":"CA0220009D92DFA1D6F8B2CAE31194EE5433EE4AD457AE145C1C67E49A9196EE58A45B9F200046EAF20C0A26A80A7693E71C0222313A0187AFCA838209FF86FB740A4FFF7F0B"}}' http://localhost:4003
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result": 2
+}
+```
+
 ### getwalletpubkeys
 
 Returns a JSON Array with all pubkeys of the Wallet (address)
@@ -282,7 +310,7 @@ Each array item is:
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletpubkeys","id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletpubkeys","id":123}' http://localhost:4003
 
 // Result
 {
@@ -298,6 +326,32 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletpubkeys","id":123}'
      "enc_pubkey":"CA02200026D497C8982EC538BC06FCC1F5FACA39A2CA6DFAEC601122155F388A08FEF3812000E8FDAA2C8D8375D022510A12DC65641B5D904A36B1E913C9B96A0A40C645D2F2",
      "can_use":true
      }]
+}
+```
+
+### getwalletcoins  
+  
+Returns coins balance.  
+  
+##### Params  
+  
+- `enc_pubkey` HEXASTRING (optional). If provided, return only this public key balance
+
+##### Result (PASCURRENCY)
+
+Returns a PASCURRENCY value with maximum 4 decimals
+
+##### Example  
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletcoins","id":123}' http://localhost:4003
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result": 29625.9041
 }
 ```
 
@@ -318,7 +372,7 @@ Returns a JSON Object with a "[Block Object](#block-object)"
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getblock","params":{"block":8888},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getblock","params":{"block":8888},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -365,7 +419,7 @@ Returns an Integer with blockcount of node
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getblockcount","id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getblockcount","id":123}' http://localhost:4003
 
 // Result
 {
@@ -391,7 +445,7 @@ Returns a JSON Object with a "[Operation Object](#operation-object)"
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getblockoperation","params":{"block":8888,"opblock":0},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getblockoperation","params":{"block":8888,"opblock":0},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -430,7 +484,7 @@ Returns a JSON Array with "[Operation Object](#operation-object)" items
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getblockoperations","params":{"block":8888},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getblockoperations","params":{"block":8888},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -470,7 +524,7 @@ Returns an array holding operations made over `account` in "[Operation Object](#
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getaccountoperations","params":{"account":101740},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getaccountoperations","params":{"account":101740},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -551,7 +605,7 @@ Returns an array holding pending operations in "[Operation Object](#operation-ob
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getpendings","id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getpendings","id":123}' http://localhost:4003
 
 // Result
 {
@@ -577,7 +631,7 @@ Returns "[Operation Object](#operation-object)" format JSON object
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"findoperation","params":{"ophash":"075300006C8D0100010000003536463332393641383335344236323945464536"},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"findoperation","params":{"ophash":"075300006C8D0100010000003536463332393641383335344236323945464536"},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -628,7 +682,7 @@ Otherwise, will return a JSON-RPC error code with description
 Correct example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"sendto","params":{"sender":1234,"target":5678,"amount":100000,"fee":0.0001,"payload":"444F444F444F","payload_method":"aes","pwd":"MyPassword"},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendto","params":{"sender":1234,"target":5678,"amount":100000,"fee":0.0001,"payload":"444F444F444F","payload_method":"aes","pwd":"MyPassword"},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -655,7 +709,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sendto","params":{"sender":1234,
 Error example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"sendto","params":{"sender":1234,"target":5678,"amount":100000,"fee":0.0001,"payload":"444F444F444F","payload_method":"aes","pwd":"MyPassword"},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendto","params":{"sender":1234,"target":5678,"amount":100000,"fee":0.0001,"payload":"444F444F444F","payload_method":"aes","pwd":"MyPassword"},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -694,7 +748,7 @@ Otherwise, will return a JSON-RPC error code with description
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"changekey","params":{"account":101740,"new_enc_pubkey":"CA02200078D867C93D58C2C46C66667A139543DCF8420D9119B7A0E06197D22A5BBCE5542000EA2E492FD8B90E48AF3D9EF438C6FBEA57C8A8E75889807DE588B490B1D57187","fee":0.0001,"payload":"","payload_method":"none"},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"changekey","params":{"account":101740,"new_enc_pubkey":"CA02200078D867C93D58C2C46C66667A139543DCF8420D9119B7A0E06197D22A5BBCE5542000EA2E492FD8B90E48AF3D9EF438C6FBEA57C8A8E75889807DE588B490B1D57187","fee":0.0001,"payload":"","payload_method":"none"},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -720,7 +774,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"changekey","params":{"account":1
 Error example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"changekey","params":{"account":101740,"new_enc_pubkey":"CA02200078D867C93D58C2C46C66667A139543DCF8420D9119B7A0E06197D22A5BBCE5542000EA2E492FD8B90E48AF3D9EF438C6FBEA57C8A8E75889807DE588B490B1D57187","fee":0.0001,"payload":"","payload_method":"none"},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"changekey","params":{"account":101740,"new_enc_pubkey":"CA02200078D867C93D58C2C46C66667A139543DCF8420D9119B7A0E06197D22A5BBCE5542000EA2E492FD8B90E48AF3D9EF438C6FBEA57C8A8E75889807DE588B490B1D57187","fee":0.0001,"payload":"","payload_method":"none"},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -759,7 +813,7 @@ Returns information of the Node in a JSON Object
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"nodestatus","id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"nodestatus","id":123}' http://localhost:4003
 
 // Result
 {
@@ -829,7 +883,7 @@ Returns a HEXASTRING with encoded public key
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"encodepubkey","params":{"ec_nid":714,"x":"0E60B6F76778CFE8678E30369BA7B2C38D0EC93FC3F39E61468E29FEC39F13BF","y":"572EDE3C44CF00FF86AFF651474D53CCBDF86B953F1ECE5FB8FC7BB6FA16F114"},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"encodepubkey","params":{"ec_nid":714,"x":"0E60B6F76778CFE8678E30369BA7B2C38D0EC93FC3F39E61468E29FEC39F13BF","y":"572EDE3C44CF00FF86AFF651474D53CCBDF86B953F1ECE5FB8FC7BB6FA16F114"},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -861,7 +915,7 @@ Returns a JSON Object with public key information:
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"decodepubkey","params":{"enc_pubkey":"CA0220000E60B6F76778CFE8678E30369BA7B2C38D0EC93FC3F39E61468E29FEC39F13BF2000572EDE3C44CF00FF86AFF651474D53CCBDF86B953F1ECE5FB8FC7BB6FA16F114","id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"decodepubkey","params":{"enc_pubkey":"CA0220000E60B6F76778CFE8678E30369BA7B2C38D0EC93FC3F39E61468E29FEC39F13BF2000572EDE3C44CF00FF86AFF651474D53CCBDF86B953F1ECE5FB8FC7BB6FA16F114","id":123}' http://localhost:4003
 
 // Result
 {
@@ -896,7 +950,7 @@ Returns a HEXASTRING with encrypted payload
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"payloadencrypt","params":{"payload":"444F444F","payload_method":"aes","pwd":"mypassword"},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"payloadencrypt","params":{"payload":"444F444F","payload_method":"aes","pwd":"mypassword"},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -930,7 +984,7 @@ Note:
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"payloaddecrypt","params":{"payload":"53616C7465645F5F8312C92E9BFFD6068ADA9F2F7CEA90505B50CE2CAE995C28","pwds":["mypassword","otherpwd"]},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"payloaddecrypt","params":{"payload":"53616C7465645F5F8312C92E9BFFD6068ADA9F2F7CEA90505B50CE2CAE995C28","pwds":["mypassword","otherpwd"]},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -969,7 +1023,7 @@ HEXASTRING containing an encoded public key (See [decodepubkey](#decodepubkey) )
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"addnewkey","params":{"ec_nid":729,"name":"My new key"},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"addnewkey","params":{"ec_nid":729,"name":"My new key"},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -994,7 +1048,7 @@ Returns a Boolean indicating if Wallet is unlocked after using `pwd` password
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"unlock","params":{"pwd":"mypassword"},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"unlock","params":{"pwd":"mypassword"},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -1022,7 +1076,7 @@ Returns a Boolean if Wallet password changed with new `pwd` password
 Valid example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"setwalletpassword","params":{"pwd":"myNEWpassword"},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"setwalletpassword","params":{"pwd":"myNEWpassword"},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -1035,7 +1089,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"setwalletpassword","params":{"pw
 Error example (Wallet password protected)
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"setwalletpassword","params":{"pwd":"myNEWpassword"},"id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"setwalletpassword","params":{"pwd":"myNEWpassword"},"id":123}' http://localhost:4003
 
 // Result
 {
@@ -1063,7 +1117,7 @@ Boolean "true"
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"stopnode","id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"stopnode","id":123}' http://localhost:4003
 
 // Result
 {
@@ -1088,7 +1142,7 @@ Boolean "true"
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"startnode","id":123}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"startnode","id":123}' http://localhost:4003
 
 // Result
 {
