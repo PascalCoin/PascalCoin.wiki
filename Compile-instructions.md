@@ -110,7 +110,7 @@ Free Pascal Compiler is useful to compile Pascal Coin on *linux servers*, otherw
 - Free Pascal Compiler is useful for execute as a daemon in Linux server
 - go to "SOURCE_CODE_FOLDER"
 - run command `fpc -FuUnits/PascalCoin/ -FuSynapse/lib/ -FuUnits/Utils/ pascalcoin_daemon.pp`
-- Execute like a daemon with `nohup pascalcoin_daemon -r &`
+- Execute like a daemon with `nohup ./pascalcoin_daemon -r &`
 - Make sure you have OpenSSL crypto lib in base daemon dir (file "libcrypto.so.1.1")
 
 
