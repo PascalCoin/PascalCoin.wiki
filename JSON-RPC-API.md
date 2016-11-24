@@ -113,7 +113,23 @@ A "Connection object" is a JSON object with a connection to other node informati
 - `appver` : String - Other node App version
 - `netvar` : Integer - Net protocol of other node
 - `netvar_a` : Integer - Net protocol available of other node
- 
+
+#### Public Key Object
+
+A "Public Key object" is a JSON object with information about a public key.
+- `name` : String - Human readable name stored at the Wallet for this key
+- `can_use` : Boolean - If false then Wallet doesn't have Private key for this public key, so, Wallet cannot execute operations with this key
+- `enc_pubkey` : HEXASTRING - Encoded value of this public key. This HEXASTRING has no checksum, so, if using it always must be sure that value is correct
+- `b58_pubkey` : String - Encoded value of this public key in Base 58 format, also contains a checksum. This is the same value that Application Wallet exports as a public key
+- `ec_nid` : Integer - Indicates which EC type is used:
+  - 714 = secp256k1
+  - 715 = secp384r1
+  - 729 = secp283k1
+  - 716 = secp521r1
+- `x` : HEXASTRING with x value of public key
+- `y` : HEXASTRING with y value of public key
+
+
 ### Error codes
 
 JSON-RPC Error codes will be in a JSON-Object in this format:
@@ -144,6 +160,7 @@ All calls will be using http transport protocol and JSON will be passed by POST
 - [getwalletaccounts](#getwalletaccounts) - Get available wallet accounts information (all or filtered by public key)
 - [getwalletaccountscount](#getwalletaccountscount) - Get number of available wallet accounts (total or filtered by public key)
 - [getwalletpubkeys](#getwalletpubkeys) - Get wallet public keys
+- [getwalletpubkey](#getwalletpubkey) - Search for a public key in the wallet (*New on Build 1.3*)
 - [getwalletcoins](#getwalletcoint) - Get wallet coins total balance (total or filtered by public key)
 - [getblock](#getblock) - Get block information
 - [getblockcount](#getblockcount) - Get blockchain high in this node
@@ -154,6 +171,7 @@ All calls will be using http transport protocol and JSON will be passed by POST
 - [findoperation](#findoperation) - Finds an operation by "ophash"
 - [sendto](#sendto) - Executes a transaction
 - [changekey](#changekey) - Executes a change key over an account
+- [changekeys](#changekeys) - Executes a change key over multiple accounts (*New on Build 1.3*)
 - [nodestatus](#nodestatus) - Returns node status
 - [encodepubkey](#encodepubkey) - Encodes a public key
 - [decodepubkey](#decodepubkey) - Decodes a public key
@@ -161,6 +179,7 @@ All calls will be using http transport protocol and JSON will be passed by POST
 - [payloaddecrypt](#payloaddecrypt) - Decrypts a text
 - [getconnections](#getconnections) - Lists all active connections of this node
 - [addnewkey](#addnewkey) - Adds a new key to the Wallet
+- [lock](#lock) - Locks the Wallet  (*New on Build 1.3*)
 - [unlock](#unlock) - Unlocks the Wallet
 - [setwalletpassword](#setwalletpassword) - Changes wallet password
 - [stopnode](#stopnode) - Stops the node
@@ -232,6 +251,10 @@ Returns a JSON array with all wallet accounts.
 ##### Params  
   
 - `enc_pubkey` HEXASTRING (optional). If provided, return only accounts of this public key
+- `b58_pubkey` String (optional). If provided, return only accounts of this public key
+  - Note: If use `enc_pubkey` and `b58_pubkey` together and is not the same public key, will return an error
+- `start` Integer (optional, default = 0). If provided, will return wallet accounts starting at this position (index starts at position 0)
+- `max` Integer (optional, default = 100). If provided, will return max accounts. If not provided, max=100 by default
 
 ##### Result (JSON Array)
 
@@ -272,6 +295,10 @@ Get number of available wallet accounts (total or filtered by public key)
 ##### Params 
 
 - `enc_pubkey` HEXASTRING (optional). If provided, count only accounts of this public key
+- `b58_pubkey` String (optional). If provided, return only accounts of this public key
+  - Note: If use `enc_pubkey` and `b58_pubkey` together and is not the same public key, will return an error
+- `start` Integer (optional, default = 0). If provided, will return wallet accounts starting at this position (index starts at position 0)
+- `max` Integer (optional, default = 100). If provided, will return max accounts. If not provided, max=100 by default
 
 ##### Result (integer)
 
@@ -297,14 +324,13 @@ Returns a JSON Array with all pubkeys of the Wallet (address)
 
 ##### Params
 
-(none)
+- `start` Integer (optional, default = 0). If provided, will return wallet public keys starting at this position (index starts at position 0)
+- `max` Integer (optional, default = 100). If provided, will return max public keys. If not provided, max=100 by default
 
 ##### Result
 
-Each array item is:
-- `name` : String with internal key name in the Wallet
-- `enc_pubkey` : HEXASTRING with public key in encoded format (See [decodepubkey](#decodepubkey) )
-- `can_use` : Boolean indicating if we have this private key. (Note: A Wallet can contain pubkeys without private keys, so there will not be possible to operate with this address)
+Returns a JSON Array with "[Public Key Object](#public-key-object)"
+
 
 ##### Example  
 
@@ -329,6 +355,22 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletpubkeys","id":123}' htt
 }
 ```
 
+### getwalletpubkey
+
+Returns a JSON Object with a public key if found in the Wallet
+
+##### Params
+
+- `enc_pubkey` HEXASTRING
+- `b58_pubkey` String 
+  - Note: If use `enc_pubkey` and `b58_pubkey` together and is not the same public key, will return an error
+
+##### Result
+
+Returns a JSON Object with a "[Public Key Object](#public-key-object)"
+
+
+
 ### getwalletcoins  
   
 Returns coins balance.  
@@ -336,6 +378,8 @@ Returns coins balance.
 ##### Params  
   
 - `enc_pubkey` HEXASTRING (optional). If provided, return only this public key balance
+- `b58_pubkey` String (optional). If provided, return only this public key balance
+  - Note: If use `enc_pubkey` and `b58_pubkey` together and is not the same public key, will return an error
 
 ##### Result (PASCURRENCY)
 
@@ -474,7 +518,10 @@ Returns a JSON Array with all operations of specified block
 Operations are returned in DESCENDING order
 
 ##### Params  
+
 - `block` : Integer - Block number
+- `start` Integer (optional, default = 0). If provided, will start at this position (index starts at position 0)
+- `max` Integer (optional, default = 100). If provided, will return max registers. If not provided, max=100 by default
   
 ##### Result  
 
@@ -515,6 +562,8 @@ Operations are returned in DESCENDING order
 ##### Params
 - `account` : Integer - Account number (0..accounts count-1)
 - `deep` : Integer - (Optional, default value 100) Deep to search on blocks where this account has been affected
+- `start` Integer (optional, default = 0). If provided, will start at this position (index starts at position 0)
+- `max` Integer (optional, default = 100). If provided, will return max registers. If not provided, max=100 by default
 
 ##### Result
 
@@ -730,6 +779,7 @@ Note that new one public key can be another Wallet public key, or none. When non
 ##### Params
 - `account` : Integer - Account number to change key
 - `new_enc_pubkey` : HEXASTRING - New public key in encoded format
+- `new_b58_pubkey` : String - New public key in Base 58 format (the same that Application Wallet exports)
 - `fee` : PASCURRENCY - Fee of the operation
 - `payload` : HEXASTRING - Payload "item" that will be included in this operation
 - `payload_method` : String - Encode type of the item payload  
@@ -786,6 +836,26 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"changekey","params":{"account":1
   }
 }
 ```
+
+### changekeys
+
+Executes a change key operation, changing "account" public key for a new one, in multiple accounts
+Works like [changekey][#changekey]
+
+##### Params
+- `accounts` : String - List of accounts separated by a comma
+- See all other params from [changekey][#changekey]
+
+##### Result
+
+If operation is successfull will return a JSON Object with:
+- `accounts_total` : Integer - Total of distinct accounts at param `accounts`
+- `accounts_ok` : Integer  - Total of accounts with change key executed
+- `accounts_error` : Integer - Total of accounts that a change key has not been executed
+- `errors` : String - Errors description
+
+If operation cannot be made, a JSON-RPC error message is returned
+
 
 ### nodestatus
 
@@ -868,6 +938,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"nodestatus","id":123}' http://lo
 Encodes a public key based on params information
 
 ##### Params
+
 - `ec_nid` : Integer
   - 714 = secp256k1
   - 715 = secp384r1
@@ -900,17 +971,12 @@ Decodes an encoded public key
 
 ##### Params
 - `enc_pubkey` : HEXASTRING with encoded public key
+- `b58_pubkey` String. b58_pubkey is the same value that Application Wallet exports as a public key
+  - Note: If use `enc_pubkey` and `b58_pubkey` together and is not the same public key, will return an error
 
 ##### Result  
-  
-Returns a JSON Object with public key information:
-- `ec_nid` : Integer
-  - 714 = secp256k1
-  - 715 = secp384r1
-  - 729 = secp283k1
-  - 716 = secp521r1
-- `x` : HEXASTRING with x value of public key
-- `y` : HEXASTRING with y value of public key
+
+Returns a JSON Object with a "[Public Key Object](#public-key-object)"
 
 ##### Example
 ```js
@@ -938,8 +1004,10 @@ Encrypt a text "paylad" using "payload_method"
 - `payload` : HEXASTRING - Text to encrypt in hexadecimal format
 - `payload_method` : String - Can be one of:
   - none
-  - pubkey : Using a Publick Key. Only owner of this private key will be able to read it. Must provide `enc_pubkey` param. See [decodepubkey](#decodepubkey) or [encodepubkey](#encodepubkey)
-    - `enc_pubkey` : HEXASTRING - 
+  - pubkey : Using a Publick Key. Only owner of this private key will be able to read it. Must provide `enc_pubkey` or `b58_pubkey` param. See [decodepubkey](#decodepubkey) or [encodepubkey](#encodepubkey)
+    - `enc_pubkey` : HEXASTRING
+    - or
+    - `b58_pubkey` : String
   - aes : Using a Password. Must provide `pwd` param
     - `pwd` : String
   
@@ -1018,7 +1086,7 @@ Creates a new Private key and sotres it on the wallet, returning an enc_pubkey v
 
 ##### Result
 
-HEXASTRING containing an encoded public key (See [decodepubkey](#decodepubkey) )
+Returns a JSON Object with a "[Public Key Object](#public-key-object)"
 
 ##### Example
 ```js
@@ -1032,6 +1100,18 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"addnewkey","params":{"ec_nid":72
   "result":"D902240006ECEFF2AFDAF182F77BCC0E1316C99680C5221BE08A3AB58A43C52B298057FCE594CD33240003AEA36BBB9A82DFECA7D30CE33503FED96CC1AA16AF5F80BA0836CD4AF28F4716253237"
 }
 ```
+
+### lock
+
+Locks the Wallet if it has a password, otherwise wallet cannot be locked
+
+##### Params
+
+(none)
+
+##### Result
+
+Returns a Boolean indicating if Wallet is locked. If false that means that Wallet has an empty password and cannot be locked
 
 
 ### unlock
