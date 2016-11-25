@@ -41,8 +41,8 @@ The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.
 
 - In order to easily operate with Accounts, each account has 2 extra verification numbers.
   - Account "0" -> "0-10"
-  - Account "1" -> "1-26"
-  - Account "12345" -> "12345-37"
+  - Account "1" -> "1-22"
+  - Account "12345" -> "12345-54"
 
 - Cryptographic keys (elliptic curve keys) used by Pascal Coin can be one of:
   - secp256k1 (like bitcoin)
@@ -71,12 +71,16 @@ The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.
 ## Status
 
 Current status of the project is in hard development:  
-- Current last stable build is 1.0.9
+- Current last stable build is 1.3
 
 All help is welcome. 
 
 ## Author / Devs
 Pascal Coin author and main developer is Albert Molina. Contact: bpascalblockchain@gmail.com
+
+## Blockchain explorer
+Best blockchain explorer is included in the Wallet if you install it.
+Also, a web explorer is available here: http://explorer.pascalcoin.org
 
 ## Downloads
 - **Source code** at Github: [https://github.com/PascalCoin/PascalCoin](https://github.com/PascalCoin/PascalCoin)
