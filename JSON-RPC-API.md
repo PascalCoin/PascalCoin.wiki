@@ -561,7 +561,7 @@ Operations are returned in DESCENDING order
 
 ##### Params
 - `account` : Integer - Account number (0..accounts count-1)
-- `deep` : Integer - (Optional, default value 100) Deep to search on blocks where this account has been affected
+- `deep` : Integer - (Optional, default value 100) Depht to search on blocks where this account has been affected
 - `start` Integer (optional, default = 0). If provided, will start at this position (index starts at position 0)
 - `max` Integer (optional, default = 100). If provided, will return max registers. If not provided, max=100 by default
 
