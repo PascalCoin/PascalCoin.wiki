@@ -71,7 +71,7 @@ The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.
 ## Status
 
 Current status of the project is in hard development:  
-- Current last stable build is 1.3
+- Current last stable build is 1.4
 
 All help is welcome. 
 
@@ -81,6 +81,9 @@ Pascal Coin author and main developer is Albert Molina. Contact: bpascalblockcha
 ## Blockchain explorer
 Best blockchain explorer is included in the Wallet if you install it.
 Also, a web explorer is available here: http://explorer.pascalcoin.org
+
+## Website
+http://www.pascalcoin.org
 
 ## Downloads
 - **Source code** at Github: [https://github.com/PascalCoin/PascalCoin](https://github.com/PascalCoin/PascalCoin)
