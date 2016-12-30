@@ -82,14 +82,16 @@ A "Block object" is a JSON object with information about a Blockchain's block. F
 #### Operation Object
 
 An "Operation object" is a JSON object with information about an operation. Fields are:
-- `block` : Integer - Block number
-- `opblock` : Integer - Operation index inside a block (0..operations-1). _Note: If `opblock`=-1 means that is a blockchain reward_
+- `valid` : Boolean (optional) - If operation is invalid, value=false
+- `errors` : String (optional) - If operation is invalid, an error description
+- `block` : Integer - Block number (only when valid)
+- `time` : Integer - Block timestamp (only when valid)
+- `opblock` : Integer - Operation index inside a block (0..operations-1). _Note: If `opblock`=-1 means that is a blockchain reward_ (only when valid)
 - `optype` : Integer - Operation type. can be:
   - 0 = Blockchain reward
   - 1 = Transaction 
   - 2 = Change key
   - 3 = Recover founds (lost keys)
-- `time` : Integer - Block timestamp
 - `account` : Integer - Account affected by this operation. Note: A transaction has 2 affected accounts.
 - `optxt` : String - Human readable operation type
 - `amount` : PASCURRENCY - Amount of coins transferred from `sender_account` to `dest_account` (Only apply when `optype`=1)
@@ -129,6 +131,14 @@ A "Public Key object" is a JSON object with information about a public key.
 - `x` : HEXASTRING with x value of public key
 - `y` : HEXASTRING with y value of public key
 
+#### Raw Operations Object
+
+A "Raw operations object" is a JSON object with information about a signed operation made by "signsendto" or "signchangekey"
+- `operations` : Integer - Count how many operations has `rawoperations` param
+- `amount` : PASCURRENCY - Total amount
+- `fee` : PASCURRENCY - Total fee
+- `rawoperations` : HEXASTRING - This is the operations in raw format
+
 
 ### Error codes
 
@@ -160,7 +170,7 @@ All calls will be using http transport protocol and JSON will be passed by POST
 - [getwalletaccounts](#getwalletaccounts) - Get available wallet accounts information (all or filtered by public key)
 - [getwalletaccountscount](#getwalletaccountscount) - Get number of available wallet accounts (total or filtered by public key)
 - [getwalletpubkeys](#getwalletpubkeys) - Get wallet public keys
-- [getwalletpubkey](#getwalletpubkey) - Search for a public key in the wallet (*New on Build 1.3*)
+- [getwalletpubkey](#getwalletpubkey) - Search for a public key in the wallet
 - [getwalletcoins](#getwalletcoint) - Get wallet coins total balance (total or filtered by public key)
 - [getblock](#getblock) - Get block information
 - [getblockcount](#getblockcount) - Get blockchain high in this node
@@ -171,7 +181,11 @@ All calls will be using http transport protocol and JSON will be passed by POST
 - [findoperation](#findoperation) - Finds an operation by "ophash"
 - [sendto](#sendto) - Executes a transaction
 - [changekey](#changekey) - Executes a change key over an account
-- [changekeys](#changekeys) - Executes a change key over multiple accounts (*New on Build 1.3*)
+- [changekeys](#changekeys) - Executes a change key over multiple accounts
+- [signsendto](#signsendto) - Creates and signs a transaction, but no transfers it to network (*New on Build 1.4*)
+- [signchangekey](#signchangekey) - Creates and signs a change key over an account, but no transfers it to network  (*New on Build 1.4*)
+- [operationsinfo](#operationsinfo) - Gets information about a signed operation without transfering it to network (*New on Build 1.4*)
+- [executeoperations](#executeoperations) - Executes a signed operation and transfers it to the network (*New on Build 1.4*)
 - [nodestatus](#nodestatus) - Returns node status
 - [encodepubkey](#encodepubkey) - Encodes a public key
 - [decodepubkey](#decodepubkey) - Decodes a public key
@@ -179,7 +193,7 @@ All calls will be using http transport protocol and JSON will be passed by POST
 - [payloaddecrypt](#payloaddecrypt) - Decrypts a text
 - [getconnections](#getconnections) - Lists all active connections of this node
 - [addnewkey](#addnewkey) - Adds a new key to the Wallet
-- [lock](#lock) - Locks the Wallet  (*New on Build 1.3*)
+- [lock](#lock) - Locks the Wallet
 - [unlock](#unlock) - Unlocks the Wallet
 - [setwalletpassword](#setwalletpassword) - Changes wallet password
 - [stopnode](#stopnode) - Stops the node
@@ -723,7 +737,7 @@ Executes a transaction operation from "sender" to "target"
 
 ##### Result
 
-If trasnaction is successfull will return a JSON Object in "[Operation Object](#operation-object)" format.
+If transaction is successfull will return a JSON Object in "[Operation Object](#operation-object)" format.
 Otherwise, will return a JSON-RPC error code with description
 
 ##### Example
@@ -840,21 +854,101 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"changekey","params":{"account":1
 ### changekeys
 
 Executes a change key operation, changing "account" public key for a new one, in multiple accounts
-Works like [changekey][#changekey]
+Works like [changekey](#changekey)
 
 ##### Params
 - `accounts` : String - List of accounts separated by a comma
-- See all other params from [changekey][#changekey]
+- See all other params from [changekey](#changekey)
 
 ##### Result
 
-If operation is successfull will return a JSON Object with:
-- `accounts_total` : Integer - Total of distinct accounts at param `accounts`
-- `accounts_ok` : Integer  - Total of accounts with change key executed
-- `accounts_error` : Integer - Total of accounts that a change key has not been executed
-- `errors` : String - Errors description
-
+If operation is successfull will return a JSON Array with [Operation object](#operation-object) items for each key
 If operation cannot be made, a JSON-RPC error message is returned
+
+### signsendto
+
+Creates and signs a "Send to" operation without checking information and without transfering to the network.
+It's usefull for "cold wallets" that are off-line (not synchronized with the network) and only holds private keys
+
+##### Params
+- `rawoperations` : HEXASTRING (optional) - If we want to add a sign operation with other previous operations, here we must put previous `rawoperations` result
+- `sender` : Integer - Sender account
+- `target` : Integer - Target account
+- `sender_enc_pubkey` or `sender_b58_pubkey` : HEXASTRING - Public key (in encoded format or b58 format) of the sender account
+- `target_enc_pubkey` or `target_b58_pubkey` : HEXASTRING - Public key (in encoded format or b58 format) of the target account
+- `last_n_operation` : Last value of `n_operation` obtained with an [Account object](#account-object), for example when called to [getaccount](#getaccount)
+- `amount`,`fee`,`payload`,`payload_method`,`pwd` : Same values that calling [sendto](#sendto)
+
+##### Result
+
+Wallet must be unlocked and sender private key (searched with provided public key) must be in wallet.
+No other checks are made (no checks for valid target, valid n_operation, valid amount or fee ...)
+Returns a [Raw Operations Object](#raw-operations-object)
+
+##### Example
+
+Correct example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"signsendto","params":{"rawoperations":"", "sender":1234,"target":5678,"sender_enc_pubkey":"CA0220009D92DFA1D6F8B2CAE31194EE5433EE4AD457AE145C1C67E49A9196EE58A45B9F200046EAF20C0A26A80A7693E71C0222313A0187AFCA838209FF86FB740A4FFF7F0B","target_enc_pubkey":"CA0220001FD6019F7FBFCD9A34491643287402FB0CCB77F2A4F99482ADC11137CDF1FBD6200046924461A9069850A64E48E8EDB9C88764D3A0DC74AF929E335719F8A65B809B","last_n_operation":32,"amount":10.05,"fee":0.0001,"payload":"444F444F444F","payload_method":"aes","pwd":"MyPassword"},"id":123}' http://localhost:4003
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result": {
+	"operations":1,
+	"ampount":10.05,
+	"fee":0.0001,
+	"rawoperations":"0300000002000000504902000300000000000000000000000000CA022000738037C3F1EFDDCCC2EB1F1B8C46CEE39754E2747F9872E5C3EA3DB18CD27FBA2000C719D3AF4C5BA978D540C62BDD4CEE694748AEE694C58552E7B93A6DB7D8337B4600CA0220000DC35167FE66C86C796224F8AE033DF14B35F897D0D4D4667592452CB489F64820000DEA2877A881343D924CE60361B52E2C84C43416D8C3C1C1490F648698B295272000FCD6002076A7D57121BB6AEC78E1C9A2FAA2D51A28E902A7C938E720BE661FAE2000EBA53DF857DDCF83F4E1C59AA331D940C5C208DC55639A5D3B167957D2C79AEC02000000504902000400000000000000000000000000CA0220000DC35167FE66C86C796224F8AE033DF14B35F897D0D4D4667592452CB489F64820000DEA2877A881343D924CE60361B52E2C84C43416D8C3C1C1490F648698B295274600CA022000738037C3F1EFDDCCC2EB1F1B8C46CEE39754E2747F9872E5C3EA3DB18CD27FBA2000C719D3AF4C5BA978D540C62BDD4CEE694748AEE694C58552E7B93A6DB7D8337B2000E8F4EDC8BCC76300B22D0C29EB1A2081CEB90DDAD731AFDD68F54AF89BF15F8620006190726B21150B5AF6AEA2B5566F1E269D82BD27E1EEEC68C757797AF18AECD5010000001B7E0200020000001C7E0200A08601000000000000000000000000000000CA022000260DC2894FEE5EE754C0DBF45CE3226F503B4356C41D6D7C7C3E248AF84A99F420001894135C91E837AB74EC47D2B14894A4A20467EFE9F985AF54C4212D4986EA4820008728CA6710ED2B8B79B52D7198DDE40162221100245462AAE48FF0818F47E40C20002021F6870F7488E62EC7CC8E7F86D6356C7A66413EFD6AE40B7F904EAC250085"
+	}
+}
+```
+
+### signchangekey
+
+Creates and signs a "Change key" operation without checking information and without transfering to the network.
+It's usefull for "cold wallets" that are off-line (not synchronized with the network) and only holds private keys
+
+##### Params
+- `rawoperations` : HEXASTRING (optional) - If we want to add a sign operation with other previous operations, here we must put previous `rawoperations` result
+- `account` : Integer - Account number to change key
+- `old_enc_pubkey` or `old_b58_pubkey` : HEXASTRING - Public key (in encoded format or b58 format) of the account
+- `new_enc_pubkey` or `new_b58_pubkey` : HEXASTRING - Public key (in encoded format or b58 format) of the new key for the account
+- `last_n_operation` : Last value of `n_operation` obtained with an [Account object](#account-object), for example when called to [getaccount](#getaccount)
+- `fee`,`payload`,`payload_method`,`pwd` : Same values that calling [changekey](#changekey)
+
+##### Result
+
+Wallet must be unlocked and private key (searched with provided public key) must be in wallet.
+No other checks are made (no checks for valid n_operation, valid fee ...)
+Returns a [Raw Operations Object](#raw-operations-object)
+
+### operationsinfo
+
+Returns information stored in a `rawoperations` param (obtained calling signchangekey or signsendto)
+
+##### Params
+
+- `rawoperations` : HEXASTRING
+
+##### Result
+
+Returns a JSON Array with [Operation Object](#operation-object) items, one for each operation in `rawoperations` param. NOTE: Remember that rawoperations are operations that maybe are not correct
+
+### executeoperations
+
+Executes operations included in `rawopertions` param and transfers to the network. Raw operations can include "Send to" oprations or "Change key" operations.
+
+##### Params
+
+- `rawoperations` : HEXASTRING
+
+##### Result
+
+Returns a JSON Array with [Operation Object](#operation-object) items, one for each operation in `rawoperations` param.  
+ 
+For each [Operation Object](#operation-object) item, if there is an error, param `valid` will be false and param `errors` will show error description. Otherwise, operation is correct and will contain `ophash` param
 
 
 ### nodestatus
