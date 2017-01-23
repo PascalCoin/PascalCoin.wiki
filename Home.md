@@ -71,7 +71,7 @@ The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.
 ## Status
 
 Current status of the project is in hard development:  
-- Current last stable build is 1.4.1
+- Current last stable build is 1.4.2
 
 All help is welcome. 
 
@@ -89,6 +89,10 @@ http://www.pascalcoin.org
 - **Source code** at Github: [https://github.com/PascalCoin/PascalCoin](https://github.com/PascalCoin/PascalCoin)
 
 - **Wallet, Binaries, OpenCL miner and blockchain**: [https://sourceforge.net/projects/pascalcoin/files/](https://sourceforge.net/projects/pascalcoin/files/)
+
+### Oficial miner
+- Binaries at SourceForge: [https://sourceforge.net/projects/pascalcoin/files/](https://sourceforge.net/projects/pascalcoin/files/)
+- Source code at Github: [https://github.com/PascalCoin/PascalCoin](https://github.com/PascalCoin/PascalCoin)
 
 ### Old miners
 
