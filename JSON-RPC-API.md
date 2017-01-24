@@ -171,7 +171,7 @@ All calls will be using http transport protocol and JSON will be passed by POST
 - [getwalletaccountscount](#getwalletaccountscount) - Get number of available wallet accounts (total or filtered by public key)
 - [getwalletpubkeys](#getwalletpubkeys) - Get wallet public keys
 - [getwalletpubkey](#getwalletpubkey) - Search for a public key in the wallet
-- [getwalletcoins](#getwalletcoint) - Get wallet coins total balance (total or filtered by public key)
+- [getwalletcoins](#getwalletcoins) - Get wallet coins total balance (total or filtered by public key)
 - [getblock](#getblock) - Get block information
 - [getblockcount](#getblockcount) - Get blockchain high in this node
 - [getblockoperation](#getblockoperation) - Get an operation of the block information
