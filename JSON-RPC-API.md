@@ -173,6 +173,7 @@ All calls will be using http transport protocol and JSON will be passed by POST
 - [getwalletpubkey](#getwalletpubkey) - Search for a public key in the wallet
 - [getwalletcoins](#getwalletcoins) - Get wallet coins total balance (total or filtered by public key)
 - [getblock](#getblock) - Get block information
+- [getblocks](#getblocks) - Get a list of blocks (last n blocks, or from start to end)
 - [getblockcount](#getblockcount) - Get blockchain high in this node
 - [getblockoperation](#getblockoperation) - Get an operation of the block information
 - [getblockoperations](#getblockoperations) - Get all operations of specified block 
