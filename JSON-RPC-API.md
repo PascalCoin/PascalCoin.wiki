@@ -87,6 +87,7 @@ An "Operation object" is a JSON object with information about an operation. Fiel
 - `block` : Integer - Block number (only when valid)
 - `time` : Integer - Block timestamp (only when valid)
 - `opblock` : Integer - Operation index inside a block (0..operations-1). _Note: If `opblock`=-1 means that is a blockchain reward_ (only when valid)
+- `maturation` : Integer - (New on Build 1.4.3) Return null when operation is not included on a blockchain yet, 0 means that is included in highest block and so on...
 - `optype` : Integer - Operation type. can be:
   - 0 = Blockchain reward
   - 1 = Transaction 
