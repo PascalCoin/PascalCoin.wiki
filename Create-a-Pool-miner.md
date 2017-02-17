@@ -1,4 +1,4 @@
-# How to create a Pool server (or a miner) for PascalCoin
+# How to create a Pool for PascalCoin
 
 PascalCoin server uses a JSON-RPC specific port for mining, port 4009 (by default)
 It's a TCP/IP port (no HTTP) with live connections
@@ -13,7 +13,7 @@ If you want to create a Pool using Stratum protocol, you must addapt PascalCoin 
 
 # Messages from server to client:
 
-Only 1:
+Only 1: "miner-notify"
 
 ## Method "miner-notify"
 
@@ -36,6 +36,10 @@ When your pool server receives a "miner-notify", it must send a new job to miner
 Stratum protocol: You must addapt PascalCoin params to stratum params.
 Miners will need: "part1","payload_start","part3","timestamp" and "target_pow" or "target"  (probably you will need to convert "target_pow" or "target" to difficulty)
 
+
+# Messages from client to server:
+
+Only 1: "miner-submit"
 
 ## Method "miner-submit"
 
