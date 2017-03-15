@@ -116,6 +116,7 @@ A "Connection object" is a JSON object with a connection to other node informati
 - `appver` : String - Other node App version
 - `netvar` : Integer - Net protocol of other node
 - `netvar_a` : Integer - Net protocol available of other node
+- `timediff` : Integer - Net timediff of other node (vs wallet)
 
 #### Public Key Object
 
@@ -1138,9 +1139,11 @@ Returns a HEXASTRING with decrypted text (a payload) using private keys in the w
 - `result` : Boolean 
 - `enc_payload` : HEXASTRING - Same value than param `payload` sent
 - `unenc_payload` : String - Unencoded value in readable format (no HEXASTRING)
+- `unenc_hexpayload` : HEXASTRING - Unencoded value in hexastring
 - `payload_method` : String - "key" or "pwd"
 - `enc_pubkey` : HEXASTRING - Encoded public key used to decrypt when method = "key"
-- `pwd` : String - String value used to decrypt when method = "pwd"
+- `pwd` : String - String value used to decrypt when method = "pwd"  
+
 Note:
 - If using one of private keys is able to decrypt `payload` then returns value "key" in `payload_method` and `enc_pubkey` contains encoded public key in HEXASTRING
 - If using one of passwords to decrypt `payload` then returns value "pwd" in `payload_method` and `pwd` contains password used
