@@ -579,7 +579,7 @@ Operations are returned in DESCENDING order
 ##### Params
 - `account` : Integer - Account number (0..accounts count-1)
 - `depth` : Integer - (Optional, default value 100) Depth to search on blocks where this account has been affected. Allowed to use `deep` as a param name too.
-- `start` Integer (optional, default = 0). If provided, will start at this position (index starts at position 0)
+- `start` Integer (optional, default = 0). If provided, will start at this position (index starts at position 0). If start is -1, then will include pending operations, otherwise only operations included on the blockchain
 - `max` Integer (optional, default = 100). If provided, will return max registers. If not provided, max=100 by default
 
 ##### Result
