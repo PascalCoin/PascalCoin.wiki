@@ -1,16 +1,75 @@
 # JSON RPC API Specification & Guideline
 
-[JSON](http://json.org/) is a lightweight data-interchange format. It can represent numbers, strings, ordered sequences of values, and collections of name/value pairs.
+## Contents ##
+- [Introduction](#introduction)
+  - [JSON RPC standard 2.0](#json-rpc-standard-20)
+  - [HTTP Post Details](#http-post-details)
+  - [Example](#example)
+- [Data Types](#data-types)
+    * [Account Object](#account-object)
+    * [Block Object](#block-object)
+    * [Operation Object](#operation-object)
+    * [Connection Object](#connection-object)
+    * [Public Key Object](#public-key-object)
+    * [Raw Operations Object](#raw-operations-object)
+    * [PascalCoin64 Encoding](#pascalcoin64-encoding)
+    * [Error codes](#error-codes)
+- [API](#application-programming-interface)
+  - [addnode](#addnode)
+  - [getaccount](#getaccount)
+  - [getwalletaccounts](#getwalletaccounts)
+  - [getwalletaccountscount](#getwalletaccountscount)
+  - [getwalletpubkeys](#getwalletpubkeys)
+  - [getwalletpubkey](#getwalletpubkey)
+  - [getwalletcoins](#getwalletcoins)
+  - [getblock](#getblock)
+  - [getblocks](#getblocks)
+  - [getblockcount](#getblockcount)
+  - [getblockoperation](#getblockoperation)
+  - [getblockoperations](#getblockoperations)
+  - [getaccountoperations](#getaccountoperations)
+  - [getpendings](#getpendings)
+  - [findoperation](#findoperation)
+  - [findaccounts](#findaccounts)
+  - [sendto](#sendto)
+  - [changekey](#changekey)
+  - [changekeys](#changekeys)
+  - [listaccountforsale](#listaccountforsale)
+  - [delistaccountforsale](#delistaccountforsale)
+  - [buyaccount](#buyaccount)
+  - [changeaccountinfo](#changeaccountinfo)
+  - [signsendto](#signsendto)
+  - [signchangekey](#signchangekey)
+  - [signlistaccountforsale](#signlistaccountforsale)
+  - [signdelistaccountforsale](#signdelistaccountforsale)
+  - [signbuyaccount](#signbuyaccount)
+  - [signchangeaccountinfo](#signchangeaccountinfo)
+  - [operationsinfo](#operationsinfo)
+  - [executeoperations](#executeoperations)
+  - [nodestatus](#nodestatus)
+  - [encodepubkey](#encodepubkey)
+  - [decodepubkey](#decodepubkey)
+  - [payloadencrypt](#payloadencrypt)
+  - [payloaddecrypt](#payloaddecrypt)
+  - [getconnections](#getconnections)
+  - [addnewkey](#addnewkey)
+  - [lock](#lock)
+  - [unlock](#unlock)
+  - [setwalletpassword](#setwalletpassword)
+  - [stopnode](#stopnode)
+  - [startnode](#startnode)
+    
 
+[JSON](http://json.org/) is a lightweight data-interchange format. It can represent numbers, strings, ordered sequences of values, and collections of name/value pairs.
 [JSON-RPC](http://www.jsonrpc.org/specification) is a stateless, light-weight remote procedure call (RPC) protocol. Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments. It uses JSON ([RFC 4627](http://www.ietf.org/rfc/rfc4627.txt)) as data format.
 
-
-## JSON Data format
+## Introduction
 In order to work properly with Pascal Coin, you must follow these instructions:
 
-### JSON RPC standard 2.0  
+### JSON RPC Standard 2.0  
 
-We use (by default) pure [JSON RPC](http://www.jsonrpc.org/specification) 2.0 standard  
+PascalCoin uses (by default) the pure [JSON RPC](http://www.jsonrpc.org/specification) 2.0 standard  
+
 This means that:
 - **Every call MUST include 3 params**: {"jsonrpc": "2.0", "method": "XXX", "id": YYY}
   - jsonrpc : String value = "2.0"
@@ -21,7 +80,7 @@ This means that:
 - If JSON is not JSON RPC Standard 2.0 compliant, it will be rejected without a response.
 - If JSON does not have a valid "id" value it will not be processed and rejected without a response.
 
-### Http POST calls
+### HTTP POST Details
 
 All calls will be using HTTP protocol (HTTP 1.1) and passing JSON calls by POST at port 4003
 - Protocol: HTTP v1.1
@@ -42,7 +101,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getblockcount","id":123}' http:/
 ```
 
 
-### Data types  
+## Data Types  
 
 RPC Calls could include/return these data types:
 - Integers, strings, boolean (true or false) or null
@@ -50,16 +109,28 @@ RPC Calls could include/return these data types:
 - PASCURRENCY: Pascal Coin currency is a maximum 4 decimal number (ex. 12.1234). Decimal separator is a "." (dot)
 - JSON "specific" Objects: List of some objects returned by RPC calls and used for many methods: (See each method to know which object returns)  
 
-#### Account Object  
+***********************************************************************************
+
+### Account Object  
   
 An "Account object" is a JSON object with information about an account. Fields are:  
 - `account` : Integer - Account number
-- `enc_pubkey` : HEXASTRING - Encoded public key value (See [decodepubkey](#decodepubkey) )
+- `enc_pubkey` : HEXASTRING - Encoded public key value (See [decodepubkey](#decodepubkey))
 - `balance` : PASCURRENCY - Account balance
-- `n_operation` : Integer - Operations made by this account _(Note: When an account receives a transaction, n_operation is not changed)_
-- `updated_b` Integer - Last block that updated this account. If equal to blockchain blocks count it means that it has pending operations to be included to the blockchain  
-  
-#### Block Object  
+- `n_operation` : Integer - Operations made by this account _(Note: When an account receives a transaction, `n_operation` is not changed)_
+- `updated_b` Integer - Last block that updated this account. If equal to blockchain blocks count it means that it has pending operations to be included to the blockchain.  
+- `state` : String - Values can be `normal` or `listed`. When listed then account is for sale
+- `locked_until_block` : Integer - Until what block this account is locked. Only set if state is `listed`
+- `price` : PASCURRENCY - Price of account. Only set if state is `listed`
+- `seller_account` : Integer - Seller's account number. Only set if state is `listed`
+- `private_sale` : Boolean - Whether sale is private. Only set if state is `listed`
+- `new_enc_pubkey` : HEXSTRING - Private buyers public key. Only set if state is `listed` and `private_sale` is true
+- `name` : String - Public name of account. Follows [PascalCoin64](#pascalcoin64-encoding) Encoding
+- `type` : Integer - Type of account. Valid values range from 0..65535
+
+***********************************************************************************
+
+### Block Object  
   
 A "Block object" is a JSON object with information about a Blockchain's block. Fields are:  
 - `block` : Integer - Block number
@@ -79,7 +150,9 @@ A "Block object" is a JSON object with information about a Blockchain's block. F
 - `hashratekhs` : Integer - Estimated network hashrate calculated by previous 50 blocks average
 - `maturation` : Integer - Number of blocks in the blockchain higher than this
 
-#### Operation Object
+***********************************************************************************
+
+### Operation Object
 
 An "Operation object" is a JSON object with information about an operation. Fields are:
 - `valid` : Boolean (optional) - If operation is invalid, value=false
@@ -103,8 +176,14 @@ An "Operation object" is a JSON object with information about an operation. Fiel
 - `dest_account` : Integer - Destination account in a transaction (`optype` = 1)
 - `enc_pubkey` : HEXASTRING - Encoded public key in a change key operation (`optype` = 2). See [decodepubkey](#decodepubkey)
 - `ophash` : HEXASTRING - Operation hash used to find this operation in the blockchain
+- `old_ophash` : HEXSTRING - Operation hash as calculated prior to V2. Will only be populated for blocks prior to V2 activation.
+- `subtype` : String - Associated with `optype` param, can be used to discriminate from the point of view of operation (sender/receiver/buyer/seller ...)
+- `signer_account` : Integer - Will return the account that signed (and payed fee) for this operation
+- `enc_pubkey` : HEXSTRING - Will return both change key and the private sale public key value
 
-#### Connection Object
+***********************************************************************************
+
+### Connection Object
 
 A "Connection object" is a JSON object with a connection to other node information
 - `server` : Boolean - True if this connection is to a server node. False if this connection is a client node
@@ -118,7 +197,9 @@ A "Connection object" is a JSON object with a connection to other node informati
 - `netvar_a` : Integer - Net protocol available of other node
 - `timediff` : Integer - Net timediff of other node (vs wallet)
 
-#### Public Key Object
+***********************************************************************************
+
+### Public Key Object
 
 A "Public Key object" is a JSON object with information about a public key.
 - `name` : String - Human readable name stored at the Wallet for this key
@@ -133,7 +214,9 @@ A "Public Key object" is a JSON object with information about a public key.
 - `x` : HEXASTRING with x value of public key
 - `y` : HEXASTRING with y value of public key
 
-#### Raw Operations Object
+***********************************************************************************
+
+### Raw Operations Object
 
 A "Raw operations object" is a JSON object with information about a signed operation made by "signsendto" or "signchangekey"
 - `operations` : Integer - Count how many operations has `rawoperations` param
@@ -141,6 +224,22 @@ A "Raw operations object" is a JSON object with information about a signed opera
 - `fee` : PASCURRENCY - Total fee
 - `rawoperations` : HEXASTRING - This is the operations in raw format
 
+***********************************************************************************
+
+### PascalCoin64 Encoding
+Available characters include:
+```
+abcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-+{}[]_:`|<>,.?/~
+```
+
+First character cannot start with number and limtied to subset:
+```
+abcdefghijklmnopqrstuvwxyz!@#$%^&*()-+{}[]_:`|<>,.?/~
+```
+
+Account names encoded in PascalCoin64 must be 3..64 chars length
+
+***********************************************************************************
 
 ### Error codes
 
@@ -159,11 +258,11 @@ JSON-RPC Error codes will be in a JSON-Object in this format:
 - 1015 - Wallet is password protected
 - 1016 - Invalid data
 
+***********************************************************************************
 
- 
-## JSON CALLS  
+## Application Programming Interface  
   
-All calls will be using http transport protocol and JSON will be passed by POST
+All calls will be using http transport protocol and JSON will be passed by POST.
 
 ### JSON-RPC methods list
 
@@ -182,11 +281,20 @@ All calls will be using http transport protocol and JSON will be passed by POST
 - [getaccountoperations](#getaccountoperations) - Get operations made to an account
 - [getpendings](#getpendings) - Get pendings operations to be included in the blockchain
 - [findoperation](#findoperation) - Finds an operation by "ophash"
+- [findaccounts](#findaccounts) - Find accounts by name/type
 - [sendto](#sendto) - Executes a transaction
 - [changekey](#changekey) - Executes a change key over an account
 - [changekeys](#changekeys) - Executes a change key over multiple accounts
+- [listaccountforsale](#listaccountforsale) - Lists an account for sale (public or private)
+- [delistaccountforsale](#delistaccountforsale) - Delist an account for sale
+- [buyaccount](#buyaccount) - Buy an account previously listed for sale (public or private)
+- [changeaccountinfo](#changeaccountinfo) - Changes an account Public key, or name, or type value (at least 1 on 3)
 - [signsendto](#signsendto) - Creates and signs a transaction, but no transfers it to network (*New on Build 1.4*)
 - [signchangekey](#signchangekey) - Creates and signs a change key over an account, but no transfers it to network  (*New on Build 1.4*)
+- [signlistaccountforsale](#signlistaccountforsale) - Signs a List an account for sale (public or private) for cold wallets
+- [signdelistaccountforsale](#signdelistaccountforsale) - Signs a List an account for sale (public or private) for cold wallets
+- [signbuyaccount](#signbuyaccount) - Signs a buy operation for cold wallets
+- [signchangeaccountinfo](#signchangeaccountinfo) - Signs a change account info for cold cold wallets
 - [operationsinfo](#operationsinfo) - Gets information about a signed operation without transfering it to network (*New on Build 1.4*)
 - [executeoperations](#executeoperations) - Executes a signed operation and transfers it to the network (*New on Build 1.4*)
 - [nodestatus](#nodestatus) - Returns node status
@@ -202,7 +310,8 @@ All calls will be using http transport protocol and JSON will be passed by POST
 - [stopnode](#stopnode) - Stops the node
 - [startnode](#startnode) - Starts the node
 
-  
+ ***********************************************************************************
+ 
 ### addnode  
   
 Add nodes to connect  
@@ -226,7 +335,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"addnode","params":{"nodes":"123.
   "id":123,
   "result": 2
 }
-```   
+```
+
+***********************************************************************************
 
 ### getaccount  
 
@@ -260,6 +371,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getaccount","params":{"account":
      }
 }
 ```
+
+***********************************************************************************
 
 ### getwalletaccounts  
   
@@ -305,6 +418,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletaccounts","id":123}' ht
 }
 ```
 
+***********************************************************************************
+
 ### getwalletaccountscount
 
 Get number of available wallet accounts (total or filtered by public key)
@@ -334,6 +449,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletaccountscount","id":123
   "result": 2
 }
 ```
+***********************************************************************************
 
 ### getwalletpubkeys
 
@@ -371,6 +487,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletpubkeys","id":123}' htt
      }]
 }
 ```
+***********************************************************************************
 
 ### getwalletpubkey
 
@@ -386,7 +503,7 @@ Returns a JSON Object with a public key if found in the Wallet
 
 Returns a JSON Object with a "[Public Key Object](#public-key-object)"
 
-
+***********************************************************************************
 
 ### getwalletcoins  
   
@@ -415,6 +532,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getwalletcoins","id":123}' http:
   "result": 29625.9041
 }
 ```
+***********************************************************************************
 
 ### getblock
 
@@ -441,22 +559,23 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getblock","params":{"block":8888
   "id":123,
   "result": {
     "block":8888,
-	"enc_pubkey":"CA0220000E60B6F76778CFE8678E30369BA7B2C38D0EC93FC3F39E61468E29FEC39F13BF2000572EDE3C44CF00FF86AFF651474D53CCBDF86B953F1ECE5FB8FC7BB6FA16F114",
-	"reward":100,
-	"fee":0,
-	"ver":1,
-	"ver_a":0,
-	"timestamp":1473161258,
-	"target":559519020,
-	"nonce":131965022,
-	"payload":"New Node 9/4/2016 10:10:13 PM - Pascal Coin Miner & Explorer Build:1.0.2.0",
-	"sbh":"5B75D33D9EFBF560EF5DA9B4A603528808626FE6C1FCEC44F83AF2330C6607EF",
-	"oph":"81BE87831F03A2FE272C89BC6D2406DD57614846D9CEF30096BF574AB4AB3EE9",
-	"pow":"00000000213A39EBBAB6D1FAEAA1EE528E398A587848F81FF66F7DA6113FC754",
-	"operations":1
-	}
+  "enc_pubkey":"CA0220000E60B6F76778CFE8678E30369BA7B2C38D0EC93FC3F39E61468E29FEC39F13BF2000572EDE3C44CF00FF86AFF651474D53CCBDF86B953F1ECE5FB8FC7BB6FA16F114",
+  "reward":100,
+  "fee":0,
+  "ver":1,
+  "ver_a":0,
+  "timestamp":1473161258,
+  "target":559519020,
+  "nonce":131965022,
+  "payload":"New Node 9/4/2016 10:10:13 PM - Pascal Coin Miner & Explorer Build:1.0.2.0",
+  "sbh":"5B75D33D9EFBF560EF5DA9B4A603528808626FE6C1FCEC44F83AF2330C6607EF",
+  "oph":"81BE87831F03A2FE272C89BC6D2406DD57614846D9CEF30096BF574AB4AB3EE9",
+  "pow":"00000000213A39EBBAB6D1FAEAA1EE528E398A587848F81FF66F7DA6113FC754",
+  "operations":1
+  }
 }
 ```
+***********************************************************************************
 
 ### getblocks
 
@@ -489,6 +608,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getblockcount","id":123}' http:/
   "result": 26724
 }
 ```
+***********************************************************************************
 
 ### getblockoperation
 
@@ -514,20 +634,21 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getblockoperation","params":{"bl
   "id":123,
   "result": {
     "block":8888,
-	"opblock":0,
-	"optype":1,
-	"time":1473161258,
-	"account":43905,
-	"optxt":"Transaction Sent to 40511-95",
-	"amount":-100,
-	"fee":0,
-	"balance":0,
-	"payload":"",
-	"dest_account":40511,
-	"ophash":"B822000081AB0000010000003032333646444430344246334637414434413042"
+  "opblock":0,
+  "optype":1,
+  "time":1473161258,
+  "account":43905,
+  "optxt":"Transaction Sent to 40511-95",
+  "amount":-100,
+  "fee":0,
+  "balance":0,
+  "payload":"",
+  "dest_account":40511,
+  "ophash":"B822000081AB0000010000003032333646444430344246334637414434413042"
   }
 }
 ```
+***********************************************************************************
 
 ### getblockoperations
 
@@ -556,20 +677,21 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getblockoperations","params":{"b
   "id":123,
   "result": [{
     "block":8888,
-	"opblock":0,
-	"optype":1,
-	"time":1473161258,
-	"account":43905,
-	"optxt":"Transaction Sent to 40511-95",
-	"amount":-100,
-	"fee":0,
-	"balance":0,
-	"payload":"",
-	"dest_account":40511,
-	"ophash":"B822000081AB0000010000003032333646444430344246334637414434413042"
+  "opblock":0,
+  "optype":1,
+  "time":1473161258,
+  "account":43905,
+  "optxt":"Transaction Sent to 40511-95",
+  "amount":-100,
+  "fee":0,
+  "balance":0,
+  "payload":"",
+  "dest_account":40511,
+  "ophash":"B822000081AB0000010000003032333646444430344246334637414434413042"
   }]
 }
 ```
+***********************************************************************************
 
 ### getaccountoperations
 
@@ -598,62 +720,63 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getaccountoperations","params":{
   "id":123,
   "result": [
     {"block":22647,
-	"opblock":0,
-	"optype":1, // Note: This is a transaction
-	"time":1476744324,
-	"account":101740, 
-	"optxt":"Transaction Received from 103844-87",
-	"amount":20000,  // Note: This is an incoming transaction, so "amount" is a positive number
-	"fee":0,
-	"balance":20000,
-	"payload":"",
-	"sender_account":103844,
-	"dest_account":101740,
-	"ophash":"77580000A4950100020000003238453136333441383439393046414632443332"
-	},{
-	"block":21555,
-	"opblock":0,
-	"optype":2,  // Note: This is a change key operation
-	"time":1476466491,
-	"account":101740,
-	"optxt":"Change Key to secp256k1",
-	"amount":0,
-	"fee":0,
-	"balance":0,
-	"payload":"",
-	// This is the new public key due to change key operation
-	"enc_pubkey":"CA02200078D867C93D58C2C46C66667A139543DCF8420D9119B7A0E06197D22A5BBCE5542000EA2E492FD8B90E48AF3D9EF438C6FBEA57C8A8E75889807DE588B490B1D57187",
-	"ophash":"335400006C8D0100020000003330433034464446453130354434444445424141"
-	},{
-	"block":21255,
-	"opblock":0,
-	"optype":1,
-	"time":1476378864,
-	"account":101740,
-	"optxt":"Transaction Sent to 63553-29",
-	"amount":-100, // Note: This is an outgoing transaction, so "amount" is a negative number
-	"fee":0,
-	"balance":0,
-	"payload":"",
-	"sender_account":101740,
-	"dest_account":63553, // Note: Dest account is the receiver
-	"ophash":"075300006C8D0100010000003536463332393641383335344236323945464536"
-	},{
-	"block":20348,
-	"opblock":-1, // Note: This is a blockchain reward. No operation number included (-1)
-	"optype":0,   // optype = 0 = Blockhain reward
-	"time":1476153843,
-	"account":101740,
-	"optxt":"Blockchain reward",
-	"amount":100,
-	"fee":0,
-	"balance":100,
-	"payload":"",
-	"ophash":"" // Note: A blockchain reward has no ophash operation
-	}
+  "opblock":0,
+  "optype":1, // Note: This is a transaction
+  "time":1476744324,
+  "account":101740, 
+  "optxt":"Transaction Received from 103844-87",
+  "amount":20000,  // Note: This is an incoming transaction, so "amount" is a positive number
+  "fee":0,
+  "balance":20000,
+  "payload":"",
+  "sender_account":103844,
+  "dest_account":101740,
+  "ophash":"77580000A4950100020000003238453136333441383439393046414632443332"
+  },{
+  "block":21555,
+  "opblock":0,
+  "optype":2,  // Note: This is a change key operation
+  "time":1476466491,
+  "account":101740,
+  "optxt":"Change Key to secp256k1",
+  "amount":0,
+  "fee":0,
+  "balance":0,
+  "payload":"",
+  // This is the new public key due to change key operation
+  "enc_pubkey":"CA02200078D867C93D58C2C46C66667A139543DCF8420D9119B7A0E06197D22A5BBCE5542000EA2E492FD8B90E48AF3D9EF438C6FBEA57C8A8E75889807DE588B490B1D57187",
+  "ophash":"335400006C8D0100020000003330433034464446453130354434444445424141"
+  },{
+  "block":21255,
+  "opblock":0,
+  "optype":1,
+  "time":1476378864,
+  "account":101740,
+  "optxt":"Transaction Sent to 63553-29",
+  "amount":-100, // Note: This is an outgoing transaction, so "amount" is a negative number
+  "fee":0,
+  "balance":0,
+  "payload":"",
+  "sender_account":101740,
+  "dest_account":63553, // Note: Dest account is the receiver
+  "ophash":"075300006C8D0100010000003536463332393641383335344236323945464536"
+  },{
+  "block":20348,
+  "opblock":-1, // Note: This is a blockchain reward. No operation number included (-1)
+  "optype":0,   // optype = 0 = Blockhain reward
+  "time":1476153843,
+  "account":101740,
+  "optxt":"Blockchain reward",
+  "amount":100,
+  "fee":0,
+  "balance":100,
+  "payload":"",
+  "ophash":"" // Note: A blockchain reward has no ophash operation
+  }
   ]
 }
 ```
+***********************************************************************************
 
 ### getpendings
 
@@ -680,6 +803,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getpendings","id":123}' http://l
   "result": []  // Note: None pending = empty array
 }
 ```
+***********************************************************************************
 
 ### findoperation
 
@@ -704,25 +828,39 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"findoperation","params":{"ophash
   "jsonrpc":"2.0",
   "id":123,
   "result": {
-	"block":21255,
-	"opblock":0,
-	"optype":1,
-	"time":1476378864,
-	"account":101740,
-	"optxt":"Transaction Sent to 63553-29",
-	"amount":-100, 
-	"fee":0,
-	"balance":0,
-	"payload":"",
-	"sender_account":101740,
-	"dest_account":63553, // Note: Dest account is the receiver
-	"ophash":"075300006C8D0100010000003536463332393641383335344236323945464536"
-	}
+  "block":21255,
+  "opblock":0,
+  "optype":1,
+  "time":1476378864,
+  "account":101740,
+  "optxt":"Transaction Sent to 63553-29",
+  "amount":-100, 
+  "fee":0,
+  "balance":0,
+  "payload":"",
+  "sender_account":101740,
+  "dest_account":63553, // Note: Dest account is the receiver
+  "ophash":"075300006C8D0100010000003536463332393641383335344236323945464536"
+  }
 }
 ```
+***********************************************************************************
+
+### findaccounts
+Find accounts by name/type and returns them as an array o
+
+##### Params
+- `name` : (String) If has value, will return the account that match name
+- `type` : (Integer) If has value, will return accounts with same type
+- `start` : (Integer) Start account (by default, 0)
+- `max` : (Integer) Max of accounts returned in array (by default, 100)
+
+##### Result
+An array of "[Account](#account-object)" objects.
+
+***********************************************************************************
 
 ### sendto
-
 Executes a transaction operation from "sender" to "target"
 
 ##### Params
@@ -739,12 +877,10 @@ Executes a transaction operation from "sender" to "target"
 - `pwd` : String - Used to encrypt payload with `aes` as a `payload_method`. If none equals to empty password
 
 ##### Result
-
 If transaction is successfull will return a JSON Object in "[Operation Object](#operation-object)" format.
 Otherwise, will return a JSON-RPC error code with description
 
 ##### Example
-
 Correct example
 ```js
 // Request
@@ -755,20 +891,20 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sendto","params":{"sender":1234,
   "jsonrpc":"2.0",
   "id":123,
   "result": {
-	"block":0,
-	"opblock":0,
-	"optype":1,
-	"time":1476363846,
-	"account":1234,
-	"optxt":"Transaction Sent to 5678-55",
-	"amount":-100000, 
-	"fee":0.0001,
-	"balance":150605.9999,
-	"payload":"842357F9C1842357F9C1842357F9C1842357F9C1",
-	"sender_account":1234,
-	"dest_account":5678, 
-	"ophash":"000000006C8D0100010000003536463332393641383335344236323945464536"
-	}
+  "block":0,
+  "opblock":0,
+  "optype":1,
+  "time":1476363846,
+  "account":1234,
+  "optxt":"Transaction Sent to 5678-55",
+  "amount":-100000, 
+  "fee":0.0001,
+  "balance":150605.9999,
+  "payload":"842357F9C1842357F9C1842357F9C1842357F9C1",
+  "sender_account":1234,
+  "dest_account":5678, 
+  "ophash":"000000006C8D0100010000003536463332393641383335344236323945464536"
+  }
 }
 ```
 
@@ -783,10 +919,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sendto","params":{"sender":1234,
   "id":123,
   "error": {
     "code":1002,  // Note: See [Error codes](#error-codes)
-	"message":"Private key of sender account 1234 not found in wallet"
+  "message":"Private key of sender account 1234 not found in wallet"
   }
 }
 ```
+***********************************************************************************
 
 ### changekey
 
@@ -822,19 +959,19 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"changekey","params":{"account":1
   "jsonrpc":"2.0",
   "id":123,
   "result": {
-	"block":21555,
-	"opblock":0,
-	"optype":2,  
-	"time":1476466491,
-	"account":101740,
-	"optxt":"Change Key to secp256k1",
-	"amount":0,
-	"fee":0,
-	"balance":0,
-	"payload":"",
-	"enc_pubkey":"CA02200078D867C93D58C2C46C66667A139543DCF8420D9119B7A0E06197D22A5BBCE5542000EA2E492FD8B90E48AF3D9EF438C6FBEA57C8A8E75889807DE588B490B1D57187",
-	"ophash":"335400006C8D0100020000003330433034464446453130354434444445424141"
-	}
+  "block":21555,
+  "opblock":0,
+  "optype":2,  
+  "time":1476466491,
+  "account":101740,
+  "optxt":"Change Key to secp256k1",
+  "amount":0,
+  "fee":0,
+  "balance":0,
+  "payload":"",
+  "enc_pubkey":"CA02200078D867C93D58C2C46C66667A139543DCF8420D9119B7A0E06197D22A5BBCE5542000EA2E492FD8B90E48AF3D9EF438C6FBEA57C8A8E75889807DE588B490B1D57187",
+  "ophash":"335400006C8D0100020000003330433034464446453130354434444445424141"
+  }
 }
 ```
 
@@ -849,10 +986,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"changekey","params":{"account":1
   "id":123,
   "error": {
     "code":1002,  // Note: See [Error codes](#error-codes)
-	"message":"Private key account 101740 not found in wallet"
+  "message":"Private key account 101740 not found in wallet"
   }
 }
 ```
+***********************************************************************************
 
 ### changekeys
 
@@ -867,6 +1005,100 @@ Works like [changekey](#changekey)
 
 If operation is successfull will return a JSON Array with [Operation object](#operation-object) items for each key
 If operation cannot be made, a JSON-RPC error message is returned
+
+***********************************************************************************
+
+### listaccountforsale
+
+Lists an account for sale (public or private).
+
+##### Params
+- `account_target` : Account to be listed
+- `account_signer` : Account that signs and pays the fee (must have same public key that listed account, or be the same)
+- `price`: price account can be purchased for
+- `seller_account` : Account that will receive `price` amount on sell
+- `new_b58_pubkey`/`new_enc_pubkey`: If used, then will be a private sale
+- `locked_until_block` : Block number until this account will be locked (a locked account cannot execute operations while locked)
+- `fee` : PASCURRENCY - Fee of the operation
+- `payload` : HEXASTRING - Payload `item` that will be included in this operation
+- `payload_method` : String - Encode type of the item payload  
+  - `none` : Not encoded. Will be visible for everybody
+  - `dest` (default) : Using Public key of `target` account. Only `target` will be able to decrypt this payload
+  - `sender` : Using sender Public key. Only `sender` will be able to decrypt this payload
+  - `aes` : Encrypted data using `pwd` param
+- `pwd` : String - Used to encrypt payload with `aes` as a `payload_method`. If none equals to empty password
+
+##### Result
+If operation is successfull will return an [Operation object](#operation-object).
+
+***********************************************************************************
+
+### delistaccountforsale
+Delist an account for sale.
+
+##### Params
+- `account_target` : Account to be delisted
+- `account_signer` : Account that signs and pays the fee (must have same public key that delisted account, or be the same)
+- `fee` : PASCURRENCY - Fee of the operation
+- `payload` : HEXASTRING - Payload `item` that will be included in this operation
+- `payload_method` : String - Encode type of the item payload  
+  - `none` : Not encoded. Will be visible for everybody
+  - `dest` (default) : Using Public key of `target` account. Only `target` will be able to decrypt this payload
+  - `sender` : Using sender Public key. Only `sender` will be able to decrypt this payload
+  - `aes` : Encrypted data using `pwd` param
+- `pwd` : String - Used to encrypt payload with `aes` as a `payload_method`. If none equals to empty password
+
+##### Result
+If operation is successfull will return an [Operation object](#operation-object).
+
+***********************************************************************************
+
+### buyaccount
+Buy an account previously listed for sale (public or private).
+
+##### Params
+- `buyer_account` : Account number of buyer who is purchasing the account
+- `account_to_purchase` : Account number being purchased
+- `price` : Settlement price of account being purchased
+- `seller_account` : Account of seller, receiving payment
+- `new_b58_pubkey`/`new_enc_pubkey` : Post-settlement public key in base58 (or hex) format. Only supply one value.
+- `amount` : Amount being transferred from buyer_account to seller_account (the settlement). This is a PASCURRENCY value.
+- `fee` : PASCURRENCY - Fee of the operation
+- `payload` : HEXASTRING - Payload `item` that will be included in this operation
+- `payload_method` : String - Encode type of the item payload  
+  - `none` : Not encoded. Will be visible for everybody
+  - `dest` (default) : Using Public key of `target` account. Only `target` will be able to decrypt this payload
+  - `sender` : Using sender Public key. Only `sender` will be able to decrypt this payload
+  - `aes` : Encrypted data using `pwd` param
+- `pwd` : String - Used to encrypt payload with `aes` as a `payload_method`. If none equals to empty password
+
+##### Result
+If operation is successfull will return an [Operation object](#operation-object).
+
+***********************************************************************************
+
+### changeaccountinfo
+Changes an account Public key, or name, or type value (at least 1 on 3).
+
+##### Params
+- `account_target` : Account to be delisted
+- `account_signer` : Account that signs and pays the fee (must have same public key that target account, or be the same)
+- `new_b58_pubkey`/`new_enc_pubkey`: If used, then will change the target account public key
+- `new_name`: If used, then will change the target account name
+- `new_type`: If used, then will change the target account type
+- `fee` : PASCURRENCY - Fee of the operation
+- `payload` : HEXASTRING - Payload `item` that will be included in this operation
+- `payload_method` : String - Encode type of the item payload  
+  - `none` : Not encoded. Will be visible for everybody
+  - `dest` (default) : Using Public key of `target` account. Only `target` will be able to decrypt this payload
+  - `sender` : Using sender Public key. Only `sender` will be able to decrypt this payload
+  - `aes` : Encrypted data using `pwd` param
+- `pwd` : String - Used to encrypt payload with `aes` as a `payload_method`. If none equals to empty password
+
+##### Result
+If operation is successfull will return an [Operation object](#operation-object).
+
+***********************************************************************************
 
 ### signsendto
 
@@ -900,13 +1132,14 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"signsendto","params":{"rawoperat
   "jsonrpc":"2.0",
   "id":123,
   "result": {
-	"operations":1,
-	"ampount":10.05,
-	"fee":0.0001,
-	"rawoperations":"0300000002000000504902000300000000000000000000000000CA022000738037C3F1EFDDCCC2EB1F1B8C46CEE39754E2747F9872E5C3EA3DB18CD27FBA2000C719D3AF4C5BA978D540C62BDD4CEE694748AEE694C58552E7B93A6DB7D8337B4600CA0220000DC35167FE66C86C796224F8AE033DF14B35F897D0D4D4667592452CB489F64820000DEA2877A881343D924CE60361B52E2C84C43416D8C3C1C1490F648698B295272000FCD6002076A7D57121BB6AEC78E1C9A2FAA2D51A28E902A7C938E720BE661FAE2000EBA53DF857DDCF83F4E1C59AA331D940C5C208DC55639A5D3B167957D2C79AEC02000000504902000400000000000000000000000000CA0220000DC35167FE66C86C796224F8AE033DF14B35F897D0D4D4667592452CB489F64820000DEA2877A881343D924CE60361B52E2C84C43416D8C3C1C1490F648698B295274600CA022000738037C3F1EFDDCCC2EB1F1B8C46CEE39754E2747F9872E5C3EA3DB18CD27FBA2000C719D3AF4C5BA978D540C62BDD4CEE694748AEE694C58552E7B93A6DB7D8337B2000E8F4EDC8BCC76300B22D0C29EB1A2081CEB90DDAD731AFDD68F54AF89BF15F8620006190726B21150B5AF6AEA2B5566F1E269D82BD27E1EEEC68C757797AF18AECD5010000001B7E0200020000001C7E0200A08601000000000000000000000000000000CA022000260DC2894FEE5EE754C0DBF45CE3226F503B4356C41D6D7C7C3E248AF84A99F420001894135C91E837AB74EC47D2B14894A4A20467EFE9F985AF54C4212D4986EA4820008728CA6710ED2B8B79B52D7198DDE40162221100245462AAE48FF0818F47E40C20002021F6870F7488E62EC7CC8E7F86D6356C7A66413EFD6AE40B7F904EAC250085"
-	}
+  "operations":1,
+  "ampount":10.05,
+  "fee":0.0001,
+  "rawoperations":"0300000002000000504902000300000000000000000000000000CA022000738037C3F1EFDDCCC2EB1F1B8C46CEE39754E2747F9872E5C3EA3DB18CD27FBA2000C719D3AF4C5BA978D540C62BDD4CEE694748AEE694C58552E7B93A6DB7D8337B4600CA0220000DC35167FE66C86C796224F8AE033DF14B35F897D0D4D4667592452CB489F64820000DEA2877A881343D924CE60361B52E2C84C43416D8C3C1C1490F648698B295272000FCD6002076A7D57121BB6AEC78E1C9A2FAA2D51A28E902A7C938E720BE661FAE2000EBA53DF857DDCF83F4E1C59AA331D940C5C208DC55639A5D3B167957D2C79AEC02000000504902000400000000000000000000000000CA0220000DC35167FE66C86C796224F8AE033DF14B35F897D0D4D4667592452CB489F64820000DEA2877A881343D924CE60361B52E2C84C43416D8C3C1C1490F648698B295274600CA022000738037C3F1EFDDCCC2EB1F1B8C46CEE39754E2747F9872E5C3EA3DB18CD27FBA2000C719D3AF4C5BA978D540C62BDD4CEE694748AEE694C58552E7B93A6DB7D8337B2000E8F4EDC8BCC76300B22D0C29EB1A2081CEB90DDAD731AFDD68F54AF89BF15F8620006190726B21150B5AF6AEA2B5566F1E269D82BD27E1EEEC68C757797AF18AECD5010000001B7E0200020000001C7E0200A08601000000000000000000000000000000CA022000260DC2894FEE5EE754C0DBF45CE3226F503B4356C41D6D7C7C3E248AF84A99F420001894135C91E837AB74EC47D2B14894A4A20467EFE9F985AF54C4212D4986EA4820008728CA6710ED2B8B79B52D7198DDE40162221100245462AAE48FF0818F47E40C20002021F6870F7488E62EC7CC8E7F86D6356C7A66413EFD6AE40B7F904EAC250085"
+  }
 }
 ```
+***********************************************************************************
 
 ### signchangekey
 
@@ -927,6 +1160,100 @@ Wallet must be unlocked and private key (searched with provided public key) must
 No other checks are made (no checks for valid n_operation, valid fee ...)
 Returns a [Raw Operations Object](#raw-operations-object)
 
+***********************************************************************************
+
+### signlistaccountforsale
+Signs a `List Account For Sale` operation useful for offline, cold wallets.
+
+##### Params
+- `account_target` : Account to be listed
+- `account_signer` : Account that signs and pays the fee (must have same public key that listed account, or be the same)
+- `price`: price account can be purchased for
+- `seller_account` : Account that will receive `price` amount on sell
+- `new_b58_pubkey`/`new_enc_pubkey`: If used, then will be a private sale
+- `locked_until_block` : Block number until this account will be locked (a locked account cannot execute operations while locked)
+- `fee` : PASCURRENCY - Fee of the operation
+- `payload` : HEXASTRING - Payload `item` that will be included in this operation
+- `payload_method` : String - Encode type of the item payload  
+  - `none` : Not encoded. Will be visible for everybody
+  - `dest` (default) : Using Public key of `target` account. Only `target` will be able to decrypt this payload
+  - `sender` : Using sender Public key. Only `sender` will be able to decrypt this payload
+  - `aes` : Encrypted data using `pwd` param
+- `pwd` : String - Used to encrypt payload with `aes` as a `payload_method`. If none equals to empty password
+- `rawoperations` : HEXASTRING with previous signed operations (optional)
+- `signer_b58_pubkey`/`signer_enc_pubkey` : The current public key of `account_signer`
+- `last_n_operation` : The current n_operation of signer account
+
+##### Result
+Returns a [Raw Operations Object](#raw-operations-object)
+
+***********************************************************************************
+
+### signdelistaccountforsale
+Signs a List an account for sale (public or private) for cold wallets
+
+##### Params
+- `rawoperations` : HEXASTRING with previous signed operations (optional)
+- `signer_b58_pubkey`/`signer_enc_pubkey` : The current public key of `account_signer`
+- `last_n_operation` : The current n_operation of signer account     
+
+##### Result
+Returns a [Raw Operations Object](#raw-operations-object)
+
+***********************************************************************************
+
+### signbuyaccount
+Signs a buy operation for cold wallets.
+
+##### Params
+- `buyer_account` : Account number of buyer who is purchasing the account
+- `account_to_purchase` : Account number being purchased
+- `price` : Settlement price of account being purchased
+- `seller_account` : Account of seller, receiving payment
+- `new_b58_pubkey`/`new_enc_pubkey` : Post-settlement public key in base58 (or hex) format. Only supply one value.
+- `amount` : Amount being transferred from buyer_account to seller_account (the settlement). This is a PASCURRENCY value.
+- `fee` : PASCURRENCY - Fee of the operation
+- `payload` : HEXASTRING - Payload `item` that will be included in this operation
+- `payload_method` : String - Encode type of the item payload  
+  - `none` : Not encoded. Will be visible for everybody
+  - `dest` (default) : Using Public key of `target` account. Only `target` will be able to decrypt this payload
+  - `sender` : Using sender Public key. Only `sender` will be able to decrypt this payload
+  - `aes` : Encrypted data using `pwd` param
+- `pwd` : String - Used to encrypt payload with `aes` as a `payload_method`. If none equals to empty password- `rawoperations` : HEXASTRING with previous signed operations (optional)
+- `signer_b58_pubkey`/`signer_enc_pubkey` : The current public key of `buyer_account`
+- `last_n_operation` : The current n_operation of buyer account 
+
+##### Result
+Returns a [Raw Operations Object](#raw-operations-object)
+
+***********************************************************************************
+
+### signchangeaccountinfo
+ Signs a change account info for cold cold wallets.
+
+##### Params
+- `account_target` : Account to be delisted
+- `account_signer` : Account that signs and pays the fee (must have same public key that target account, or be the same)
+- `new_b58_pubkey`/`new_enc_pubkey`: If used, then will change the target account public key
+- `new_name`: If used, then will change the target account name
+- `new_type`: If used, then will change the target account type
+- `fee` : PASCURRENCY - Fee of the operation
+- `payload` : HEXASTRING - Payload `item` that will be included in this operation
+- `payload_method` : String - Encode type of the item payload  
+  - `none` : Not encoded. Will be visible for everybody
+  - `dest` (default) : Using Public key of `target` account. Only `target` will be able to decrypt this payload
+  - `sender` : Using sender Public key. Only `sender` will be able to decrypt this payload
+  - `aes` : Encrypted data using `pwd` param
+- `pwd` : String - Used to encrypt payload with `aes` as a `payload_method`. If none equals to empty password
+- `rawoperations` : HEXASTRING with previous signed operations (optional)
+- `signer_b58_pubkey`/`signer_enc_pubkey` : The current public key of `account_signer`
+- `last_n_operation` : The current n_operation of signer account
+
+##### Result
+Returns a [Raw Operations Object](#raw-operations-object)
+
+***********************************************************************************
+
 ### operationsinfo
 
 Returns information stored in a `rawoperations` param (obtained calling signchangekey or signsendto)
@@ -938,6 +1265,8 @@ Returns information stored in a `rawoperations` param (obtained calling signchan
 ##### Result
 
 Returns a JSON Array with [Operation Object](#operation-object) items, one for each operation in `rawoperations` param. NOTE: Remember that rawoperations are operations that maybe are not correct
+
+***********************************************************************************
 
 ### executeoperations
 
@@ -953,6 +1282,7 @@ Returns a JSON Array with [Operation Object](#operation-object) items, one for e
  
 For each [Operation Object](#operation-object) item, if there is an error, param `valid` will be false and param `errors` will show error description. Otherwise, operation is correct and will contain `ophash` param
 
+***********************************************************************************
 
 ### nodestatus
 
@@ -988,47 +1318,48 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"nodestatus","id":123}' http://lo
   "id":123,
   "result":{
     "ready":true,
-	"ready_s":"",
-	"status_s":"Running",
-	"port":4004,
-	"locked":false,
-	"timestamp":1478094204,
-	"version":"1.0.9",
-	"netprotocol":{
-	  "ver":2,
-	  "ver_a":3
-	},
-	"blocks":27547,
-	"netstats":{
-	  "active":20,
-	  "clients":17,
-	  "servers":3,
-	  "servers_t":3,
-	  "total":147,
-	  "tclients":142,
-	  "tservers":5,
-	  "breceived":2006753,
-	  "bsend":1917264
-	},
-	"nodeservers":[
-	  {"ip":"46.29.1.190",
-	  "port":4004,
-	  "lastcon":1478094198,
-	  "attempts":0
-	  },{
-	  "ip":"144.27.2.76",
-	  "port":4004,
-	  "lastcon":1478094198,
-	  "attempts":0
-	  },{
-	  "ip":"118.48.48.94",
-	  "port":4004,
-	  "lastcon":1478094198,
-	  "attempts":0}
-	]
+  "ready_s":"",
+  "status_s":"Running",
+  "port":4004,
+  "locked":false,
+  "timestamp":1478094204,
+  "version":"1.0.9",
+  "netprotocol":{
+    "ver":2,
+    "ver_a":3
+  },
+  "blocks":27547,
+  "netstats":{
+    "active":20,
+    "clients":17,
+    "servers":3,
+    "servers_t":3,
+    "total":147,
+    "tclients":142,
+    "tservers":5,
+    "breceived":2006753,
+    "bsend":1917264
+  },
+  "nodeservers":[
+    {"ip":"46.29.1.190",
+    "port":4004,
+    "lastcon":1478094198,
+    "attempts":0
+    },{
+    "ip":"144.27.2.76",
+    "port":4004,
+    "lastcon":1478094198,
+    "attempts":0
+    },{
+    "ip":"118.48.48.94",
+    "port":4004,
+    "lastcon":1478094198,
+    "attempts":0}
+  ]
   }
 }
 ```
+***********************************************************************************
 
 ### encodepubkey
 
@@ -1060,7 +1391,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"encodepubkey","params":{"ec_nid"
   "result": "CA0220000E60B6F76778CFE8678E30369BA7B2C38D0EC93FC3F39E61468E29FEC39F13BF2000572EDE3C44CF00FF86AFF651474D53CCBDF86B953F1ECE5FB8FC7BB6FA16F114"
 }
 ```
-
+***********************************************************************************
 
 ### decodepubkey
 
@@ -1086,11 +1417,12 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"decodepubkey","params":{"enc_pub
   "id":123,
   "result": {
     "ec_nid":714,
-	"x":"0E60B6F76778CFE8678E30369BA7B2C38D0EC93FC3F39E61468E29FEC39F13BF",
-	"y":"572EDE3C44CF00FF86AFF651474D53CCBDF86B953F1ECE5FB8FC7BB6FA16F114"
+  "x":"0E60B6F76778CFE8678E30369BA7B2C38D0EC93FC3F39E61468E29FEC39F13BF",
+  "y":"572EDE3C44CF00FF86AFF651474D53CCBDF86B953F1ECE5FB8FC7BB6FA16F114"
   }
 }
 ```
+***********************************************************************************
 
 ### payloadencrypt
 
@@ -1124,6 +1456,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"payloadencrypt","params":{"paylo
   "result":"53616C7465645F5F8312C92E9BFFD6068ADA9F2F7CEA90505B50CE2CAE995C28"
 }
 ```
+***********************************************************************************
   
 ### payloaddecrypt
 
@@ -1159,13 +1492,14 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"payloaddecrypt","params":{"paylo
   "id":123,
   "result":{
     "result":true,
-	"enc_payload":"53616C7465645F5F8312C92E9BFFD6068ADA9F2F7CEA90505B50CE2CAE995C28",
-	"unenc_payload":"DODO",
-	"payload_method":"pwd",
-	"pwd":"mypassword"
+  "enc_payload":"53616C7465645F5F8312C92E9BFFD6068ADA9F2F7CEA90505B50CE2CAE995C28",
+  "unenc_payload":"DODO",
+  "payload_method":"pwd",
+  "pwd":"mypassword"
   }
 }
 ```
+***********************************************************************************
 
 ### getconnections
 
@@ -1199,6 +1533,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"addnewkey","params":{"ec_nid":72
   "result":"D902240006ECEFF2AFDAF182F77BCC0E1316C99680C5221BE08A3AB58A43C52B298057FCE594CD33240003AEA36BBB9A82DFECA7D30CE33503FED96CC1AA16AF5F80BA0836CD4AF28F4716253237"
 }
 ```
+***********************************************************************************
 
 ### lock
 
@@ -1212,6 +1547,7 @@ Locks the Wallet if it has a password, otherwise wallet cannot be locked
 
 Returns a Boolean indicating if Wallet is locked. If false that means that Wallet has an empty password and cannot be locked
 
+***********************************************************************************
 
 ### unlock
 
@@ -1236,6 +1572,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"unlock","params":{"pwd":"mypassw
   "result":true
 }
 ```
+***********************************************************************************
 
 ### setwalletpassword
 
@@ -1276,10 +1613,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"setwalletpassword","params":{"pw
   "id":123,
   "error":{
     "code":1015,
-	"message":"Wallet is password protected. Unlock first"
-	}
+  "message":"Wallet is password protected. Unlock first"
+  }
 }
 ```
+***********************************************************************************
 
 ### stopnode
 
@@ -1305,6 +1643,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"stopnode","id":123}' http://loca
   "result":true
 }
 ```
+***********************************************************************************
 
 ### startnode
 
@@ -1330,3 +1669,4 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"startnode","id":123}' http://loc
   "result":true
 }
 ```
+***********************************************************************************
