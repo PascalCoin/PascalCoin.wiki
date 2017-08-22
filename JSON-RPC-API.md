@@ -1,5 +1,9 @@
 # JSON RPC API Specification & Guideline
 
+This page provides full documentation for the PascalCoin JSON-RPC API. 
+
+**NOTE**: There is a full C# wrapper for this API called [NPascalCoin](https://github.com/Sphere10/NPascalCoin) suitable for mobile and enterprise integrations.
+
 ## Contents ##
 - [Introduction](#introduction)
   - [JSON RPC standard 2.0](#json-rpc-standard-20)
