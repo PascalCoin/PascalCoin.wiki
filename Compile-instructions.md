@@ -3,15 +3,16 @@
 Instructions to compile Pascal Coin Wallet 1.0.9  (2016-10-21)  
 For newer versions... It should be similar or the instructions will be updated ;-)  
 
-IMPORTANT NOTE:  
-- In Windows, it's tested with XP, Windows 7 and Windows 10.  In Linux, is tested on Ubuntu 16.04.1 (Graphical version) 64 bits
+# COMPATIBILITY:  
+- In Windows, it's tested with XP, Windows 7 and Windows 10.  
+- In Linux, is tested on Ubuntu 16.04.1 (Graphical version) 64 bits
 - In Ubuntu desktop 16.04.1, there is a Lazarus installation issue. See FAQ 01 (at the end of this document)
 - In Ubuntu server, it can only be compiled with Free Pascal Compiler. See section [Install Free Pascal Compiler](#install-free-pascal-compiler)
 - You can compile with Delphi (Tested Delphi version 2010), or with Lazarus (Tested version 1.6)
 - Cross-compatible if using Lazarus  (Windows + Linux + Mac)  (Note: Not tested in Mac, only Windows or Ubuntu)
 
 
-PLEASE READ CAREFULLY:
+# PLEASE READ CAREFULLY:
 
 ## Download and install dependencies:
 
@@ -36,8 +37,10 @@ PLEASE READ CAREFULLY:
 - If you want to compile for *WINDOWS*, obtain OpenSSL DLL's from: https://indy.fulgan.com/SSL/
   - If compiler is Delphi, you must obtain the 32 bit DLL file
   - If compiler is Lazarus, you must obtain the 64 bit DLL file
-  - You must unzip file "libeay32.dll" and put in "SOURCE_CODE_FOLDER"
-  - If you compile with Lazarus, use "libeay64.dll" because is 64 bits version
+  - You must unzip file `libeay32.dll` and put in "SOURCE_CODE_FOLDER"
+  - If you compile with Lazarus, use `libeay64.dll` because is 64 bits version
+  
+**NOTE**: You can also find `libey32.dll` and `libey64d.dll` files in the installation direction after running the PascalCoin installer.
 
 #### OpenSSL for Linux
 - If you want to compile for Lazarus, obtain OpenSSL source code from: https://www.openssl.org/source/
@@ -114,14 +117,16 @@ Free Pascal Compiler is useful to compile Pascal Coin on *linux servers*, otherw
 - Make sure you have OpenSSL crypto lib in base daemon dir (file "libcrypto.so.1.1")
 
 
-## FAQ's section
+## FAQ
 
 ### FAQ 01
 
-FAQ 01 -> Lazarus does not compile with Linux (example: file "interfaces" not found or missing)  
-Explanation: In a fresh Ubuntu 16.04.1 (perhaps other versions too) with Lazarus 1.6 (downloaded and fresh installed) you cannot compile Pascal Coin (and not any other Pascal program)  
+**Question**: My Lazarus does not compile with Linux. (Error example: file "interfaces" not found or missing).
+
+**Answer**: In a fresh Ubuntu 16.04.1 (perhaps other versions too) with Lazarus 1.6 (downloaded and fresh installed) you cannot compile Pascal Coin (and not any other Pascal program).  
 This is because you must build the Lazarus core.  
-Solution:  
+
+**Solution**:  
 - Open Lazarus and close all projects  
 - Go to menu "Tools" > "Configure Build Lazarus"  
 - Select Profile to build "Clean Up+ Build all"  
@@ -133,6 +138,8 @@ Solution:
 
 ### FAQ 02
 
-If Application shows a "file not found libeay32.dll" or "libcrypto.so.1.1" or "libeay64.dll"...  
-Solution: Your OpenSSL library is not correctly installed. Read "[Download OpenSSL](#download-openssl)" section  
+**Question**: Application shows a "file not found libeay32.dll" or "libcrypto.so.1.1" or "libeay64.dll"...  
 
+**Solution**: Your OpenSSL library is not correctly installed. Read "[Download OpenSSL](#download-openssl)" section  
+
+**NOTE**: You can also find `libey32.dll` and `libey64d.dll` files in the installation direction after running the PascalCoin installer.
