@@ -1,5 +1,7 @@
 # How Ophash works on PascalCoin
 
+Note: OpHash in PascalCoin is similar to txID on other cryptocurrencies
+
 Due to Safebox technology, the operations (also called transactions on other cryptocurrencies) in PascalCoin have an order.  
 This order is an internal value, called n_operation, and each account in PascalCoin has a n_operation field
 In order to protect double spending, PascalCoin uses this **n_operation field as an INCREMENTAL VALUE**, so each operation made in an account has a value n_operation+1 vs previous operation  
