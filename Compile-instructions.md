@@ -1,7 +1,6 @@
 # HOW TO COMPILE PASCAL COIN
 
-Instructions to compile Pascal Coin Wallet 1.0.9  (2016-10-21)  
-For newer versions... It should be similar or the instructions will be updated ;-)  
+This page contains guide to compile PascalCoin for all platforms.
 
 # COMPATIBILITY:  
 - In Windows, it's tested with XP, Windows 7 and Windows 10.  
@@ -18,7 +17,7 @@ For newer versions... It should be similar or the instructions will be updated ;
 
 ### Download Pascal Coin source code
 - Create a source code folder, we will call this folder *"SOURCE_CODE_FOLDER"* 
-- Download Pascal Coin source code from: https://github.com/PascalCoin/PascalCoin  (Tested with Build 1.0.9) 
+- Download Pascal Coin source code from: https://github.com/PascalCoin/PascalCoin  (use latest Release branch).
 - Unzip or put source code in SOURCE_CODE_FOLDER
 
 ### Download Synapse source code
