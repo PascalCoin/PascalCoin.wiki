@@ -64,3 +64,7 @@ Emergency rolling back procedure:  (If you have executed V3, and needs to rollba
         - "amount" is not correct to be used. Use each "amount" param on "senders/receivers" instad. Note: sender "amount" is a negative number, positive for receiver
     - About DEPRECATED FIELDS:
       Will still be available (except in Multioperation). But you must do not use them (only on migration from V2 to V3 testing)
+
+## Run a TESNET
+If you want, you can run a TESTNET release
+Last TESTNET avaialable is 3.2: https://github.com/PascalCoin/PascalCoin/releases
