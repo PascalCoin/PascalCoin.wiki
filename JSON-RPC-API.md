@@ -116,32 +116,59 @@ A "Block object" is a JSON object with information about a Blockchain's block. F
 
 ### Operation Object
 
+**Please note: Operation object has changed from V2 to V3, please read migration procedure**: https://github.com/PascalCoin/PascalCoin/wiki/Migration-to-V3#operation-object-changes
+
 An "Operation object" is a JSON object with information about an operation. Fields are:
 - `valid` : Boolean (optional) - If operation is invalid, value=false
 - `errors` : String (optional) - If operation is invalid, an error description
 - `block` : Integer - Block number (only when valid)
 - `time` : Integer - Block timestamp (only when valid)
 - `opblock` : Integer - Operation index inside a block (0..operations-1). _Note: If `opblock`=-1 means that is a blockchain reward_ (only when valid)
-- `maturation` : Integer - (New on Build 1.4.3) Return null when operation is not included on a blockchain yet, 0 means that is included in highest block and so on...
+- `maturation` : Integer - Return null when operation is not included on a blockchain yet, 0 means that is included in highest block and so on...
 - `optype` : Integer - Operation type. can be:
   - 0 = Blockchain reward
   - 1 = Transaction 
   - 2 = Change key
   - 3 = Recover founds (lost keys)
+  - 4 = List account for sale
+  - 5 = Delist account (not for sale)
+  - 6 = Buy account
+  - 7 = Change key (signed by another account)
+  - 8 = Change account info
+  - 9 = Multioperation (* New on Build 3.0 *)
 - `account` : Integer - Account affected by this operation. Note: A transaction has 2 affected accounts.
 - `optxt` : String - Human readable operation type
 - `amount` : PASCURRENCY - Amount of coins transferred from `sender_account` to `dest_account` (Only apply when `optype`=1)
 - `fee` : PASCURRENCY - Fee of this operation
 - `balance` : PASCURRENCY - Balance of `account` after this block is introduced in the Blockchain
   - Note: `balance` is a calculation based on current safebox account balance and previous operations, it's only returned on pending operations and account operations
-- `sender_account` : Integer - Sender account in a transaction (`optype` = 1)
-- `dest_account` : Integer - Destination account in a transaction (`optype` = 1)
-- `enc_pubkey` : HEXASTRING - Encoded public key in a change key operation (`optype` = 2). See [decodepubkey](#decodepubkey)
+- `sender_account` : Integer - Sender account in a transaction (only when `optype` = 1) **DEPRECATED**, use `senders` array instead
+- `dest_account` : Integer - Destination account in a transaction (only when `optype` = 1) **DEPRECATED**, use `receivers` array instead
+- `enc_pubkey` : HEXASTRING - Encoded public key in a change key operation (only when `optype` = 2). See [decodepubkey](#decodepubkey) **DEPRECATED**, use `changers` array instead
 - `ophash` : HEXASTRING - Operation hash used to find this operation in the blockchain
-- `old_ophash` : HEXSTRING - Operation hash as calculated prior to V2. Will only be populated for blocks prior to V2 activation.
+- `old_ophash` : HEXSTRING - Operation hash as calculated prior to V2. Will only be populated for blocks prior to V2 activation. **DEPRECATED**
 - `subtype` : String - Associated with `optype` param, can be used to discriminate from the point of view of operation (sender/receiver/buyer/seller ...)
-- `signer_account` : Integer - Will return the account that signed (and payed fee) for this operation
-- `enc_pubkey` : HEXSTRING - Will return both change key and the private sale public key value
+- `signer_account` : Integer - Will return the account that signed (and payed fee) for this operation. Not used when is a Multioperation (`optype` = 9)
+- `enc_pubkey` : HEXSTRING - Will return both change key and the private sale public key value **DEPRECATED**, use `changers` array instead
+- `senders` : ARRAY of objects with senders, for example in a transaction (`optype` = 1) or multioperation senders (`optype` = 9)
+  - `account` : Sending Account 
+  - `n_operation`
+  - `amount` : PASCURRENCY - In negative value, due it's outgoing from "account"
+  - `payload` : HEXASTRING
+- `receivers` : ARRAY of objects - When is a transaction or multioperation, this array contains each receiver
+  - `account` : Receiving Account 
+  - `amount` : PASCURRENCY - In positive value, due it's incoming from a sender to "account"
+  - `payload` : HEXASTRING
+- `changers` : ARRAY of objects - When accounts changed state
+  - `account` : changing Account 
+  - `n_operation`
+  - `new_enc_pubkey` : If public key is changed or when is listed for a private sale
+  - `new_name` : If name is changed
+  - `new_type` : If type is changed
+  - `seller_account` : If is listed for sale (public or private) will show seller account
+  - `account_price` : PASCURRENCY - If is listed for sale (public or private) will show account price
+  - `locked_until_block` : If is listed for private sale will show block locked
+  - `fee` : PASCURRENCY - In negative value, due it's outgoing from "account"
 
 ***********************************************************************************
 
