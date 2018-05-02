@@ -67,4 +67,4 @@ Emergency rolling back procedure:  (If you have executed V3, and needs to rollba
 
 ## Run a TESNET
 If you want, you can run a TESTNET release
-Last TESTNET avaialable is 3.2: https://github.com/PascalCoin/PascalCoin/releases
+Last TESTNET avaialable is 3.3: https://github.com/PascalCoin/PascalCoin/releases/tag/TESTNET_3.3
