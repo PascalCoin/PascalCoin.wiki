@@ -63,6 +63,8 @@ This page provides full documentation for the PascalCoin JSON-RPC API.
   - [setwalletpassword](#setwalletpassword)
   - [stopnode](#stopnode)
   - [startnode](#startnode)
+  - [signmessage](#signmessage)
+  - [verifysign](#verifysign)
     
 
 [JSON](http://json.org/) is a lightweight data-interchange format. It can represent numbers, strings, ordered sequences of values, and collections of name/value pairs.
@@ -1701,4 +1703,39 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"startnode","id":123}' http://loc
   "result":true
 }
 ```
+***********************************************************************************
+
+### signmessage
+
+Signs a digest message using a public key
+
+##### Params
+
+- `digest' : HEXASTRING with the message to sign
+- `b58_pubkey` or `enc_pubkey` : HEXASTRING with the public key that will use to sign `digest` data
+
+##### Result
+(False on error)
+- `digest`  : HEXASTRING with the message to sign
+- `enc_pubkey` : HESATRING with the public key that used to sign "digest" data
+- `signature` : HEXASTRING with signature
+
+***********************************************************************************
+
+### verifysign
+
+Verify if a digest message is signed by a public key
+
+##### Params
+
+- `digest' : HEXASTRING with the message to sign
+- `b58_pubkey` or `enc_pubkey` : HEXASTRING with the public key that will use to sign `digest` data
+- `signature` : HEXASTRING returned by "signmessage" call
+
+##### Result
+(False on error)
+- `digest`  : HEXASTRING with the message to sign
+- `enc_pubkey` : HESATRING with the public key that used to sign "digest" data
+- `signature` : HEXASTRING with signature
+
 ***********************************************************************************
