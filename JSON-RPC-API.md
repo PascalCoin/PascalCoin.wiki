@@ -329,8 +329,8 @@ All calls will be using http transport protocol and JSON will be passed by POST.
 - [signdelistaccountforsale](#signdelistaccountforsale) - Signs a List an account for sale (public or private) for cold wallets
 - [signbuyaccount](#signbuyaccount) - Signs a buy operation for cold wallets
 - [signchangeaccountinfo](#signchangeaccountinfo) - Signs a change account info for cold cold wallets
-- [operationsinfo](#operationsinfo) - Gets information about a signed operation without transfering it to network (*New on Build 1.4*)
-- [executeoperations](#executeoperations) - Executes a signed operation and transfers it to the network (*New on Build 1.4*)
+- [operationsinfo](#operationsinfo) - Gets information about a signed operation without transfering it to network 
+- [executeoperations](#executeoperations) - Executes a signed operation and transfers it to the network
 - [nodestatus](#nodestatus) - Returns node status
 - [encodepubkey](#encodepubkey) - Encodes a public key
 - [decodepubkey](#decodepubkey) - Decodes a public key
@@ -343,6 +343,12 @@ All calls will be using http transport protocol and JSON will be passed by POST.
 - [setwalletpassword](#setwalletpassword) - Changes wallet password
 - [stopnode](#stopnode) - Stops the node
 - [startnode](#startnode) - Starts the node
+- [signmessage](#signmessage) - Signs a digest message using a public key (* New on Build 3.0 *)
+- [verifysign](#verifysign) - Verify if a digest message is signed by a public key (* New on Build 3.0 *)
+- [multioperationaddoperation](#multioperationaddoperation) - Adds operations to a multioperation (or creates a new multioperation and adds new operations) (* New on Build 3.0 *)
+- [multioperationsignoffline](#multioperationsignoffline) - This method will sign a Multioperation found in a "rawoperations", must provide all n_operation info of each signer because can work in cold wallets (* New on Build 3.0 *)
+- [multioperationsignonline](#multioperationsignonline) - This method will sign a Multioperation found in a "rawoperations" based on current safebox state public keys (* New on Build 3.0 *)
+- [operationsdelete](#operationsdelete) - This method will delete an operation included in a Raw operations object (* New on Build 3.0 *)
 
  ***********************************************************************************
  
@@ -1739,3 +1745,186 @@ Verify if a digest message is signed by a public key
 - `signature` : HEXASTRING with signature
 
 ***********************************************************************************
+
+### multioperationaddoperation
+
+Adds operations to a multioperation (or creates a new multioperation and adds new operations)
+
+##### Params
+- `rawoperations` : HEXASTRING (optional) with previous multioperation. If is valid and contains a single  multiopertion will add operations to this one, otherwise will generate a NEW MULTIOPERATION
+- `auto_n_operation` : Boolean - Will fill n_operation (if not provided). Only valid if wallet is ONLINE (no cold wallets)
+- `senders` : ARRAY of objects that will be Senders of the multioperation
+  - `account` : Integer
+  - `n_operation` : Integer (optional) - if not provided, will use current safebox n_operation+1 value (on online wallets)
+  - `amount` : PASCURRENCY in positive format
+  - `payload` : HEXASTRING
+- `receivers` : ARRAY of objects that will be Receivers of the multioperation
+  - `account` : Integer
+  - `amount` : PASCURRENCY in positive format
+  - `payload` : HEXASTRING
+- `changesinfo` : ARRAY of objects that will be accounts executing a changing info
+  - `account` : Integer
+  - `n_operation` : Integer (optional) - if not provided, will use current safebox n_operation+1 value (on online wallets)
+  - `new_b58_pubkey`/`new_enc_pubkey`: (optional) If provided will update Public key of "account"
+  - `new_name` : STRING (optional) If provided will change account name
+  - `new_type` : Integer (optional) If provided will change account type
+
+##### Result
+
+If success will return a "MultiOperation Object"
+
+##### Example
+```js
+// Request with 2 senders and 2 receivers
+curl -X POST --data '{"jsonrpc":"2.0","id":"100","method":"multioperationaddoperation","params":{"senders":[{"account":15,"amount":12.3456},{"account":20,"amount":3.0001}],"receivers":[{"account":21,"amount":10.0099},{"account":22,"amount":11.9999}]}}' http://localhost:4003
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":{
+    "rawoperations": "0100000009000000030002000F00000040E20100000000000100000000000000000014000000317500000000000001000000000000000000020016000000BFD4010000000000000015000000038701000000000000000000",
+    "senders":[
+      {"account":15,"n_operation":1,"amount":-12.3456,"payload":""},
+      {"account":20,"n_operation":1,"amount":-3.0001,"payload":""}],
+    "receivers":[
+      {"account":22,"amount":11.9999,"payload":""},
+      {"account":21,"amount":10.0099,"payload":""}],
+    "changers":[],
+    "amount":22.0098,
+    "fee":-6.6641,
+    "senders_count":2,
+    "receivers_count":2,
+    "changesinfo_count":0,
+    "signed_count":0,
+    "not_signed_count":2,
+    "signed_can_execute":false}
+}
+```
+
+***********************************************************************************
+
+### multioperationsignoffline
+
+This method will sign a Multioperation found in a "rawoperations", must provide all n_operation info of each signer because can work in cold wallets
+
+##### Params
+
+- `rawoperations` : HEXASTRING with 1 multioperation in Raw format
+- `accounts_and_keys` : ARRAY of objects with info about accounts and public keys to sign
+  - `account` : Integer
+  - `b58_pubkey` or `enc_pubkey` : HEXASTRING with the public key of the account
+
+##### Result
+
+If success will return a "MultiOperation Object"
+
+##### Example
+```js
+// Request sending account 15 public key to sign a multioperation
+curl -X POST --data '{"jsonrpc":"2.0","id":"100","method":"multioperationsignoffline","params":{"rawoperations":"0100000009000000030002000F00000040E20100000000000100000000000000000014000000317500000000000001000000000000000000020016000000BFD4010000000000000015000000038701000000000000000000","accounts_and_keys":[{"account":15,"enc_pubkey":"CA0220009FE05F1E0267A271E08BA4FE8126091CC0A5F9ED40F14AD402327D1C99F8712F2000733D891E0297176524C303F548B0F6789396780C816459281E12797CDD66E90F"}]}}' http://localhost:4003
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":{
+    "rawoperations": "0100000009000000030002000F00000040E2010000000000010000000000200074EFFFFCA3D4059C1B1B4A94B1320896B9DBFD8FBDB62274AA1DECF66ABE36A120004CE0374FFBFBF467985E6D9AB52A7DE34CB6E73F76CDBE5D9CC5394AE47D97B114000000317500000000000001000000000000000000020016000000BFD4010000000000000015000000038701000000000000000000",
+    "senders":[
+      {"account":15,"n_operation":1,"amount":-12.3456,"payload":""},
+      {"account":20,"n_operation":1,"amount":-3.0001,"payload":""}],
+    "receivers":[
+      {"account":22,"amount":11.9999,"payload":""},
+      {"account":21,"amount":10.0099,"payload":""}],
+    "changers":[],
+    "amount":22.0098,
+    "fee":-6.6641,
+    "senders_count":2,
+    "receivers_count":2,
+    "changesinfo_count":0,
+    "signed_count":1,
+    "not_signed_count":1,
+    "signed_can_execute":false}
+}
+```
+
+***********************************************************************************
+
+### multioperationsignonline
+
+This method will sign a Multioperation found in a "rawoperations" based on current safebox state public keys
+
+##### Params
+
+- `rawoperations` : HEXASTRING with 1 multioperation in Raw format
+
+##### Result
+
+If success will return a "MultiOperation Object"
+
+##### Example
+```js
+// Request sending a multiopration to be signed in an online wallet
+curl -X POST --data '{"jsonrpc":"2.0","id":"100","method":"multioperationsignonline","params":{"rawoperations":"0100000009000000030002000F00000040E20100000000000100000000000000000014000000317500000000000001000000000000000000020016000000BFD4010000000000000015000000038701000000000000000000"}}' http://localhost:4003
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":{
+    "rawoperations": "0100000009000000030002000F00000040E2010000000000010000000000200042A4A3DF2AE8A2CBB57B3E70505E73F3C982B6EE59FB1D2402A2AF7079BDA0A52000357D428B34D2166E7BB96DE3A61557987B41084B4D69829F0844E6395E4B4192140000003175000000000000010000000000200053BBF3011FB5DDC72CD027A7CABF6A86B802DD89A28B107DE2A10F1073BB4D6320000E5A21111619A544034548BF79526745C4EEBA5972E115E548E7672071BAE818020016000000BFD4010000000000000015000000038701000000000000000000",
+    "senders":[
+      {"account":15,"n_operation":1,"amount":-12.3456,"payload":""},
+      {"account":20,"n_operation":1,"amount":-3.0001,"payload":""}],
+    "receivers":[
+      {"account":22,"amount":11.9999,"payload":""},
+      {"account":21,"amount":10.0099,"payload":""}],
+    "changers":[],
+    "amount":22.0098,
+    "fee":-6.6641,
+    "senders_count":2,
+    "receivers_count":2,
+    "changesinfo_count":0,
+    "signed_count":2,
+    "not_signed_count":0,
+    "signed_can_execute":true}
+}
+```
+
+
+***********************************************************************************
+
+### operationsdelete
+
+This method will delete an operation included in a Raw operations object
+
+##### Params
+
+- `rawoperations` : HEXASTRING with Raw Operations Object
+- `index` : Integer index to be deleted (from  0..count-1 )
+
+##### Result
+
+If success will return a "Raw Operations Object"
+- `rawoperations` : HEXASTRING with operations in Raw format
+- `operations` : Integer
+- `amount` : PASCURRENCY
+- `fee` : PASCURRENCY  
+
+##### Example
+```js
+// To delete a Raw operations object that has only 1 operation (will result in a NULL operation object)
+curl -X POST --data '{"jsonrpc":"2.0","id":"100","method":"operationsdelete","params":{"rawoperations":"0100000009000000030002000F00000040E20100000000000100000000000000000014000000317500000000000001000000000000000000020016000000BFD4010000000000000015000000038701000000000000000000","index":0}}' http://localhost:4003
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":{
+    "operations":0,
+    "amount":0,
+    "fee":0,
+    "rawoperations": "00000000"}
+}
+```
+
