@@ -1711,7 +1711,7 @@ Signs a digest message using a public key
 
 ##### Params
 
-- `digest' : HEXASTRING with the message to sign
+- `digest` : HEXASTRING with the message to sign
 - `b58_pubkey` or `enc_pubkey` : HEXASTRING with the public key that will use to sign `digest` data
 
 ##### Result
@@ -1728,7 +1728,7 @@ Verify if a digest message is signed by a public key
 
 ##### Params
 
-- `digest' : HEXASTRING with the message to sign
+- `digest` : HEXASTRING with the message to sign
 - `b58_pubkey` or `enc_pubkey` : HEXASTRING with the public key that will use to sign `digest` data
 - `signature` : HEXASTRING returned by "signmessage" call
 
