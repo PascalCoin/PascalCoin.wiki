@@ -13,6 +13,7 @@ This page provides full documentation for the PascalCoin JSON-RPC API.
     * [Account Object](#account-object)
     * [Block Object](#block-object)
     * [Operation Object](#operation-object)
+    * [Multioperation Object](#multioperation-object)
     * [Connection Object](#connection-object)
     * [Public Key Object](#public-key-object)
     * [Raw Operations Object](#raw-operations-object)
@@ -184,6 +185,33 @@ An "Operation object" is a JSON object with information about an operation. Fiel
 - `subtype` : String - Associated with `optype` param, can be used to discriminate from the point of view of operation (sender/receiver/buyer/seller ...)
 - `signer_account` : Integer - Will return the account that signed (and payed fee) for this operation
 - `enc_pubkey` : HEXSTRING - Will return both change key and the private sale public key value
+
+***********************************************************************************
+
+### Multioperation Object
+
+A "Multioperation object" is a JSON object with information about a multioperation. Fields are:
+- `rawoperations` : HEXASTRING - Single multioperation in RAW format
+- `senders`: ARRAY of JSON Objects, each object with fields:
+  - `account` : Sending Account 
+  - `n_operation`: Integer
+  - `amount` : In negative value, due it's outgoing from "account"
+  - `payload` : HEXASTRING
+- `receivers`: ARRAY of JSON Objects, each object with fields:
+  - `account` : Receiving Account 
+  - `amount` : In positive value, due it's incoming from a sender to "account"
+  - `payload` : HEXASTRING
+- `changers` : ARRAY of JSON Objects, each object with fields:
+  - `account` : changing Account 
+  - `n_operation`
+  - `new_enc_pubkey` : If public key is changed
+  - `new_name` : If name is changed
+  - `new_type` : If type is changed
+- `amount` : PASCURRENCY Amount received by receivers
+- `fee` : PASCURRENCY Equal to "total send" - "total received"
+- `signed_count` : Integer with info about how many accounts are signed. Does not check if signature is valid for a multioperation not included in blockchain 
+- `not_signed_count` : Integer with info about how many accounts are pending to be signed
+- `signed_can_execute`	: Boolean. True if everybody signed. Does not check if MultiOperation is well formed or can be added to Network because is an offline call
 
 ***********************************************************************************
 
