@@ -269,6 +269,7 @@ All calls will be using http transport protocol and JSON will be passed by POST.
 - [getblockoperations](#getblockoperations) - Get all operations of specified block 
 - [getaccountoperations](#getaccountoperations) - Get operations made to an account
 - [getpendings](#getpendings) - Get pendings operations to be included in the blockchain
+- [getpendingscount](#getpendingscount) - Returns node pending buffer count (* New on Build 3.0 *)
 - [findoperation](#findoperation) - Finds an operation by "ophash"
 - [findaccounts](#findaccounts) - Find accounts by name/type
 - [sendto](#sendto) - Executes a transaction
@@ -278,8 +279,8 @@ All calls will be using http transport protocol and JSON will be passed by POST.
 - [delistaccountforsale](#delistaccountforsale) - Delist an account for sale
 - [buyaccount](#buyaccount) - Buy an account previously listed for sale (public or private)
 - [changeaccountinfo](#changeaccountinfo) - Changes an account Public key, or name, or type value (at least 1 on 3)
-- [signsendto](#signsendto) - Creates and signs a transaction, but no transfers it to network (*New on Build 1.4*)
-- [signchangekey](#signchangekey) - Creates and signs a change key over an account, but no transfers it to network  (*New on Build 1.4*)
+- [signsendto](#signsendto) - Creates and signs a transaction, but no transfers it to network
+- [signchangekey](#signchangekey) - Creates and signs a change key over an account, but no transfers it to network  
 - [signlistaccountforsale](#signlistaccountforsale) - Signs a List an account for sale (public or private) for cold wallets
 - [signdelistaccountforsale](#signdelistaccountforsale) - Signs a List an account for sale (public or private) for cold wallets
 - [signbuyaccount](#signbuyaccount) - Signs a buy operation for cold wallets
@@ -779,7 +780,8 @@ Return a JSON Array with "[Operation Object](#operation-object)" items with oper
 
 ##### Params
   
-(none)
+- `start` : Integer (optional) - Default value 0
+- `max` : Integer (optional) - Default value 100, use 0=All
 
 ##### Result
 
@@ -798,6 +800,12 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getpendings","id":123}' http://l
   "result": []  // Note: None pending = empty array
 }
 ```
+***********************************************************************************
+
+### getpendingscount
+
+Return pending opertions count
+
 ***********************************************************************************
 
 ### findoperation
