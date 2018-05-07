@@ -37,7 +37,6 @@ This page contains guide to compile PascalCoin for all platforms.
 - If you want to compile for *WINDOWS*, obtain OpenSSL DLL's from: http://p-nand-q.com/programming/windows/building_openssl_with_visual_studio_2013.html
   - libcrypto-1_1.dll  <- 32 bits
   - libcrypto-1_1-x64.dll <- 64 bits
-**NOTE**: You can also find `libey32.dll` and `libey64d.dll` files in the installation direction after running the PascalCoin installer.
 
 #### OpenSSL for Linux
 - If you want to compile for Lazarus, obtain OpenSSL source code from: https://www.openssl.org/source/
