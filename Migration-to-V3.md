@@ -50,21 +50,21 @@ Emergency rolling back procedure:  (If you have executed V3, and needs to rollba
       - "account_price"	: PASCURRENCY - If is listed for sale (public or private) will show account price
       - "locked_until_block" : If is listed for private sale will show block locked
       - "fee" : PASCURRENCY - In negative value, due it's outgoing from "account"
-    - Modified fields:
-      - "balance" will not be included when is not possible to calc previous balance of account searching at the past
-      - "signer_account" will not be included in Multioperations
-    - DEPRECATED FIELDS
+  - Modified fields:
+    - "balance" will not be included when is not possible to calc previous balance of account searching at the past
+    - "signer_account" will not be included in Multioperations
+  - DEPRECATED FIELDS
       (Caused by multioperation introduction, search in "senders"/"receivers"/"changers" instead)
-      - Use same fields in "senders"/"receivers"/"changers"        
-        - "account" : will not be included in Multioperations, use fields in "senders"/"receivers"/"changers" instead    
-        - "n_operation" will not be included in Multioperations, use fields in "senders"/"receivers"/"changers" instead
-        - "payload" will not be included in Multioperations, use fields in "senders"/"receivers"/"changers" instead
-        - "sender_account" is not correct to be used. Use "account" param on "senders" array instead
-        - "dest_account" is not correct to be used. Use "account" param on "receivers" array instead
-        - "amount" is not correct to be used. Use each "amount" param on "senders/receivers" instad. Note: sender "amount" is a negative number, positive for receiver
+    - Use same fields in "senders"/"receivers"/"changers"        
+      - "account" : will not be included in Multioperations, use fields in "senders"/"receivers"/"changers" instead    
+      - "n_operation" will not be included in Multioperations, use fields in "senders"/"receivers"/"changers" instead
+      - "payload" will not be included in Multioperations, use fields in "senders"/"receivers"/"changers" instead
+      - "sender_account" is not correct to be used. Use "account" param on "senders" array instead
+      - "dest_account" is not correct to be used. Use "account" param on "receivers" array instead
+      - "amount" is not correct to be used. Use each "amount" param on "senders/receivers" instad. Note: sender "amount" is a negative number, positive for receiver
     - About DEPRECATED FIELDS:
       Will still be available (except in Multioperation). But you must do not use them (only on migration from V2 to V3 testing)
 
 ## Run a TESNET
-If you want, you can run a TESTNET release
-Last TESTNET avaialable is 3.3: https://github.com/PascalCoin/PascalCoin/releases/tag/TESTNET_3.3
+If you want, you can run a TESTNET release, that will connect to our LIVE testnet servers
+Last TESTNET avaialable is 3.3.1: https://github.com/PascalCoin/PascalCoin/releases/tag/TESTNET_3.3.1
