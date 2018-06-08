@@ -82,7 +82,7 @@ As a result, when processing user deposit transactions to your exchange, it is h
 
 1. First check if the Operation Payload matches your users deposit code. If it matches, then the deposit can be accepted otherwise proceed to (2).
 
-2.  Decrypt the payload using [```decryptpayload```](https://github.com/PascalCoin/PascalCoin/wiki/JSON-RPC-API#payloaddecrypt) method as follows:
+2.  Decrypt the payload using [```decryptpayload```](https://github.com/PascalCoin/PascalCoin/wiki/JSON-RPC-API#payloaddecrypt) method.
 
 3. Repeat (1) using the decrypted payload code from (2).  If it matches then deposit is accepted otherwise the deposit is unrecognised.
 
