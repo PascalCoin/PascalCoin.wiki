@@ -6,7 +6,7 @@ In PascalCoin there are two types of digital assets that can be exchanged.
 - **PASC** this is the cryptocurrency and is the most common type of asset.
 - **PASA** these are PascalCoin accounts, which are necessary to send and receive PASC.
 
-Most exchanges will only trade PASC and not PASA. PASC can be exchanged in the same way as other cryptocurrencies are. For exchanges also trading PASA, they need to consider that PASA are non-fungible assets. This means that some PASA are more valuable than others, due to their desirable numbers and/or names. 
+Most exchanges will only trade PASC and not PASA. PASC can be exchanged in the same way other cryptocurrencies are. However, trading PASA is different since they are non-fungible assets. This means that some PASA are more valuable than others, due to their desirable numbers and/or names. For PASA exchanges, an auction-style market is recommended, such as [PascWallet](https://pascwallet.com).
 
 In order to support large numbers of users, exchanges **do not** require a PASA for each user. They are able to integrated PascalCoin into their exchange using a single PASA owned by the exchange which acts as a custodian account for all their users.
 
@@ -42,11 +42,11 @@ You can also create a new key programatically using the `addnewkey` method.
 
 **NOTE**: To programmatically determine the available keys in PascalCoin, you can use the `getwalletpubkeys` method.
 
-## Step 2: Acquire your exchange account
+## Step 4: Acquire your exchange account
 
 In order to receive deposits and send withdrawals, your exchange will require an account (PASA). Getting an account is easy, and you can use [GetPasa](http://GetPasa.com) [PascWallet](https://PascWallet.com) or via the PascalCoin Wallet's in-protocol PASA exchanging features.
 
-## Step 3: Accepting user deposits
+## Step 5: Accepting user deposits
 
 To accept deposits from users is easy. You need to instruct your users to include a PayloadCode inside their transaction to your exchange account. This PayloadCode can be used to identify the user.
 
@@ -69,7 +69,7 @@ The user database contains a unique PayloadCode for each user.
 - For Bob to deposit PASC into his exchange account he sends transactions to **12345-67** with payload **XH42SD**.
 - For Alice to deposit PASC into her exchange account she sends transactions to **12345-67** with payload **S82DG2**.
 
-## Step 4: Scanning user deposits
+## Step 6: Scanning user deposits
 
 Once your exchange is operational, you need to scan for deposits using same sort of workflow you would use for other cryptocurrencies. 
 
