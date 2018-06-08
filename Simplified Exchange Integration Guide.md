@@ -44,7 +44,10 @@ You can also create a new key programatically using the `addnewkey` method.
 
 ## Step 4: Acquire your exchange account
 
-In order to receive deposits and send withdrawals, your exchange will require an account (PASA). Getting an account is easy, and you can use [GetPasa](http://GetPasa.com) [PascWallet](https://PascWallet.com) or via the PascalCoin Wallet's in-protocol PASA exchanging features.
+In order to receive deposits and send withdrawals, your exchange will require an account (PASA). Getting an account is easy, and you can use:
+- [GetPasa](http://GetPasa.com): easily buy an account for 3 PASC
+- [PascWallet](https://PascWallet.com): an existing PASA exchange
+- Use the wallets in-protocol PASA exchanging features. Many accounts are available for purchase directly in the network.
 
 ## Step 5: Accepting user deposits
 
