@@ -6,7 +6,7 @@ In PascalCoin there are two types of digital assets that can be exchanged.
 - **PASC** this is the cryptocurrency and is the most common type of asset.
 - **PASA** these are PascalCoin accounts, which are necessary to send and receive PASC.
 
-Most exchanges will only trade PASC and not PASA. PASC can be exchanges in the same way as other cryptocurrencies are. For exchanges also trading PASA, they need to consider that PASA are non-fungible assets. This means that some PASA are more valuable than others, due to their desirable numbers and/or names. 
+Most exchanges will only trade PASC and not PASA. PASC can be exchanged in the same way as other cryptocurrencies are. For exchanges also trading PASA, they need to consider that PASA are non-fungible assets. This means that some PASA are more valuable than others, due to their desirable numbers and/or names. 
 
 In order to support large numbers of users, exchanges **do not** require a PASA for each user. They are able to integrated PascalCoin into their exchange using a single PASA owned by the exchange which acts as a custodian account for all their users.
 
@@ -37,7 +37,8 @@ You can also create a new key programatically using the `addnewkey` method.
   - Key names are only stored in the wallet and are not public.
   - You will only really need 1 key for an exchange integration.
   - Calling this method will generate a private/public key pair. The Private Key will be saved by PascalCoin internally. The Public Key is returned and accessible. 
-  - **PLEASE ENSURE YOUR WALLET AND KEYS ARE BACKED UP AT ALL TIMES**.
+  
+**IMPORTANT** PLEASE ENSURE YOUR WALLET AND KEYS ARE BACKED UP AT ALL TIMES.
 
 **NOTE**: To programmatically determine the available keys in PascalCoin, you can use the `getwalletpubkeys` method.
 
@@ -65,8 +66,8 @@ The user database contains a unique PayloadCode for each user.
 
 #### Deposit Details
 
-For Bob to deposit PASC into his exchange account he sends transactions to **12345-67** with payload **XH42SD**
-For Alice to deposit PASC into her exchange account she sends transactions to **12345-67** with payload **S82DG2**.
+- For Bob to deposit PASC into his exchange account he sends transactions to **12345-67** with payload **XH42SD**.
+- For Alice to deposit PASC into her exchange account she sends transactions to **12345-67** with payload **S82DG2**.
 
 ## Step 4: Scanning user deposits
 
@@ -86,5 +87,7 @@ With this approach you can ensure deposits are never missed and that support req
 
 ## Support
 
-If for any reason you are experiencing difficulties, you may contact our development team on [Discord](https://discord.gg/sJqcgtD) or [website](https://pascalcoin.org/contact). Also, [Sphere 10 Software](http://www.sphere10.com) offers free technical support for exchange listings of PascalCoin. 
+If for any reason you are experiencing difficulties, you may contact our development team on [Discord](https://discord.gg/sJqcgtD) or [website](https://pascalcoin.org/contact). 
+
+Also, [Sphere 10 Software](http://www.sphere10.com) offers free technical support for exchange listings of PascalCoin. 
 
