@@ -30,14 +30,18 @@ The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.
 
 - Pascal Coin use's **4 decimal values**: ex. 15.1234 (_15.12345 is not a valid value_)
 - Initial reward per mined block is **100.0000 Pascal Coins per block**.
-  - This value will divided by 2 every 420,480 blocks (average 4 years), so the next cycle reward will be 50.0000, 25.0000, etc. ... until reaching 1.0000 Pascal Coin per block.
-  - **The minimum reward will be 1.0000 Pascal Coin.** After block 2,943,360 (avg 32 years) the block reward will remain a constant 1.0000
+  - This value will divided by 2 every 210,240 blocks (average 2 years), so the next cycle reward will be 50.0000, 25.0000, etc. ... until reaching 1.0000 Pascal Coin per block.
+  - **The minimum reward will be 1.0000 Pascal Coin.** After block 1,471,680 (avg 16 years) the block reward will remain a constant 1.0000
 - Pascal Coin uses self creating accounts. **Each block produces 5 accounts**
-- **3 operation types** can be done with Pascal Coin:
+- **3 operation types** can be done with Pascal Coin: (On initial version)
   - **Transaction 1 to 1**: A single and simple transaction, from one account to another account.
   - **Change Account key**: Change Public/Private key of an account.
   - **Recover funds**: Explained on the White Paper. This is to prevent lost keys/lost coins inside the Pascal Coin blockchain. This operation can only be done by miners when mining.
     - Recover funds can only be executed after **420,480 blocks** when no operations occur in an account (approx 4 years)
+- **Extended protocol V2 and V3 added some new operations**
+  - **Change account name or type**: An account can have a non-duplicate name, allowing that accounts can be used like DNS does
+  - **List for sale or buy account**: Allows to list an account for a public or private sell, and allows to buy a specific account
+  - **Multioperation**: Allows to execute multiple operations in a single call, allowing anonymity via transaction mixing directly P2P
 
 - In order to easily operate with Accounts, each account has 2 extra verification numbers.
   - Account "0" -> "0-10"
@@ -53,7 +57,7 @@ The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.
 
 - Genesis block was created on August 11 2016
 - This coin has **NO PREMINE**. All coins have been distributed to miners from block 0.
-- _Note: Current blockchain version is 1. The Pascal technical's can only change with a blockchain version upgrade_
+- _Note: Current blockchain version is 3. The Pascal technical's can only change with a blockchain version upgrade_
 
 ## Main differences compared to other Cryptocurrency
 - **Written in the Pascal programming language**. This is the first cryptocurrency written in the Pascal programming language. Easy to understand for students and binary multi-platform compatible. (like "C++", the language used to make BitCoin)
@@ -71,7 +75,7 @@ The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.
 ## Status
 
 Current status of the project is in hard development:  
-- Current last stable build is 2.0.0
+- Current last stable build is 3.0 (see minor upgrades at releases page)
 
 All help is welcome. 
 
