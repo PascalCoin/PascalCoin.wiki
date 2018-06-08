@@ -13,56 +13,14 @@ This page provides full documentation for the PascalCoin JSON-RPC API.
     * [Account Object](#account-object)
     * [Block Object](#block-object)
     * [Operation Object](#operation-object)
+    * [Multioperation Object](#multioperation-object)
     * [Connection Object](#connection-object)
     * [Public Key Object](#public-key-object)
     * [Raw Operations Object](#raw-operations-object)
     * [PascalCoin64 Encoding](#pascalcoin64-encoding)
     * [Error codes](#error-codes)
 - [API](#application-programming-interface)
-  - [addnode](#addnode)
-  - [getaccount](#getaccount)
-  - [getwalletaccounts](#getwalletaccounts)
-  - [getwalletaccountscount](#getwalletaccountscount)
-  - [getwalletpubkeys](#getwalletpubkeys)
-  - [getwalletpubkey](#getwalletpubkey)
-  - [getwalletcoins](#getwalletcoins)
-  - [getblock](#getblock)
-  - [getblocks](#getblocks)
-  - [getblockcount](#getblockcount)
-  - [getblockoperation](#getblockoperation)
-  - [getblockoperations](#getblockoperations)
-  - [getaccountoperations](#getaccountoperations)
-  - [getpendings](#getpendings)
-  - [findoperation](#findoperation)
-  - [findaccounts](#findaccounts)
-  - [sendto](#sendto)
-  - [changekey](#changekey)
-  - [changekeys](#changekeys)
-  - [listaccountforsale](#listaccountforsale)
-  - [delistaccountforsale](#delistaccountforsale)
-  - [buyaccount](#buyaccount)
-  - [changeaccountinfo](#changeaccountinfo)
-  - [signsendto](#signsendto)
-  - [signchangekey](#signchangekey)
-  - [signlistaccountforsale](#signlistaccountforsale)
-  - [signdelistaccountforsale](#signdelistaccountforsale)
-  - [signbuyaccount](#signbuyaccount)
-  - [signchangeaccountinfo](#signchangeaccountinfo)
-  - [operationsinfo](#operationsinfo)
-  - [executeoperations](#executeoperations)
-  - [nodestatus](#nodestatus)
-  - [encodepubkey](#encodepubkey)
-  - [decodepubkey](#decodepubkey)
-  - [payloadencrypt](#payloadencrypt)
-  - [payloaddecrypt](#payloaddecrypt)
-  - [getconnections](#getconnections)
-  - [addnewkey](#addnewkey)
-  - [lock](#lock)
-  - [unlock](#unlock)
-  - [setwalletpassword](#setwalletpassword)
-  - [stopnode](#stopnode)
-  - [startnode](#startnode)
-    
+    * All calls (JSON-RPC methods)
 
 [JSON](http://json.org/) is a lightweight data-interchange format. It can represent numbers, strings, ordered sequences of values, and collections of name/value pairs.
 [JSON-RPC](http://www.jsonrpc.org/specification) is a stateless, light-weight remote procedure call (RPC) protocol. Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments. It uses JSON ([RFC 4627](http://www.ietf.org/rfc/rfc4627.txt)) as data format.
@@ -158,32 +116,86 @@ A "Block object" is a JSON object with information about a Blockchain's block. F
 
 ### Operation Object
 
+**Please note: Operation object has changed from V2 to V3, please read migration procedure**: https://github.com/PascalCoin/PascalCoin/wiki/Migration-to-V3#operation-object-changes
+
 An "Operation object" is a JSON object with information about an operation. Fields are:
 - `valid` : Boolean (optional) - If operation is invalid, value=false
 - `errors` : String (optional) - If operation is invalid, an error description
 - `block` : Integer - Block number (only when valid)
 - `time` : Integer - Block timestamp (only when valid)
 - `opblock` : Integer - Operation index inside a block (0..operations-1). _Note: If `opblock`=-1 means that is a blockchain reward_ (only when valid)
-- `maturation` : Integer - (New on Build 1.4.3) Return null when operation is not included on a blockchain yet, 0 means that is included in highest block and so on...
+- `maturation` : Integer - Return null when operation is not included on a blockchain yet, 0 means that is included in highest block and so on...
 - `optype` : Integer - Operation type. can be:
   - 0 = Blockchain reward
   - 1 = Transaction 
   - 2 = Change key
   - 3 = Recover founds (lost keys)
+  - 4 = List account for sale
+  - 5 = Delist account (not for sale)
+  - 6 = Buy account
+  - 7 = Change key (signed by another account)
+  - 8 = Change account info
+  - 9 = Multioperation (* New on Build 3.0 *)
 - `account` : Integer - Account affected by this operation. Note: A transaction has 2 affected accounts.
 - `optxt` : String - Human readable operation type
 - `amount` : PASCURRENCY - Amount of coins transferred from `sender_account` to `dest_account` (Only apply when `optype`=1)
 - `fee` : PASCURRENCY - Fee of this operation
 - `balance` : PASCURRENCY - Balance of `account` after this block is introduced in the Blockchain
   - Note: `balance` is a calculation based on current safebox account balance and previous operations, it's only returned on pending operations and account operations
-- `sender_account` : Integer - Sender account in a transaction (`optype` = 1)
-- `dest_account` : Integer - Destination account in a transaction (`optype` = 1)
-- `enc_pubkey` : HEXASTRING - Encoded public key in a change key operation (`optype` = 2). See [decodepubkey](#decodepubkey)
+- `sender_account` : Integer - Sender account in a transaction (only when `optype` = 1) **DEPRECATED**, use `senders` array instead
+- `dest_account` : Integer - Destination account in a transaction (only when `optype` = 1) **DEPRECATED**, use `receivers` array instead
+- `enc_pubkey` : HEXASTRING - Encoded public key in a change key operation (only when `optype` = 2). See [decodepubkey](#decodepubkey) **DEPRECATED**, use `changers` array instead
 - `ophash` : HEXASTRING - Operation hash used to find this operation in the blockchain
-- `old_ophash` : HEXSTRING - Operation hash as calculated prior to V2. Will only be populated for blocks prior to V2 activation.
+- `old_ophash` : HEXSTRING - Operation hash as calculated prior to V2. Will only be populated for blocks prior to V2 activation. **DEPRECATED**
 - `subtype` : String - Associated with `optype` param, can be used to discriminate from the point of view of operation (sender/receiver/buyer/seller ...)
-- `signer_account` : Integer - Will return the account that signed (and payed fee) for this operation
-- `enc_pubkey` : HEXSTRING - Will return both change key and the private sale public key value
+- `signer_account` : Integer - Will return the account that signed (and payed fee) for this operation. Not used when is a Multioperation (`optype` = 9)
+- `enc_pubkey` : HEXSTRING - Will return both change key and the private sale public key value **DEPRECATED**, use `changers` array instead
+- `senders` : ARRAY of objects with senders, for example in a transaction (`optype` = 1) or multioperation senders (`optype` = 9)
+  - `account` : Sending Account 
+  - `n_operation`
+  - `amount` : PASCURRENCY - In negative value, due it's outgoing from "account"
+  - `payload` : HEXASTRING
+- `receivers` : ARRAY of objects - When is a transaction or multioperation, this array contains each receiver
+  - `account` : Receiving Account 
+  - `amount` : PASCURRENCY - In positive value, due it's incoming from a sender to "account"
+  - `payload` : HEXASTRING
+- `changers` : ARRAY of objects - When accounts changed state
+  - `account` : changing Account 
+  - `n_operation`
+  - `new_enc_pubkey` : If public key is changed or when is listed for a private sale
+  - `new_name` : If name is changed
+  - `new_type` : If type is changed
+  - `seller_account` : If is listed for sale (public or private) will show seller account
+  - `account_price` : PASCURRENCY - If is listed for sale (public or private) will show account price
+  - `locked_until_block` : If is listed for private sale will show block locked
+  - `fee` : PASCURRENCY - In negative value, due it's outgoing from "account"
+
+***********************************************************************************
+
+### Multioperation Object
+
+A "Multioperation object" is a JSON object with information about a multioperation. Fields are:
+- `rawoperations` : HEXASTRING - Single multioperation in RAW format
+- `senders`: ARRAY of JSON Objects, each object with fields:
+  - `account` : Sending Account 
+  - `n_operation`: Integer
+  - `amount` : In negative value, due it's outgoing from "account"
+  - `payload` : HEXASTRING
+- `receivers`: ARRAY of JSON Objects, each object with fields:
+  - `account` : Receiving Account 
+  - `amount` : In positive value, due it's incoming from a sender to "account"
+  - `payload` : HEXASTRING
+- `changers` : ARRAY of JSON Objects, each object with fields:
+  - `account` : changing Account 
+  - `n_operation`
+  - `new_enc_pubkey` : If public key is changed
+  - `new_name` : If name is changed
+  - `new_type` : If type is changed
+- `amount` : PASCURRENCY Amount received by receivers
+- `fee` : PASCURRENCY Equal to "total send" - "total received"
+- `signed_count` : Integer with info about how many accounts are signed. Does not check if signature is valid for a multioperation not included in blockchain 
+- `not_signed_count` : Integer with info about how many accounts are pending to be signed
+- `signed_can_execute`	: Boolean. True if everybody signed. Does not check if MultiOperation is well formed or can be added to Network because is an offline call
 
 ***********************************************************************************
 
@@ -284,6 +296,7 @@ All calls will be using http transport protocol and JSON will be passed by POST.
 - [getblockoperations](#getblockoperations) - Get all operations of specified block 
 - [getaccountoperations](#getaccountoperations) - Get operations made to an account
 - [getpendings](#getpendings) - Get pendings operations to be included in the blockchain
+- [getpendingscount](#getpendingscount) - Returns node pending buffer count (* New on Build 3.0 *)
 - [findoperation](#findoperation) - Finds an operation by "ophash"
 - [findaccounts](#findaccounts) - Find accounts by name/type
 - [sendto](#sendto) - Executes a transaction
@@ -293,14 +306,14 @@ All calls will be using http transport protocol and JSON will be passed by POST.
 - [delistaccountforsale](#delistaccountforsale) - Delist an account for sale
 - [buyaccount](#buyaccount) - Buy an account previously listed for sale (public or private)
 - [changeaccountinfo](#changeaccountinfo) - Changes an account Public key, or name, or type value (at least 1 on 3)
-- [signsendto](#signsendto) - Creates and signs a transaction, but no transfers it to network (*New on Build 1.4*)
-- [signchangekey](#signchangekey) - Creates and signs a change key over an account, but no transfers it to network  (*New on Build 1.4*)
+- [signsendto](#signsendto) - Creates and signs a transaction, but no transfers it to network
+- [signchangekey](#signchangekey) - Creates and signs a change key over an account, but no transfers it to network  
 - [signlistaccountforsale](#signlistaccountforsale) - Signs a List an account for sale (public or private) for cold wallets
 - [signdelistaccountforsale](#signdelistaccountforsale) - Signs a List an account for sale (public or private) for cold wallets
 - [signbuyaccount](#signbuyaccount) - Signs a buy operation for cold wallets
 - [signchangeaccountinfo](#signchangeaccountinfo) - Signs a change account info for cold cold wallets
-- [operationsinfo](#operationsinfo) - Gets information about a signed operation without transfering it to network (*New on Build 1.4*)
-- [executeoperations](#executeoperations) - Executes a signed operation and transfers it to the network (*New on Build 1.4*)
+- [operationsinfo](#operationsinfo) - Gets information about a signed operation without transfering it to network 
+- [executeoperations](#executeoperations) - Executes a signed operation and transfers it to the network
 - [nodestatus](#nodestatus) - Returns node status
 - [encodepubkey](#encodepubkey) - Encodes a public key
 - [decodepubkey](#decodepubkey) - Decodes a public key
@@ -313,6 +326,12 @@ All calls will be using http transport protocol and JSON will be passed by POST.
 - [setwalletpassword](#setwalletpassword) - Changes wallet password
 - [stopnode](#stopnode) - Stops the node
 - [startnode](#startnode) - Starts the node
+- [signmessage](#signmessage) - Signs a digest message using a public key (* New on Build 3.0 *)
+- [verifysign](#verifysign) - Verify if a digest message is signed by a public key (* New on Build 3.0 *)
+- [multioperationaddoperation](#multioperationaddoperation) - Adds operations to a multioperation (or creates a new multioperation and adds new operations) (* New on Build 3.0 *)
+- [multioperationsignoffline](#multioperationsignoffline) - This method will sign a Multioperation found in a "rawoperations", must provide all n_operation info of each signer because can work in cold wallets (* New on Build 3.0 *)
+- [multioperationsignonline](#multioperationsignonline) - This method will sign a Multioperation found in a "rawoperations" based on current safebox state public keys (* New on Build 3.0 *)
+- [operationsdelete](#operationsdelete) - This method will delete an operation included in a Raw operations object (* New on Build 3.0 *)
 
  ***********************************************************************************
  
@@ -788,7 +807,8 @@ Return a JSON Array with "[Operation Object](#operation-object)" items with oper
 
 ##### Params
   
-(none)
+- `start` : Integer (optional) - Default value 0
+- `max` : Integer (optional) - Default value 100, use 0=All
 
 ##### Result
 
@@ -807,6 +827,12 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getpendings","id":123}' http://l
   "result": []  // Note: None pending = empty array
 }
 ```
+***********************************************************************************
+
+### getpendingscount
+
+Return pending opertions count
+
 ***********************************************************************************
 
 ### findoperation
@@ -1674,3 +1700,221 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"startnode","id":123}' http://loc
 }
 ```
 ***********************************************************************************
+
+### signmessage
+
+Signs a digest message using a public key
+
+##### Params
+
+- `digest` : HEXASTRING with the message to sign
+- `b58_pubkey` or `enc_pubkey` : HEXASTRING with the public key that will use to sign `digest` data
+
+##### Result
+(False on error)
+- `digest`  : HEXASTRING with the message to sign
+- `enc_pubkey` : HESATRING with the public key that used to sign "digest" data
+- `signature` : HEXASTRING with signature
+
+***********************************************************************************
+
+### verifysign
+
+Verify if a digest message is signed by a public key
+
+##### Params
+
+- `digest` : HEXASTRING with the message to sign
+- `b58_pubkey` or `enc_pubkey` : HEXASTRING with the public key that will use to sign `digest` data
+- `signature` : HEXASTRING returned by "signmessage" call
+
+##### Result
+(False on error)
+- `digest`  : HEXASTRING with the message to sign
+- `enc_pubkey` : HESATRING with the public key that used to sign "digest" data
+- `signature` : HEXASTRING with signature
+
+***********************************************************************************
+
+### multioperationaddoperation
+
+Adds operations to a multioperation (or creates a new multioperation and adds new operations)
+
+##### Params
+- `rawoperations` : HEXASTRING (optional) with previous multioperation. If is valid and contains a single  multiopertion will add operations to this one, otherwise will generate a NEW MULTIOPERATION
+- `auto_n_operation` : Boolean - Will fill n_operation (if not provided). Only valid if wallet is ONLINE (no cold wallets)
+- `senders` : ARRAY of objects that will be Senders of the multioperation
+  - `account` : Integer
+  - `n_operation` : Integer (optional) - if not provided, will use current safebox n_operation+1 value (on online wallets)
+  - `amount` : PASCURRENCY in positive format
+  - `payload` : HEXASTRING
+- `receivers` : ARRAY of objects that will be Receivers of the multioperation
+  - `account` : Integer
+  - `amount` : PASCURRENCY in positive format
+  - `payload` : HEXASTRING
+- `changesinfo` : ARRAY of objects that will be accounts executing a changing info
+  - `account` : Integer
+  - `n_operation` : Integer (optional) - if not provided, will use current safebox n_operation+1 value (on online wallets)
+  - `new_b58_pubkey`/`new_enc_pubkey`: (optional) If provided will update Public key of "account"
+  - `new_name` : STRING (optional) If provided will change account name
+  - `new_type` : Integer (optional) If provided will change account type
+
+##### Result
+
+If success will return a "MultiOperation Object"
+
+##### Example
+```js
+// Request with 2 senders and 2 receivers
+curl -X POST --data '{"jsonrpc":"2.0","id":"100","method":"multioperationaddoperation","params":{"senders":[{"account":15,"amount":12.3456},{"account":20,"amount":3.0001}],"receivers":[{"account":21,"amount":10.0099},{"account":22,"amount":11.9999}]}}' http://localhost:4003
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":{
+    "rawoperations": "0100000009000000030002000F00000040E20100000000000100000000000000000014000000317500000000000001000000000000000000020016000000BFD4010000000000000015000000038701000000000000000000",
+    "senders":[
+      {"account":15,"n_operation":1,"amount":-12.3456,"payload":""},
+      {"account":20,"n_operation":1,"amount":-3.0001,"payload":""}],
+    "receivers":[
+      {"account":22,"amount":11.9999,"payload":""},
+      {"account":21,"amount":10.0099,"payload":""}],
+    "changers":[],
+    "amount":22.0098,
+    "fee":-6.6641,
+    "senders_count":2,
+    "receivers_count":2,
+    "changesinfo_count":0,
+    "signed_count":0,
+    "not_signed_count":2,
+    "signed_can_execute":false}
+}
+```
+
+***********************************************************************************
+
+### multioperationsignoffline
+
+This method will sign a Multioperation found in a "rawoperations", must provide all n_operation info of each signer because can work in cold wallets
+
+##### Params
+
+- `rawoperations` : HEXASTRING with 1 multioperation in Raw format
+- `accounts_and_keys` : ARRAY of objects with info about accounts and public keys to sign
+  - `account` : Integer
+  - `b58_pubkey` or `enc_pubkey` : HEXASTRING with the public key of the account
+
+##### Result
+
+If success will return a "MultiOperation Object"
+
+##### Example
+```js
+// Request sending account 15 public key to sign a multioperation
+curl -X POST --data '{"jsonrpc":"2.0","id":"100","method":"multioperationsignoffline","params":{"rawoperations":"0100000009000000030002000F00000040E20100000000000100000000000000000014000000317500000000000001000000000000000000020016000000BFD4010000000000000015000000038701000000000000000000","accounts_and_keys":[{"account":15,"enc_pubkey":"CA0220009FE05F1E0267A271E08BA4FE8126091CC0A5F9ED40F14AD402327D1C99F8712F2000733D891E0297176524C303F548B0F6789396780C816459281E12797CDD66E90F"}]}}' http://localhost:4003
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":{
+    "rawoperations": "0100000009000000030002000F00000040E2010000000000010000000000200074EFFFFCA3D4059C1B1B4A94B1320896B9DBFD8FBDB62274AA1DECF66ABE36A120004CE0374FFBFBF467985E6D9AB52A7DE34CB6E73F76CDBE5D9CC5394AE47D97B114000000317500000000000001000000000000000000020016000000BFD4010000000000000015000000038701000000000000000000",
+    "senders":[
+      {"account":15,"n_operation":1,"amount":-12.3456,"payload":""},
+      {"account":20,"n_operation":1,"amount":-3.0001,"payload":""}],
+    "receivers":[
+      {"account":22,"amount":11.9999,"payload":""},
+      {"account":21,"amount":10.0099,"payload":""}],
+    "changers":[],
+    "amount":22.0098,
+    "fee":-6.6641,
+    "senders_count":2,
+    "receivers_count":2,
+    "changesinfo_count":0,
+    "signed_count":1,
+    "not_signed_count":1,
+    "signed_can_execute":false}
+}
+```
+
+***********************************************************************************
+
+### multioperationsignonline
+
+This method will sign a Multioperation found in a "rawoperations" based on current safebox state public keys
+
+##### Params
+
+- `rawoperations` : HEXASTRING with 1 multioperation in Raw format
+
+##### Result
+
+If success will return a "MultiOperation Object"
+
+##### Example
+```js
+// Request sending a multiopration to be signed in an online wallet
+curl -X POST --data '{"jsonrpc":"2.0","id":"100","method":"multioperationsignonline","params":{"rawoperations":"0100000009000000030002000F00000040E20100000000000100000000000000000014000000317500000000000001000000000000000000020016000000BFD4010000000000000015000000038701000000000000000000"}}' http://localhost:4003
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":{
+    "rawoperations": "0100000009000000030002000F00000040E2010000000000010000000000200042A4A3DF2AE8A2CBB57B3E70505E73F3C982B6EE59FB1D2402A2AF7079BDA0A52000357D428B34D2166E7BB96DE3A61557987B41084B4D69829F0844E6395E4B4192140000003175000000000000010000000000200053BBF3011FB5DDC72CD027A7CABF6A86B802DD89A28B107DE2A10F1073BB4D6320000E5A21111619A544034548BF79526745C4EEBA5972E115E548E7672071BAE818020016000000BFD4010000000000000015000000038701000000000000000000",
+    "senders":[
+      {"account":15,"n_operation":1,"amount":-12.3456,"payload":""},
+      {"account":20,"n_operation":1,"amount":-3.0001,"payload":""}],
+    "receivers":[
+      {"account":22,"amount":11.9999,"payload":""},
+      {"account":21,"amount":10.0099,"payload":""}],
+    "changers":[],
+    "amount":22.0098,
+    "fee":-6.6641,
+    "senders_count":2,
+    "receivers_count":2,
+    "changesinfo_count":0,
+    "signed_count":2,
+    "not_signed_count":0,
+    "signed_can_execute":true}
+}
+```
+
+
+***********************************************************************************
+
+### operationsdelete
+
+This method will delete an operation included in a Raw operations object
+
+##### Params
+
+- `rawoperations` : HEXASTRING with Raw Operations Object
+- `index` : Integer index to be deleted (from  0..count-1 )
+
+##### Result
+
+If success will return a "Raw Operations Object"
+- `rawoperations` : HEXASTRING with operations in Raw format
+- `operations` : Integer
+- `amount` : PASCURRENCY
+- `fee` : PASCURRENCY  
+
+##### Example
+```js
+// To delete a Raw operations object that has only 1 operation (will result in a NULL operation object)
+curl -X POST --data '{"jsonrpc":"2.0","id":"100","method":"operationsdelete","params":{"rawoperations":"0100000009000000030002000F00000040E20100000000000100000000000000000014000000317500000000000001000000000000000000020016000000BFD4010000000000000015000000038701000000000000000000","index":0}}' http://localhost:4003
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":123,
+  "result":{
+    "operations":0,
+    "amount":0,
+    "fee":0,
+    "rawoperations": "00000000"}
+}
+```
+

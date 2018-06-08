@@ -1,14 +1,13 @@
 # HOW TO COMPILE PASCAL COIN
 
-Instructions to compile Pascal Coin Wallet 1.0.9  (2016-10-21)  
-For newer versions... It should be similar or the instructions will be updated ;-)  
+This page contains guide to compile PascalCoin for all platforms.
 
 # COMPATIBILITY:  
 - In Windows, it's tested with XP, Windows 7 and Windows 10.  
 - In Linux, is tested on Ubuntu 16.04.1 (Graphical version) 64 bits
-- In Ubuntu desktop 16.04.1, there is a Lazarus installation issue. See FAQ 01 (at the end of this document)
+- In Ubuntu desktop 16.04.1, there was a Lazarus installation issue. See FAQ 01 (at the end of this document)
 - In Ubuntu server, it can only be compiled with Free Pascal Compiler. See section [Install Free Pascal Compiler](#install-free-pascal-compiler)
-- You can compile with Delphi (Tested Delphi version 2010), or with Lazarus (Tested version 1.6)
+- You can compile with Delphi (Tested Delphi version 2010), or with Lazarus (Tested version 1.8)
 - Cross-compatible if using Lazarus  (Windows + Linux + Mac)  (Note: Not tested in Mac, only Windows or Ubuntu)
 
 
@@ -18,7 +17,7 @@ For newer versions... It should be similar or the instructions will be updated ;
 
 ### Download Pascal Coin source code
 - Create a source code folder, we will call this folder *"SOURCE_CODE_FOLDER"* 
-- Download Pascal Coin source code from: https://github.com/PascalCoin/PascalCoin  (Tested with Build 1.0.9) 
+- Download Pascal Coin source code from: https://github.com/PascalCoin/PascalCoin  (use latest Release branch).
 - Unzip or put source code in SOURCE_CODE_FOLDER
 
 ### Download Synapse source code
@@ -32,20 +31,18 @@ For newer versions... It should be similar or the instructions will be updated ;
   
 ### Download OpenSSL
 - Pascal Coin uses OpenSSL code (cryptographic code maintained by OpenSSL.org)
+- Introduced on PascalCoin v3, only OpenSSL v1.1 is allowed. **Usage of OpenSSL v1.0 is deprecated**
 
 #### OpenSSL for Windows
-- If you want to compile for *WINDOWS*, obtain OpenSSL DLL's from: https://indy.fulgan.com/SSL/
-  - If compiler is Delphi, you must obtain the 32 bit DLL file
-  - If compiler is Lazarus, you must obtain the 64 bit DLL file
-  - You must unzip file `libeay32.dll` and put in "SOURCE_CODE_FOLDER"
-  - If you compile with Lazarus, use `libeay64.dll` because is 64 bits version
-  
-**NOTE**: You can also find `libey32.dll` and `libey64d.dll` files in the installation direction after running the PascalCoin installer.
+- If you want to compile for *WINDOWS*, obtain OpenSSL DLL's from: http://p-nand-q.com/programming/windows/building_openssl_with_visual_studio_2013.html
+  - libcrypto-1_1.dll  <- 32 bits
+  - libcrypto-1_1-x64.dll <- 64 bits
 
 #### OpenSSL for Linux
 - If you want to compile for Lazarus, obtain OpenSSL source code from: https://www.openssl.org/source/
   - See section [*BUILD OPENSSL FOR LINUX*](#build-openssl-for-linux)
   - Tested with openssl-1.1.0b.targ.gz (2016-Sep-26)  
+  - libcrypto.so.1.1  <- Library file name for Linux
 
 ##### Build OpenSSL for Linux
 
