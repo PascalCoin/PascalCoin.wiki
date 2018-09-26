@@ -5,9 +5,9 @@ This page contains guide to compile PascalCoin for all platforms.
 # COMPATIBILITY:  
 - In Windows, it's tested with XP, Windows 7 and Windows 10.  
 - In Linux, is tested on Ubuntu 16.04.1 (Graphical version) 64 bits
-- In Ubuntu desktop 16.04.1, there was a Lazarus installation issue. See FAQ 01 (at the end of this document)
+- In Ubuntu desktop 16.04.1, there was a old Lazarus installation issue. See FAQ 01 (at the end of this document) if needed
 - In Ubuntu server, it can only be compiled with Free Pascal Compiler. See section [Install Free Pascal Compiler](#install-free-pascal-compiler)
-- You can compile with Delphi (Tested Delphi version 2010), or with Lazarus (Tested version 1.8)
+- You can compile with Delphi (Tested Delphi 10.2 Tokyo), or with Lazarus (Tested version 1.8)
 - Cross-compatible if using Lazarus  (Windows + Linux + Mac)  (Note: Not tested in Mac, only Windows or Ubuntu)
 
 
@@ -20,21 +20,12 @@ This page contains guide to compile PascalCoin for all platforms.
 - Download Pascal Coin source code from: https://github.com/PascalCoin/PascalCoin  (use latest Release branch).
 - Unzip or put source code in SOURCE_CODE_FOLDER
 
-### Download Synapse source code
-- Synapse is used to sockets connections
-- Download *Synapse* source code from: http://www.ararat.cz/synapse/lib/exe/fetch.php/file:synapse40.zip  (Tested with version Synapse40)
-  - Also you can download a new version from svn: https://sourceforge.net/p/synalist/code/HEAD/tree/trunk/
-  - If URL is broken, try searching "Synapse ararat" on Google and Download
-- Unzip synapse source code at SOURCE_CODE_FOLDER/Synapse
-- Result MUST be a tree folder like:
-  - SOURCE_CODE_FOLDER/Synapse/lib
-  
 ### Download OpenSSL
 - Pascal Coin uses OpenSSL code (cryptographic code maintained by OpenSSL.org)
 - Introduced on PascalCoin v3, only OpenSSL v1.1 is allowed. **Usage of OpenSSL v1.0 is deprecated**
 
 #### OpenSSL for Windows
-- If you want to compile for *WINDOWS*, obtain OpenSSL DLL's from: http://p-nand-q.com/programming/windows/building_openssl_with_visual_studio_2013.html
+- If you want to compile for *WINDOWS*, obtain precompiled OpenSSL DLL's. They are provided on Wallet installers and current Github releases. 
   - libcrypto-1_1.dll  <- 32 bits
   - libcrypto-1_1-x64.dll <- 64 bits
 
@@ -79,7 +70,7 @@ Note: Tested with OpenSSL 1.1.0b (2016-Sep-26)
 - *REMEMBER TO GRANT PERMISIONS TO USER AT "PASCALCOIN_DATA_FOLDER"*  
 
 ### Download/Install Free Pascal Compiler  
-Free Pascal Compiler is useful to compile Pascal Coin on *linux servers*, otherwise you can use Lazarus
+Free Pascal Compiler is useful to compile PascalCoin on *linux servers*, otherwise you can use Lazarus
 - On Linux server edition, install FPC (Free Pascal Compiler) v3.0
   (Optionally, look at this old tutorial: http://www.freepascal.org/docs-html/user/usersu5.html )
   - Download source code from: https://sourceforge.net/projects/freepascal/files/Linux/3.0.0/
@@ -95,12 +86,11 @@ Free Pascal Compiler is useful to compile Pascal Coin on *linux servers*, otherw
 (In Delphi, you can only run on Windows)  
 
 - Just open Delphi 2010, open project "PascalCoinWallet.dpr" located at "SOURCE_CODE_FOLDER"
-- Go to "Project > Options" and put "Synapse\lib" folder at Search Path option  (This will enable Delphi to find Synapse source code)
 - Build + Compile
 - Exe file will be: "PascalCoinWallet.exe"
 
 ### Compile with Lazarus
-- Just open Lazarus (tested with Lazarus 1.6 and FPC 3.0)
+- Just open Lazarus (tested with Lazarus 1.8 and FPC 3.0)
 - Open project "PascalCoinWalletLazarus.lpi"
 - Check that 
 - Build + Compile
@@ -109,7 +99,7 @@ Free Pascal Compiler is useful to compile Pascal Coin on *linux servers*, otherw
 ### Compile with Free Pascal Compiler (Linux servers editions, daemon)
 - Free Pascal Compiler is useful for execute as a daemon in Linux server
 - go to "SOURCE_CODE_FOLDER"
-- run command `fpc -FuUnits/PascalCoin/ -FuSynapse/lib/ -FuUnits/Utils/ pascalcoin_daemon.pp`
+- run command `fpc -Fucore -Fulibraries/synapse -Fulibraries/pascalcoin -Fulibraries/sphere10 -Fulibraries/generics.collections  -Fulibraries/hashlib4pascal -Tlinux -O- -opascalcoin_daemon pascalcoin_daemon.pp`
 - Execute like a daemon with `nohup ./pascalcoin_daemon -r &`
 - Make sure you have OpenSSL crypto lib in base daemon dir (file "libcrypto.so.1.1")
 
@@ -139,4 +129,3 @@ This is because you must build the Lazarus core.
 
 **Solution**: Your OpenSSL library is not correctly installed. Read "[Download OpenSSL](#download-openssl)" section  
 
-**NOTE**: You can also find `libey32.dll` and `libey64d.dll` files in the installation direction after running the PascalCoin installer.
