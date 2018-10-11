@@ -76,6 +76,17 @@ The user database contains a unique PayloadCode for each user.
 
 Once your exchange is operational, you need to scan for deposits using same sort of workflow you would use for other cryptocurrencies. 
 
+#### How to scan
+It can be done in many ways:
+- Using `getaccountoperations`: If you're working in only 1 account, this can be a good option. Just scan your account every few minutes (or seconds) to obtain all related operations. An example should be call `getaccountoperations` with a `depth`=10 and a `max`=1000 and process received info
+- Using `getblockoperations` to scan what happened in a block and all related operations. If they match your account/s then update your info.  
+
+To know last blockchain block number, just call `getblockcount`  
+
+**It's important to decode correctly all received operations, that are returned as a "Operations Object"**: https://github.com/PascalCoin/PascalCoin/wiki/JSON-RPC-API#operation-object
+
+#### How to decode Payload
+
 One important difference is to support both **PUBLIC** or **ENCRYPTED** payload codes in deposit transactions. This is required because some users may encrypt their payload and others may not. For example, users who withdraw from Poloniex directly to their deposit address on your exchange will always contain encrypted payloads. However, deposits from wallet users may be public. In principle, it is up to the recipient to examine the payloads both in their raw public form and then in their decrypted form.
 
 As a result, when processing user deposit transactions to your exchange, it is highly recommended that you:
