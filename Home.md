@@ -75,7 +75,7 @@ The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.
 ## Status
 
 Current status of the project is in hard development:  
-- Current last stable build is 3.0 (see minor upgrades at releases page)
+- Current last stable build is 4.0 (see minor upgrades at releases page)
 
 All help is welcome. 
 
@@ -97,17 +97,12 @@ http://www.pascalcoin.org
 ### Oficial miner
 - Binaries at SourceForge: [https://sourceforge.net/projects/pascalcoin/files/](https://sourceforge.net/projects/pascalcoin/files/)
 - Source code at Github: [https://github.com/PascalCoin/PascalCoin](https://github.com/PascalCoin/PascalCoin)
-- Miner is installed when you install Wallet (Windows installer only)
-
-### Old miners
-
-- **CUDA Miner**: [https://github.com/Vorksholk/PascalCoin-CUDA/releases/download/v1.02/CUDA_Pascal_v1.02.zip](https://github.com/Vorksholk/PascalCoin-CUDA/releases/download/v1.02/CUDA_Pascal_v1.02.zip)
-
-- **AMD OpenCL Miner**: [https://github.com/Vorksholk/PascalCoin-OpenCL/releases/download/v1.00/PascalCoin_OpenCL_ProxyMiner_v1.zip](https://github.com/Vorksholk/PascalCoin-OpenCL/releases/download/v1.00/PascalCoin_OpenCL_ProxyMiner_v1.zip)
 
 ## Social Media
 - **Twitter**: [https://twitter.com/PascalCoin](https://twitter.com/PascalCoin)
 - **Bitcoin Talk Thread**: [https://bitcointalk.org/index.php?topic=1583719.0](https://bitcointalk.org/index.php?topic=1583719.0)
+- **Discord** https://discord.gg/4SJR4PE
+- **Slack** (discontinued due max users limit reached) https://pascalcoin.slack.com/
 
 ## **Donations**
 
