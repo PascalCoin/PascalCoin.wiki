@@ -877,13 +877,17 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"findoperation","params":{"ophash
 ***********************************************************************************
 
 ### findaccounts
-Find accounts by name/type and returns them as an array o
+Find accounts by name/type and returns them as an array of "Account Object"
 
 ##### Params
-- `name` : (String) If has value, will return the account that match name
-- `type` : (Integer) If has value, will return accounts with same type
-- `start` : (Integer) Start account (by default, 0)
-- `max` : (Integer) Max of accounts returned in array (by default, 100)
+- `name` : String - If has value, will return the account that match name
+- `type` : Integer - If has value, will return accounts with same type
+- `start` : Integer - Start account (by default, 0) - ** NOTE: ** Is the "start account number", when executing multiple calls you must set `start` value to the latest returned account number + 1 (Except if searching by public key, see below)
+- `max` : Integer - Max of accounts returned in array (by default, 100)
+- `name` : String - If has value, will return the account matching this name
+- `exact' : Boolean (True by default) - If False and `name` has value will return accounts containing `name` value in it's name (multiple accounts can match)
+- `min_balance`,`max_balance` : PASCURRENCY - If have value, will filter by current account balance
+- `enc_pubkey` or `b58_pubkey` : HEXASTRING or String - Will return accounts with this public key. ** In this case the `start` param value is the position of indexed public keys list instead of accounts numbers **
 
 ##### Result
 An array of "[Account](#account-object)" objects.
