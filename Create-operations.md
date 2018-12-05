@@ -78,7 +78,8 @@ Account 3700-88 private key type SECP_256k1 is:
   - y:`42FFDCCF7ACEA4685EEC3C0A9F9B223636CF257902693933FB0D1EC14A6C519B`
 
 Using JSON-RPC getaccount we can see information about account 3700-88
-```{
+```
+{
   "account":3700,
   "enc_pubkey":"CA0220001F9462CA6FA8FB39DC309F2EF3A6EB8AE9B2538D4EB62055A316692CCEA1557F200042FFDCCF7ACEA4685EEC3C0A9F9B223636CF257902693933FB0D1EC14A6C519B",
   "balance":80,
@@ -86,7 +87,8 @@ Using JSON-RPC getaccount we can see information about account 3700-88
   "updated_b":33062,
   "state":"normal",
   "name":"",
-  "type":0}```
+  "type":0}
+```
 Note: We ned to know the `n_operation` field value
 
 Digest RAW creation: (shown as an hexadecimal RAW)
