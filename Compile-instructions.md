@@ -7,7 +7,7 @@ This page contains guide to compile PascalCoin for all platforms.
 - In Linux, is tested on Ubuntu 16.04.1 (Graphical version) 64 bits
 - In Ubuntu desktop 16.04.1, there was a old Lazarus installation issue. See FAQ 01 (at the end of this document) if needed
 - In Ubuntu server, it can only be compiled with Free Pascal Compiler. See section [Install Free Pascal Compiler](#install-free-pascal-compiler)
-- You can compile with Delphi (Tested Delphi 10.2 Tokyo), or with Lazarus (Tested version 1.8)
+- You can compile with Delphi (Tested Delphi 10.2 Tokyo), or with Lazarus (Tested version 1.8) or daemon (not GUI) using FreePascal compiler (Tested version 3.0.4)
 - Cross-compatible if using Lazarus  (Windows + Linux + Mac)  (Note: Not tested in Mac, only Windows or Ubuntu)
 
 
@@ -73,11 +73,13 @@ Note: Tested with OpenSSL 1.1.0b (2016-Sep-26)
 Free Pascal Compiler is useful to compile PascalCoin on *linux servers*, otherwise you can use Lazarus
 - On Linux server edition, install FPC (Free Pascal Compiler) v3.0
   (Optionally, look at this old tutorial: http://www.freepascal.org/docs-html/user/usersu5.html )
-  - Download source code from: https://sourceforge.net/projects/freepascal/files/Linux/3.0.0/
-  - Download fpc-3.0.0.x86_64-linux.tar (or correct CPU/System version)
-  - Unzip file: `tar -xvf fpc-3.0.0.x86_64-linux.tar`
+  - **PLEASE NOTE: Use latest FreePascal version! (Do not use direct links, navigate and find latest versions)**
+  - Download source code from: https://sourceforge.net/projects/freepascal/files/Linux/3.0.0/  (or latest)
+  - Download fpc-3.0.0.x86_64-linux.tar (or correct CPU/System version)  (or latest)
+  - Unzip file: `tar -xvf fpc-3.0.0.x86_64-linux.tar`  (or downloaded version)
   - install fpc: `./install.sh`
   - check that FreePascal is installed by executing: `fpc` (will show fpc options)
+  - Version used and tested with this tutorial is FreePascal 3.0.4
 
 ## Compile Pascal Coin
 
