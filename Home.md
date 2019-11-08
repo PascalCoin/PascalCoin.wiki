@@ -57,11 +57,10 @@ The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.
 
 - Genesis block was created on August 11 2016
 - This coin has **NO PREMINE**. All coins have been distributed to miners from block 0.
-- _Note: Current blockchain version is 3. The Pascal technical's can only change with a blockchain version upgrade_
 
 ## Main differences compared to other Cryptocurrency
 - **Written in the Pascal programming language**. This is the first cryptocurrency written in the Pascal programming language. Easy to understand for students and binary multi-platform compatible. (like "C++", the language used to make BitCoin)
-  - All code is new and written by the Pascal Coin creator [Albert Molina](bpascalblockchain@gmail.com)
+  - All code is new and written by the Pascal Coin creator [Albert Molina](https://twitter.com/PascalCoinDev)
   - Cross-platform. Source can be compiled with Delphi and/or Free Pascal compiler and run over with Windows / Linux / Mac
 
 - **Pascal Coin works with ordinal numbered accounts instead of complicated cryptocurrency addresses**, yes, like a traditional bank (from account "0" to account "XXXX")
@@ -75,7 +74,7 @@ The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.
 ## Status
 
 Current status of the project is in hard development:  
-- Current last stable build is 4.0 (see minor upgrades at releases page)
+- Current last stable build is 5.0 (see minor upgrades at releases page)
 
 All help is welcome. 
 
