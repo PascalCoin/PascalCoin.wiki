@@ -19,7 +19,8 @@ A Raw operations is the data storing operations. We will use RAWOPERATIONS for "
 The format is as follows:
 - Count: 4 bytes
 - For each "count":
-  - OpType : 4 bytes
+  - OpType : 2 bytes
+  - Protocol Used : 2 bytes (if `0` then assumes is a protocol 4 compatible, otherwise use 5 or current protocol version)
   - Specific OpType data: See below examples:
 
 ## Operations
