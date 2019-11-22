@@ -7,14 +7,17 @@ All communications are using JSON-RPC 2.0 ending each command with a new line co
 
 When connected to server, server will send a message like this:
 ```
-{"id":null,"method":"miner-notify","params":
-[{"block":64151,"version":1,
-"part1":"97FA0000CA022000D8EAD81B96515F5B411F388E55F127FF535A269D5C4B461BAE6650CC6663130520004EADAE2457688AC9701A4D9F8DC192F84BF040ACB72D5D1E63DC97898CF7770040420F00000000000100010068AD8531",
-"payload_start":"545354",
-"part3":"10BE87A02489BB53517150C78213E1A80F7CD7573BE741FDDF5A99A353ECDF4EA2CECFBD4ECDE6B8E70C5B4F013D5C9E75D25112C78B6718D904D5CD54053C0002000000",
-"target":830844264,
-"target_pow":"0000000000005E94A5C000000000000000000000000000000000000000000000",
-"timestamp":1487357643}]}
+{"id":null,"method":"miner-notify",
+ "params":
+   [{"block":64151,"version":1,
+    "part1":"97FA0000CA022000D8EAD81B96515F5B411F388E55F127FF535A269D5C4B461BAE6650CC6663130520004EADAE2457688AC9701A4D9F8DC192F84BF040ACB72D5D1E63DC97898CF7770040420F00000000000100010068AD8531",
+    "payload_start":"545354",
+    "part3":"10BE87A02489BB53517150C78213E1A80F7CD7573BE741FDDF5A99A353ECDF4EA2CECFBD4ECDE6B8E70C5B4F013D5C9E75D25112C78B6718D904D5CD54053C0002000000",
+    "target":830844264,
+    "target_pow":"0000000000005E94A5C000000000000000000000000000000000000000000000",
+    "timestamp":1487357643
+   }]
+}
 ```
 
 
@@ -66,20 +69,26 @@ This message is provided from pool server/miner to PascalCoin server when a vali
 
 ## Digest methods
 
-Those 2 method will return a hash calculated using the **RandomHash** or **RandomHash2** digest algo
+These 2 method2 will return a hash calculated using the **RandomHash** or **RandomHash2** digest algo
 
 - `rh` : Will calculate a **RandomHash**
 - `rh2` : Will calculate a **RandomHash2**
 
 ### Example:
 Call from miner to server
+
 `{"id":123,"method":"rh2","params":["a02f3a4b5c62102e1a9a983f"]}`
+
 Response from server to miner
+
 ```
 {"id":123,"error":null, 
-  "result": {"digest":"A02F3A4B5C62102E1A9A983F",
-             "hash":"5D825627E1E9865C17050E55B05D7D3A0C36C11D855261A511880C3CBF015AA9",
-             "algo":"rh2"} }
+  "result": {
+     "digest":"A02F3A4B5C62102E1A9A983F",
+     "hash":"5D825627E1E9865C17050E55B05D7D3A0C36C11D855261A511880C3CBF015AA9",
+     "algo":"rh2"
+   } 
+}
 ```
 The above response will hash the content of `params` value and return all info on `result`
 
