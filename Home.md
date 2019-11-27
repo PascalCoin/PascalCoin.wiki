@@ -74,7 +74,7 @@ The Pascal Coin concept was introduced by a **White Paper** wrote on July 2016.
 ## Status
 
 Current status of the project is in hard development:  
-- Current last stable build is 5.0 (see minor upgrades at releases page)
+- Current last stable build is 5.1 (see minor upgrades at releases page)
 
 All help is welcome. 
 
