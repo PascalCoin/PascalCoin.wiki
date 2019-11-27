@@ -109,4 +109,4 @@ Feel free to contact with our team at discord for assistance if you need help.
 
 ## Run a TESNET
 If you want, you can run a TESTNET release, that will connect to our LIVE testnet servers
-Last TESTNET avaialable is 5.0: https://github.com/PascalCoin/PascalCoin/releases/tag/TESTNET_5.0
+Last TESTNET avaialable is 5.1: https://github.com/PascalCoin/PascalCoin/releases
