@@ -74,6 +74,8 @@ These 2 method2 will return a hash calculated using the **RandomHash** or **Rand
 - `rh` : Will calculate a **RandomHash**
 - `rh2` : Will calculate a **RandomHash2**
 
+**Pool can use this methods to validate a share provided by miners**
+
 ### Example:
 Call from miner to server
 
