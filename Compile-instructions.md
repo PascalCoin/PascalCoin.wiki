@@ -8,7 +8,7 @@ This page contains guide to compile PascalCoin for all platforms.
 - You can compile with:
   - Delphi (10.3.2 Community edition) **GUI version**
   - FPC (Free Pascal Compiler 3.2.0)  **DAEMON**
-  - Lazarus (2.0.10) **GUI version & DAEMON**
+  - Lazarus (2.0.10) **GUI version & DAEMON & WINDOWS SERVICE**
 - Cross-compatible if using Lazarus  (Windows + Linux + Mac)  (Note: Not tested in Mac, only Windows or Ubuntu)
 
 
