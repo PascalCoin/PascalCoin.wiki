@@ -299,7 +299,7 @@ All calls will be using http transport protocol and JSON will be passed by POST.
 - [getpendings](#getpendings) - Get pendings operations to be included in the blockchain
 - [getpendingscount](#getpendingscount) - Returns node pending buffer count (* New on Build 3.0 *)
 - [findoperation](#findoperation) - Finds an operation by "ophash"
-- [findaccounts](#findaccounts) - Find accounts by name/type
+- [findaccounts](#findaccounts) - Find accounts by name/type and returns them as an array of "Account Object"
 - [sendto](#sendto) - Executes a transaction
 - [changekey](#changekey) - Executes a change key over an account
 - [changekeys](#changekeys) - Executes a change key over multiple accounts
@@ -881,14 +881,33 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"findoperation","params":{"ophash
 Find accounts by name/type and returns them as an array of "Account Object"
 
 ##### Params
-- `name` : String - If has value, will return the account that match name
+- `name` : String - Name to search
+- `namesearchtype` : String - One of those values
+  - `exact` : `name` must match (DEFAULT OPTION)
+  - `startswith` :
+  - `not-startswith` :
+  - `contains` :
+  - `not-contains` :
+  - `endswith` :
+  - `not-endswith` :
+- `exact` : Boolean (DEPRECATED, use `namesearchtype` instead, True by default) - If False and `name` has value will return accounts starting with `name`
 - `type` : Integer - If has value, will return accounts with same type
-- `start` : Integer - Start account (by default, 0) - **NOTE:** Is the "start account number", when executing multiple calls you must set `start` value to the latest returned account number + 1 (Except if searching by public key, see below)
-- `max` : Integer - Max of accounts returned in array (by default, 100)
-- `name` : String - If has value, will return the account matching this name
-- `exact` : Boolean (True by default) - If False and `name` has value will return accounts containing `name` value in it's name (multiple accounts can match)
 - `min_balance`,`max_balance` : PASCURRENCY - If have value, will filter by current account balance
 - `enc_pubkey` or `b58_pubkey` : HEXASTRING or String - Will return accounts with this public key. **NOTE:** When searching by public key the `start` param value is the position of indexed public keys list instead of accounts numbers
+- `statustype` : String - One of those values
+  - `all` : (Default option)
+  - `for-sale`
+  - `for-public-sale`
+  - `for-private-sale`
+  - `for-swap`
+  - `for-account-swap`
+  - `for-coin-swap`
+  - `for-sale-swap`
+  - `not-for-sale-swap`
+- `listed` : Boolean (DEPRECATED, use `statustype` instead, False by default) - If True returns only for sale accounts
+- `start` : Integer - Start account (by default, 0) - **NOTE:** Is the "start account number", when executing multiple calls you must set `start` value to the latest returned account number + 1 (Except if searching by public key, see `enc_pubkey` or `b58_pubkey` params)
+- `end` : Integer - End account (by default -1, equals to "no limit")
+- `max` : Integer - Max of accounts returned in array (by default, 100)
 
 ##### Result
 An array of "[Account](#account-object)" objects.
